@@ -34,8 +34,8 @@
         "selling_points_9tdid6": {
           "type": "selling_points",
           "settings": {
-            "benefit_1": "35% fragrance oils for up to 12 hours of scent",
-            "benefit_2": "~95% scent match",
+            "benefit_1": "20% fragrance oils for up to 12 hours of scent",
+            "benefit_2": "95% scent match",
             "benefit_3": "Free from parabens and phthalates"
           }
         },
@@ -348,7 +348,7 @@
         "stack_ERHc6h": {
           "type": "stack",
           "settings": {
-            "stack_heading": "~95% scent match to the original",
+            "stack_heading": "95% scent match to the original",
             "stack_subheading": "Made with the same fragrance accords",
             "dupes_mark": "no"
           }
