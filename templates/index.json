@@ -11,9 +11,11 @@
   "sections": {
     "black_friday_hero": {
       "type": "black-friday-hero",
+      "disabled": true,
       "blocks": {
         "tier_1": {
           "type": "tier",
+          "disabled": true,
           "settings": {
             "label": "Buy 2",
             "value": "25%",
@@ -23,6 +25,7 @@
         },
         "tier_2": {
           "type": "tier",
+          "disabled": true,
           "settings": {
             "label": "Buy 4",
             "value": "30%",
@@ -33,14 +36,15 @@
         "tier_3": {
           "type": "tier",
           "settings": {
-            "label": "Buy 6",
-            "value": "35%",
+            "label": "FROM 2 PERFUMES",
+            "value": "30%",
             "badge": "",
-            "highlight": false
+            "highlight": true
           }
         },
         "tier_4": {
           "type": "tier",
+          "disabled": true,
           "settings": {
             "label": "Buy 8+",
             "value": "40%",
@@ -56,111 +60,58 @@
         "tier_4"
       ],
       "settings": {
-        "image": "shopify://shop_images/Magyx-BF-Red-01.webp",
-        "mobile_image": "shopify://shop_images/MAGYX_Perfume_Collection_Glow.webp",
+        "image": "shopify://shop_images/geschenkguide-hero-desktop.webp",
+        "mobile_image": "shopify://shop_images/geschenkguide-hero-mobile.webp",
         "min_height": 600,
-        "accent_color": "#ff3b3b",
-        "background_color": "#070707",
+        "accent_color": "#e0323c",
+        "background_color": "#0b1e18",
         "display_font": "anton_n4",
-        "eyebrow": "LAST HOURS",
-        "title": "Black Friday",
-        "subtitle": "The more you buy, the more you save.",
-        "note": "<p>Add 2 perfumes to the cart and get <strong>25% off</strong>, up to <strong>40%</strong> when you buy 8 or more. The discount is applied automatically at checkout.</p>",
-        "button_text": "Shop Black Friday",
+        "eyebrow": "Only at Christmas",
+        "title": "Christmas Sale",
+        "subtitle": "30% OFF YOUR WHOLE ORDER",
+        "note": "<p><strong>Get a FREE Beauty Box with orders from €70</strong></p>",
+        "button_text": "Shop the Christmas Sale",
         "button_link": "shopify://collections/bestseller-singles",
         "shipping_text": "Free shipping over €50"
       }
     },
     "homepage_hero_XnJ8mD": {
       "type": "homepage-hero",
-      "blocks": {
-        "market_text_belgium": {
-          "type": "market_text",
-          "settings": {
-            "markets": "belgium",
-            "title": "",
-            "subtitle": "",
-            "button_text": "",
-            "secondary_button_text": "",
-            "review_text": ""
-          }
-        },
-        "market_text_estonia": {
-          "type": "market_text",
-          "settings": {
-            "markets": "estonia",
-            "title": "",
-            "subtitle": "",
-            "button_text": "",
-            "secondary_button_text": "",
-            "review_text": ""
-          }
-        },
-        "market_text_france": {
-          "type": "market_text",
-          "settings": {
-            "markets": "france",
-            "title": "",
-            "subtitle": "",
-            "button_text": "",
-            "secondary_button_text": "",
-            "review_text": ""
-          }
-        },
-        "market_text_germany": {
-          "type": "market_text",
-          "settings": {
-            "markets": "germany",
-            "title": "",
-            "subtitle": "",
-            "button_text": "",
-            "secondary_button_text": "",
-            "review_text": ""
-          }
-        },
-        "market_text_switz": {
-          "type": "market_text",
-          "settings": {
-            "markets": "switz",
-            "title": "",
-            "subtitle": "",
-            "button_text": "",
-            "secondary_button_text": "",
-            "review_text": ""
-          }
-        }
-      },
-      "block_order": [
-        "market_text_belgium",
-        "market_text_estonia",
-        "market_text_france",
-        "market_text_germany",
-        "market_text_switz"
-      ],
-      "disabled": true,
       "name": "Homepage Hero",
       "settings": {
-        "background_color": "#fcfbf9",
-        "fade_color": "#121212",
-        "show_review_pill": false,
-        "text_color": "#ffffff",
-        "background_image": "shopify://shop_images/Magyx-BF-Red-01.webp",
-        "mobile_background_image": "shopify://shop_images/MAGYX_Perfume_Collection_Glow.webp",
+        "layout": "overlay",
+        "text_tone": "dark",
+        "mobile_buttons": "bottom",
+        "color_scheme": "scheme-1",
+        "background_color": "#e6dbd9",
+        "background_image": "shopify://shop_images/Magyx_Christmas_PC_hero.jpg",
+        "mobile_background_image": "shopify://shop_images/Magyx_Christmas_Mobile_hero.jpg",
+        "image_position": "right",
+        "mobile_height_vw": 120,
+        "mobile_height_add": 250,
+        "mobile_image_position": "bottom",
+        "mobile_fit_screen": true,
+        "overlay_style": "solid",
+        "overlay_opacity": 0,
+        "mobile_overlay_opacity": 0,
+        "min_height": 480,
+        "mobile_min_height": 620,
+        "eyebrow": "",
         "review_text": "LOVED BY 10,000+ CUSTOMERS",
         "title": "Find the fragrance you'll be remembered for.",
+        "title_color": "#121212",
         "subtitle": "The world's No. 1 designer-inspired fragrances. Made by the same experts behind some of the world's best-known perfumes.",
+        "subtitle_color": "#3a3a3a",
+        "star_color": "#d4a72c",
+        "button_color": "#14502f",
         "button_text": "For Him",
         "button_link": "shopify://collections/alle-herengeuren",
         "secondary_button_text": "For Her",
         "secondary_button_link": "shopify://collections/alle-damesgeuren",
-        "padding_top": 120,
-        "padding_bottom": 100,
-        "mobile_padding_top": 60,
-        "mobile_padding_bottom": 400,
-        "mobile_image_offset": 160,
-        "mobile_image_fill": "#0b0200",
-        "mobile_buttons_bottom": true,
-        "mobile_buttons_offset": 24
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0
       }
     },
     "trust_icons_pm": {
@@ -639,7 +590,7 @@
         "makes_diferent_title": "What makes MagyX different?",
         "makes-different-image": "shopify://shop_images/Magyx_Website_05.webp",
         "makes-different-btn-text": "Shop our sets",
-        "makes-different-btn-link": "shopify://collections/bundle-save",
+        "makes-different-btn-link": "shopify://pages/gift-guide",
         "padding_top": 72,
         "padding_bottom": 72
       }

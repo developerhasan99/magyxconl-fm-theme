@@ -573,6 +573,23 @@
       "collapsed": "Suskleista dovanų kortelės gavėjo forma"
     }
   },
+  "mgx_search": {
+    "compare": {
+      "group": "Mūsų kvapai",
+      "title": "Kainų palyginimas",
+      "back": "Ieškoti iš naujo",
+      "shop": "MAGYX",
+      "ours": "Mūsų kaina",
+      "ours_name": "MAGYX Nr. {number}",
+      "designer": "Dizainerio kvepalai",
+      "per_100ml": "{price} už 100 ml",
+      "save": "Sutaupote {amount} ({percent}%)",
+      "view_product": "Peržiūrėti produktą",
+      "man": "Vyrams",
+      "woman": "Moterims",
+      "unisex": "Uniseks"
+    }
+  },
   "mp_trust": {
     "europe_title": "Pagaminta Europoje",
     "europe_text": "Be ftalatų ir parabenų. Jokių hormonų veiklą sutrikdančių medžiagų.",

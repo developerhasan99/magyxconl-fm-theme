@@ -3895,6 +3895,23 @@
       "announcement_bar": "Teavitusriba"
     }
   },
+  "mgx_search": {
+    "compare": {
+      "group": "Meie lõhnad",
+      "title": "Hinnavõrdlus",
+      "back": "Otsi uuesti",
+      "shop": "MAGYX",
+      "ours": "Meie hind",
+      "ours_name": "MAGYX Nr. {number}",
+      "designer": "Disainerparfüüm",
+      "per_100ml": "{price} 100 ml kohta",
+      "save": "Säästad {amount} ({percent}%)",
+      "view_product": "Vaata toodet",
+      "man": "Meestele",
+      "woman": "Naistele",
+      "unisex": "Uniseks"
+    }
+  },
   "mp_trust": {
     "europe_title": "Valmistatud Euroopas",
     "europe_text": "Ilma ftalaatide ja parabeenideta. Hormoonsüsteemi häirivaid aineid ei sisalda.",

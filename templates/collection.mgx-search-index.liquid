@@ -5,7 +5,12 @@
   (pointer or focus on a search trigger, or on open), so no other page pays for it.
 
   {"v":1,"items":[{"id","url","title","number","inspiration","brand","type","image","price",
-  "compare","bestseller","available","tags"}, ...]}
+  "compare","bestseller","available","g","rp","di","v","tags"}, ...]}
+  - g: "man" | "woman" | "unisex" | "" from the tags Voor Mannen / Voor Vrouwen / Unisex (both = unisex).
+  - rp / di / v: the search price comparison (assets/mgx-compare.js, step B of the overlay). rp = the
+    designer retail price (custom.original_retail_price | money, as on the product page), only on EUR
+    requests, "" otherwise; di = the designer bottle (custom.inspiration image, shown blurred); v =
+    [[variant id, variant title, price in cents, available], ...]. di and v are only filled when rp is.
   - number: the digits after "Nr" in the title, leading zeros stripped ("Nr. 021" -> "21";
     "Nr.474" and "Nr 200" also count); "" when there is none.
   - brand: from the first marke:<slug> tag, as in sections/scent-bundle-builder-single.liquid
@@ -120,9 +125,52 @@
       if product.compare_at_price > product.price and product.tags contains 'onsale'
         assign compare = product.compare_at_price | money | strip_html
       endif
+
+      assign g = ''
+      assign g_man = false
+      assign g_woman = false
+      assign g_uni = false
+      for t in product.tags
+        assign tg = t | downcase | strip
+        case tg
+          when 'voor mannen'
+            assign g_man = true
+          when 'voor vrouwen'
+            assign g_woman = true
+          when 'unisex'
+            assign g_uni = true
+        endcase
+      endfor
+      if g_uni or g_man and g_woman
+        assign g = 'unisex'
+      elsif g_man
+        assign g = 'man'
+      elsif g_woman
+        assign g = 'woman'
+      endif
+
+      assign rp = ''
+      assign di = ''
+      if cart.currency.iso_code == 'EUR' and product.metafields.custom.original_retail_price != blank
+        assign rp = product.metafields.custom.original_retail_price.value | money | strip_html | strip
+      endif
+      if rp != '' and product.metafields.custom.inspiration.value.image != blank
+        assign di = product.metafields.custom.inspiration.value.image | image_url: width: 160
+        assign di_head = di | slice: 0, 2
+        if di_head == '//'
+          assign di = 'https:' | append: di
+        endif
+      endif
     -%}
     {{- item_sep -}}
-    {"id":{{ product.id }},"url":{{ product.url | json }},"title":{{ product.title | json }},"number":{{ number | json }},"inspiration":{{ inspiration | json }},"brand":{{ brand | json }},"type":{{ product.type | json }},"image":{{ image | json }},"price":{{ price | json }},"compare":{{ compare | json }},"bestseller":{{ bestseller }},"available":{{ product.available }},"tags":[
+    {"id":{{ product.id }},"url":{{ product.url | json }},"title":{{ product.title | json }},"number":{{ number | json }},"inspiration":{{ inspiration | json }},"brand":{{ brand | json }},"type":{{ product.type | json }},"image":{{ image | json }},"price":{{ price | json }},"compare":{{ compare | json }},"bestseller":{{ bestseller }},"available":{{ product.available }},"g":{{ g | json }},"rp":{{ rp | json }},"di":{{ di | json }},"v":[
+    {%- if rp != '' -%}
+      {%- for variant in product.variants -%}
+        {%- unless forloop.first -%},{%- endunless -%}
+        [{{ variant.id }},{{ variant.title | json }},{{ variant.price }},{{ variant.available }}]
+      {%- endfor -%}
+    {%- endif -%}
+    ],"tags":[
     {%- assign tag_sep = '' -%}
     {%- for t in product.tags -%}
       {%- assign tn = t | downcase | replace: '_', '-' | strip -%}

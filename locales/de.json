@@ -4381,6 +4381,23 @@
       "privacy_link_text": "Datenschutz"
     }
   },
+  "mgx_search": {
+    "compare": {
+      "group": "Unsere Düfte",
+      "title": "Preisvergleich",
+      "back": "Neue Suche",
+      "shop": "MAGYX",
+      "ours": "Unser Preis",
+      "ours_name": "MAGYX Nr. {number}",
+      "designer": "Designerduft",
+      "per_100ml": "{price} pro 100 ml",
+      "save": "Du sparst {amount} ({percent}%)",
+      "view_product": "Zum Produkt",
+      "man": "Herren",
+      "woman": "Damen",
+      "unisex": "Unisex"
+    }
+  },
   "mp_trust": {
     "europe_title": "Hergestellt in Europa",
     "europe_text": "Ohne Phthalate und Parabene. Keine hormonstörenden Stoffe.",

@@ -24,9 +24,9 @@
         "eyebrow": "The Gift Guide 2026",
         "rating_text": "[rating]/5 from over [count] reviews",
         "heading": "Scent gifts they will actually wear",
-        "text": "Gift sets for everyone on your list, from the safe bet to the person who has it all.",
+        "text": "Struggling to find a gift for someone you love? We've got you covered!\nOur ready-made sets take the guesswork out and give you our bestselling scents.\nThey're also 33% cheaper than the regular price, which means you get one scent for free!\nAnd if you want more, build your own set and save 30%!",
         "button_1_label": "See the gift sets",
-        "button_2_label": "Build your set and save 40%"
+        "button_2_label": "Build your set, save 30%"
       }
     },
     "trust": {
@@ -385,7 +385,8 @@
       "settings": {
         "image": "shopify://shop_images/geschenkguide-fur-alle.webp",
         "anchor": "build-your-own",
-        "discount_steps": "2:25,4:30,6:35,8:40",
+        "discount_steps": "2:30",
+        "flat_text": "30% off your whole order from 2 scents",
         "discount_collections": "all,bestseller-singles,black-utique",
         "pool_collection": "bestseller-singles",
         "pool_limit": 200,
@@ -393,7 +394,7 @@
         "pool_extra": "black-utique:100ml",
         "eyebrow": "Build your own",
         "heading": "Build your own set",
-        "text": "Add as many 50 ml scents to your cart as you like. Save 25% from 2 scents, 30% from 4, 35% from 6 and 40% from 8.",
+        "text": "Add as many 50 ml scents to your cart as you like. Christmas sale: 30% off your whole order from 2 scents.",
         "inspired_word": "Inspired by",
         "number_label": "No. [n]",
         "presets_label": "Add a ready-made gift set",
@@ -533,13 +534,13 @@
       "settings": {
         "eyebrow": "Still deciding?",
         "heading": "Not ready yet? Get the deals first.",
-        "text": "Our Christmas deals are coming soon. Sign up and be the first to know when they go live.",
+        "text": "Our Christmas deal is live now. Sign up and get the next deal first.",
         "chips_label": "You're shopping for",
         "chip_labels": "Her,Him,Both,Me",
         "placeholder": "Your email address",
         "button_label": "Let me know",
         "fine_print": "<p>No spam. Unsubscribe any time.</p>",
-        "success_text": "Thanks, you're in. We'll let you know as soon as the deals are live."
+        "success_text": "Thanks, you're in. You'll get the next deal first."
       }
     },
     "good_to_know": {

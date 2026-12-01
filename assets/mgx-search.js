@@ -11,16 +11,23 @@
  * - The phone's back button closes it (history entry), Esc and the X too; the query is kept for the
  *   next open. Arrow keys move the highlighted row, Enter opens it (or the full results page).
  * - Fires mgx:search:open / mgx:search:close on document and sets html.mgx-search-open while open.
+ * - Price comparison (port of tryscent.co's search step B): above the scent rows, designer perfumes that have a
+ *   designer price (custom.original_retail_price, window.mgxCompare.find, assets/mgx-compare.js) are listed by name,
+ *   house and gender pill, then "Our scents". Picking a perfume row opens step B in [data-mgx-search-compare]: our
+ *   scent(s) vs the designer price. Its back button (mgx:compare:back), typing, or the phone's back button (step B
+ *   has its own history entry) return to the rows with the query kept. Scent rows open the product page as before.
  *
  * window.mgxSearch = { open(opener?), close() }
  */
 (() => {
   if (window.mgxSearch) return;
 
-  const INDEX_KEY = 'mgxSearchIndex:v1';
+  // v2: comparison fields (g, rp, di, v); older cached copies are dropped.
+  const INDEX_KEY = 'mgxSearchIndex:v2';
   const QUERY_KEY = 'mgxSearchQuery:v1';
   const INDEX_TTL = 30 * 60 * 1000;
   const MAX_ROWS = 20;
+  const PERFUME_LIMIT = 8;
 
   const designMode = () => !!(window.Shopify && window.Shopify.designMode);
   const getRoot = () => document.querySelector('[data-mgx-search]');
@@ -47,8 +54,11 @@
     opener: null,
     prevOverflow: '',
     query: '',
-    hits: [],
+    hits: [], // rows: { kind: 'perfume', name, house, g, ids } (mgxCompare) | an index item (our scent)
     active: -1,
+    step: 'find', // 'find' (rows) | 'compare' (step B)
+    cmpPushed: false, // step B's own history entry ({ mgxSearch, cmp }) is on top, above ours
+    cmpPerfume: null, // the perfume step B shows (or last showed), for a forward step back onto its entry
   };
 
   // ---------- elements ----------
@@ -67,6 +77,7 @@
       list: root.querySelector('[data-mgx-search-list]'),
       all: root.querySelector('[data-mgx-search-all]'),
       emptyCats: root.querySelector('[data-mgx-search-empty]'),
+      compare: root.querySelector('[data-mgx-search-compare]'),
       status: root.querySelector('[data-mgx-search-status]'),
       text: root.dataset,
     };
@@ -94,7 +105,9 @@
   const readCache = (key) => {
     try {
       const data = JSON.parse(store('get', INDEX_KEY) || 'null');
-      if (data && data.k === key && Array.isArray(data.items) && Date.now() - data.t < INDEX_TTL) return data.items;
+      if (data && data.k === key && Array.isArray(data.items) && Date.now() - data.t < INDEX_TTL && (!data.items.length || 'g' in data.items[0])) {
+        return data.items;
+      }
     } catch (e) {}
     return null;
   };
@@ -125,8 +138,11 @@
       .then((body) => {
         const data = JSON.parse(body);
         if (!data || !Array.isArray(data.items)) throw new Error('mgx-search: unexpected index');
-        // Cached before any scoring, so the memoised haystacks (item._hay) never go into storage.
-        store('set', INDEX_KEY, JSON.stringify({ t: Date.now(), k: key, items: data.items }));
+        // Cached before any scoring, so the memoised haystacks (item._hay) never go into storage. An index without
+        // the gender field is an older render still served right after a theme update: use it, don't keep it.
+        if (!data.items.length || 'g' in data.items[0]) {
+          store('set', INDEX_KEY, JSON.stringify({ t: Date.now(), k: key, items: data.items }));
+        }
         items = data.items;
         loading = null;
         onIndexSettled();
@@ -246,7 +262,7 @@
 
   const setActive = (index, scroll) => {
     if (!ui) return;
-    const rows = ui.list.children;
+    const rows = ui.list.querySelectorAll('[role="option"]');
     const previous = rows[state.active];
     if (previous) {
       previous.classList.remove('is-active');
@@ -288,6 +304,31 @@
     );
   };
 
+  // A designer perfume row (tryscent.co's perfume suggestion): name + house, gender pill; opens step B.
+  const perfumeHtml = (perfume, index, terms) => {
+    const id = `${ui.list.id}-opt-${index}`;
+    const cmp = window.mgxCompare;
+    const house = perfume.house ? `<span class="mgx-search__insp">${highlight(perfume.house, terms)}</span>` : '';
+    return (
+      `<li class="mgx-search__row mgx-search__row--perfume" id="${id}" role="option" aria-selected="false" data-index="${index}">` +
+      `<span class="mgx-search__link mgx-search__link--perfume">` +
+      `<span class="mgx-search__text"><span class="mgx-search__title">${highlight(perfume.name, terms)}</span>${house}</span>` +
+      (cmp ? cmp.genderHtml(perfume.g) : '') +
+      '</span></li>'
+    );
+  };
+
+  const findPerfumes = (query) => {
+    const cmp = window.mgxCompare;
+    if (!cmp || typeof cmp.find !== 'function' || !ui.compare) return [];
+    try {
+      return cmp.find(items, query, PERFUME_LIMIT);
+    } catch (e) {
+      if (window.console) console.warn('mgx-search compare', e);
+      return [];
+    }
+  };
+
   const showRows = (html) => {
     ui.list.innerHTML = html;
     state.active = -1;
@@ -297,6 +338,8 @@
 
   function render() {
     if (!getUi()) return;
+    // Step B covers the rows; the index or the matcher arriving late must not show them under it.
+    if (state.step === 'compare') return;
     const raw = ui.input.value;
     const shown = raw.trim();
     state.query = raw;
@@ -346,7 +389,9 @@
     });
     // Score first, then title (as the plan ranks), then catalogue order.
     scored.sort((a, b) => b[0] - a[0] || byTitle(a[2], b[2]) || a[1] - b[1]);
-    state.hits = scored.slice(0, MAX_ROWS).map((entry) => entry[2]);
+    const scents = scored.slice(0, MAX_ROWS).map((entry) => entry[2]);
+    const perfumeRows = findPerfumes(query);
+    state.hits = perfumeRows.concat(scents);
 
     if (!state.hits.length) {
       showRows('');
@@ -361,13 +406,118 @@
 
     ui.msg.hidden = true;
     ui.all.hidden = false;
-    showRows(state.hits.map((item, index) => rowHtml(item, index, query.terms)).join(''));
+    const groupLabel = perfumeRows.length && scents.length ? window.mgxCompare.texts().group : '';
+    const group = groupLabel ? `<li class="mgx-search__group" role="presentation">${escapeHtml(groupLabel)}</li>` : '';
+    showRows(
+      perfumeRows.map((perfume, index) => perfumeHtml(perfume, index, query.terms)).join('') +
+        group +
+        scents.map((item, index) => rowHtml(item, perfumeRows.length + index, query.terms)).join('')
+    );
     setActive(0, false);
-    setStatus(fill(ui.text.countText, { count: scored.length }));
+    setStatus(fill(ui.text.countText, { count: scored.length + perfumeRows.length }));
   }
 
   const go = (url) => {
     if (url) window.location.assign(url);
+  };
+
+  // ---------- step B (price comparison) ----------
+  const warn = (error) => {
+    if (window.console) console.warn('mgx-search compare', error);
+  };
+
+  // fromHistory: a forward step onto step B's own entry, which is already there (no new entry).
+  const showCompare = (perfume, fromHistory) => {
+    const cmp = window.mgxCompare;
+    if (!ui.compare || !cmp || typeof cmp.show !== 'function' || !items) {
+      // No step B on this page: the page of our scent made after it.
+      const first = items && items.find((item) => String(item.id) === String(perfume.ids[0]));
+      go(first && first.url);
+      return;
+    }
+    state.step = 'compare';
+    state.cmpPerfume = perfume;
+    ui.start.hidden = true;
+    ui.results.hidden = true;
+    ui.compare.hidden = false;
+    ui.input.setAttribute('aria-expanded', 'false');
+    ui.input.removeAttribute('aria-activedescendant');
+    ui.root.scrollTop = 0;
+    // mgxCompare renders at once (no feed to wait for), so an empty panel is known right here.
+    let shown = false;
+    try {
+      cmp.show(ui.compare, { perfume, items }).catch(warn);
+      shown = !!ui.compare.firstChild;
+    } catch (error) {
+      warn(error);
+    }
+    if (!shown) {
+      // Nothing to compare after all (data changed): back to the rows, our scent's page instead.
+      showFind(false);
+      render();
+      const first = items.find((item) => String(item.id) === String(perfume.ids[0]));
+      go(first && first.url);
+      return;
+    }
+    // Step B gets its own history entry, so the phone's back button returns to the rows instead of closing.
+    if (!fromHistory && state.pushed && !state.cmpPushed && !designMode()) {
+      try {
+        window.history.pushState({ mgxSearch: true, cmp: true }, '');
+        state.cmpPushed = true;
+      } catch (e) {}
+    }
+    // The phone keyboard goes down so the comparison is visible; Tab and Esc keep working inside the dialog.
+    const back = ui.compare.querySelector('[data-mgx-cmp-back]');
+    if (back) back.focus({ preventScroll: true });
+  };
+
+  // Leaving step B inside the overlay (back button, typing): step off its history entry without closing.
+  const popCompareEntry = () => {
+    if (!state.cmpPushed) return;
+    state.cmpPushed = false;
+    const entry = window.history.state;
+    if (entry && entry.cmp) {
+      state.skipPop += 1;
+      window.history.back();
+    }
+  };
+
+  // Back to the rows (query untouched). render() decides between the start screen and the results.
+  function showFind(focus) {
+    if (!ui) return;
+    if (state.step === 'compare') {
+      state.step = 'find';
+      const cmp = window.mgxCompare;
+      if (ui.compare) {
+        if (cmp && typeof cmp.clear === 'function') {
+          try {
+            cmp.clear(ui.compare);
+          } catch (e) {}
+        }
+        ui.compare.hidden = true;
+      }
+      ui.root.scrollTop = 0;
+    }
+    if (focus) {
+      ui.input.focus({ preventScroll: true });
+      try {
+        const end = ui.input.value.length;
+        ui.input.setSelectionRange(end, end);
+      } catch (e) {}
+    }
+  }
+
+  const leaveCompare = () => {
+    popCompareEntry();
+    showFind(true);
+    render();
+  };
+
+  const pick = (index) => {
+    const hit = state.hits[index];
+    if (!hit) return;
+    if (hit.kind === 'perfume') showCompare(hit);
+    else go(hit.url);
   };
 
   let collator = null;
@@ -419,6 +569,7 @@
     state.prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     document.documentElement.classList.add('mgx-search-open');
+    showFind(false);
     if (!ui.input.value && state.query) ui.input.value = state.query;
     // Focus in the same tap, so the phone keyboard comes up (iOS ignores focus() after a delay).
     if (options.focus !== false) {
@@ -456,24 +607,30 @@
     if (ui) {
       ui.root.classList.remove('is-visible');
       ui.root.hidden = true;
+      showFind(false);
     }
     document.body.style.overflow = state.prevOverflow;
     document.documentElement.classList.remove('mgx-search-open');
 
-    const onOurEntry = !!(window.history.state && window.history.state.mgxSearch);
+    const entry = window.history.state;
+    const onOurEntry = !!(entry && entry.mgxSearch);
     if (!options.fromHistory && state.pushed && onOurEntry) {
       if (state.restored) {
         // The page was reloaded on our entry, so the entry below belongs to an older document and
         // going back would reload the page: mark this entry as "closed" instead.
+        // shortcut: closing from step B after such a reload leaves our base entry under it (one extra back
+        // press reopens the search); fine while reloads inside the overlay are rare (same as tryscent.co).
         try {
           window.history.replaceState(null, '');
         } catch (e) {}
       } else {
+        // From step B: off its entry and ours in one traversal (one popstate to skip).
         state.skipPop += 1;
-        window.history.back();
+        window.history.go(state.cmpPushed && entry.cmp ? -2 : -1);
       }
     }
     state.pushed = false;
+    state.cmpPushed = false;
     state.restored = false;
 
     if (!options.keepFocus) {
@@ -496,6 +653,14 @@
 
   const onInputKeydown = (event) => {
     if (event.isComposing || event.keyCode === 229) return;
+    // In step B the field still shows the query: arrows or Enter there go back to the rows.
+    if (state.step === 'compare') {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Enter') {
+        event.preventDefault();
+        leaveCompare();
+      }
+      return;
+    }
     const count = state.hits.length;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       if (!count) return;
@@ -507,8 +672,7 @@
       setActive(next, true);
     } else if (event.key === 'Enter') {
       event.preventDefault();
-      const hit = state.hits[state.active];
-      if (hit) go(hit.url);
+      if (state.hits[state.active]) pick(state.active);
       else if (ui.input.value.trim()) go(viewAllUrl(ui.input.value.trim()));
     }
   };
@@ -546,8 +710,16 @@
     if (target.closest('[data-mgx-search-clear]')) {
       event.preventDefault();
       ui.input.value = '';
-      render();
+      if (state.step === 'compare') leaveCompare();
+      else render();
       ui.input.focus({ preventScroll: true });
+      return;
+    }
+    // A designer perfume row: step B.
+    const perfumeRow = target.closest('.mgx-search__row--perfume');
+    if (perfumeRow && ui.list.contains(perfumeRow)) {
+      event.preventDefault();
+      pick(Number(perfumeRow.dataset.index));
       return;
     }
     const term = target.closest('[data-mgx-search-term]');
@@ -576,7 +748,13 @@
   function bind(refs) {
     if (refs.root.dataset.mgxSearchReady) return;
     refs.root.dataset.mgxSearchReady = '1';
-    refs.input.addEventListener('input', render);
+    // Typing while step B shows: back to the rows for the new query.
+    refs.input.addEventListener('input', () => {
+      if (state.step === 'compare') leaveCompare();
+      else render();
+    });
+    // mgx-compare.js back button: to the rows (and off step B's history entry), query kept, caret in the field.
+    refs.root.addEventListener('mgx:compare:back', leaveCompare);
     refs.input.addEventListener('keydown', onInputKeydown);
     refs.root.addEventListener('keydown', onRootKeydown);
     refs.root.addEventListener('click', onRootClick);
@@ -628,6 +806,18 @@
     const entry = event.state;
     if (entry && entry.mgxSearch) {
       if (!state.open) open(null, { fromHistory: true, focus: false });
+      if (state.open && entry.cmp) {
+        // Forward onto step B's entry: show that perfume again.
+        state.cmpPushed = true;
+        if (state.step !== 'compare' && state.cmpPerfume && items) showCompare(state.cmpPerfume, true);
+      } else if (state.open) {
+        // Back from step B onto our base entry: the rows, the overlay stays open.
+        state.cmpPushed = false;
+        if (state.step === 'compare') {
+          showFind(true);
+          render();
+        }
+      }
       event.stopImmediatePropagation();
     } else if (state.open) {
       close({ fromHistory: true });
@@ -657,6 +847,8 @@
       document.body.style.overflow = state.prevOverflow;
       document.documentElement.classList.remove('mgx-search-open');
     }
+    // The re-rendered section has an empty, hidden step B.
+    state.step = 'find';
     ui = null;
     if (!getUi()) return;
     if (state.query) ui.input.value = state.query;

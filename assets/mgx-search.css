@@ -511,6 +511,338 @@
   display: block;
 }
 
+/* ---------- price comparison (assets/mgx-compare.js), tryscent.co's step B in MAGYX tokens ---------- */
+/* Step A: designer perfume rows above "Our scents". */
+.mgx-search .mgx-search__group {
+  margin: 0;
+  padding: 18px 6px 6px;
+  color: #6b6b6b;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  list-style: none;
+}
+
+.mgx-search__link--perfume {
+  justify-content: space-between;
+  min-height: 56px;
+  cursor: pointer;
+}
+
+/* Gender pill (perfume rows and the step B title). */
+.mgx-search__gender {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  padding: 3px 9px;
+  border: 1px solid var(--mgx-black, #100F0D);
+  border-radius: 999px;
+  background: var(--mgx-white, #FFFFFF);
+  color: var(--mgx-black, #100F0D);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 14px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mgx-search__gender--man {
+  border-color: var(--mgx-black, #100F0D);
+  background: var(--mgx-black, #100F0D);
+  color: var(--mgx-white, #FFFFFF);
+}
+
+.mgx-search__gender--unisex {
+  border-color: rgba(16, 15, 13, 0.12);
+  background: #F4F4F3;
+}
+
+/* Step B. */
+.mgx-search__compare {
+  padding: 4px 0 0;
+}
+
+.mgx-cmp {
+  container-type: inline-size;
+  color: var(--mgx-black, #100F0D);
+}
+
+.mgx-cmp__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mgx-search .mgx-cmp__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+  margin: 0;
+  color: var(--mgx-black, #100F0D);
+  font-family: inherit;
+  font-size: 19px;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 23px;
+  text-transform: none;
+}
+
+.mgx-cmp__back {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid rgba(16, 15, 13, 0.12);
+  border-radius: 999px;
+  background: var(--mgx-white, #FFFFFF);
+  color: var(--mgx-black, #100F0D);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 16px;
+  cursor: pointer;
+  transition: border-color 120ms ease;
+}
+
+.mgx-cmp__back svg {
+  display: block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.mgx-cmp__back:hover {
+  border-color: var(--mgx-black, #100F0D);
+}
+
+.mgx-search .mgx-cmp__list {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mgx-cmp__row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid rgba(16, 15, 13, 0.08);
+  border-radius: 14px;
+  background: var(--mgx-white, #FFFFFF);
+  list-style: none;
+}
+
+/* The whole row opens our product page (assets/mgx-compare.js). */
+.mgx-cmp__row[data-mgx-cmp-href] {
+  cursor: pointer;
+}
+
+.mgx-cmp__row--ours {
+  border-color: rgba(16, 15, 13, 0.2);
+}
+
+.mgx-cmp__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #F4F4F3;
+  color: #8a8a8a;
+}
+
+.mgx-cmp__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* The designer bottle, blurred as on the product page (sections/fmx-main-product.liquid). */
+.mgx-cmp__media--blur img {
+  filter: blur(2px);
+}
+
+.mgx-cmp__media svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.mgx-cmp__main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.mgx-cmp__shop {
+  color: var(--mgx-black, #100F0D);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 13px;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.mgx-cmp__tag {
+  display: block;
+  width: fit-content;
+  margin-top: 6px;
+  padding: 2.5px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  color: #6b7280;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 11px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mgx-cmp__name {
+  margin-top: 10px;
+  color: #6b6b6b;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.mgx-cmp__row--ours .mgx-cmp__name {
+  margin-top: 4px;
+  color: var(--mgx-black, #100F0D);
+}
+
+.mgx-cmp__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 0;
+  text-align: right;
+}
+
+.mgx-cmp__price {
+  color: var(--mgx-black, #100F0D);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 15px;
+  white-space: nowrap;
+}
+
+.mgx-cmp__ml {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.mgx-search .mgx-cmp__size {
+  margin-top: 6px;
+  color: #6b6b6b;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.mgx-cmp__soldout {
+  margin-top: 6px;
+  color: #8a8a8a;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+}
+
+.mgx-cmp__actions {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.mgx-cmp__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 6px 4px;
+  color: #6b6b6b;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+/* About 40px to tap. */
+.mgx-cmp__link::after {
+  content: '';
+  position: absolute;
+  inset: -6px -2px;
+}
+
+.mgx-cmp__link:hover {
+  color: var(--mgx-black, #100F0D);
+}
+
+/* The saving, along the bottom of our row. */
+.mgx-cmp__save {
+  grid-column: 1 / -1;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(24, 64, 49, 0.08);
+  color: var(--mgx-accent, #184031);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+.mgx-cmp__back:focus-visible,
+.mgx-cmp__link:focus-visible {
+  outline: 2px solid var(--mgx-black, #100F0D);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+@container (min-width: 520px) {
+  .mgx-cmp__row {
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    gap: 14px;
+    padding: 12px 16px;
+  }
+
+  .mgx-cmp__media {
+    width: 64px;
+    height: 64px;
+  }
+
+  .mgx-search .mgx-cmp__title {
+    font-size: 22px;
+    line-height: 27px;
+  }
+}
+
 /* Last, so [hidden] beats every display value above. */
 .mgx-search[hidden],
 .mgx-search [hidden][hidden] {

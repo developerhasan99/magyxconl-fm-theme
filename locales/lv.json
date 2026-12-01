@@ -3935,6 +3935,23 @@
       "step_error": "Jūs varat šo preci pievienot tikai {{ step }} soļu intervālos"
     }
   },
+  "mgx_search": {
+    "compare": {
+      "group": "Mūsu smaržas",
+      "title": "Cenu salīdzinājums",
+      "back": "Meklēt vēlreiz",
+      "shop": "MAGYX",
+      "ours": "Mūsu cena",
+      "ours_name": "MAGYX Nr. {number}",
+      "designer": "Dizainera smaržas",
+      "per_100ml": "{price} par 100 ml",
+      "save": "Jūs ietaupāt {amount} ({percent}%)",
+      "view_product": "Skatīt produktu",
+      "man": "Vīriešiem",
+      "woman": "Sievietēm",
+      "unisex": "Uniseks"
+    }
+  },
   "mp_trust": {
     "europe_title": "Ražots Eiropā",
     "europe_text": "Bez ftalātiem un parabēniem. Bez hormonu darbību traucējošām vielām.",

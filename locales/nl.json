@@ -4243,6 +4243,23 @@
       }
     }
   },
+  "mgx_search": {
+    "compare": {
+      "group": "Onze geuren",
+      "title": "Prijsvergelijking",
+      "back": "Opnieuw zoeken",
+      "shop": "MAGYX",
+      "ours": "Onze prijs",
+      "ours_name": "MAGYX Nr. {number}",
+      "designer": "Designerparfum",
+      "per_100ml": "{price} per 100 ml",
+      "save": "Je bespaart {amount} ({percent}%)",
+      "view_product": "Bekijk product",
+      "man": "Heren",
+      "woman": "Dames",
+      "unisex": "Unisex"
+    }
+  },
   "mp_trust": {
     "europe_title": "Gemaakt in Europa",
     "europe_text": "Zonder ftalaten en parabenen. Geen hormoonverstorende stoffen.",

@@ -28,6 +28,11 @@
   # Discount steps "min:percent" pairs, sorted as typed
   assign bb_steps_json = ''
   assign bb_steps = st.discount_steps | default: '2:25,4:30,6:35,8:40' | split: ','
+  # Flat offer text set: no bottle steps, the bar shows the Kite goals only
+  assign bb_flat = st.flat_text | strip
+  if bb_flat != blank
+    assign bb_steps = '' | split: ','
+  endif
   assign bb_first_min = 0
   assign bb_first_pct = 0
   for s in bb_steps
@@ -87,6 +92,10 @@
   assign tx_to_one = st.to_one_label | default: 'Add [n] more scent for [pct]% off'
   assign tx_to_many = st.to_many_label | default: 'Add [n] more scents for [pct]% off'
   assign tx_top = st.top_label | default: 'Top discount unlocked'
+  if bb_flat != blank
+    assign tx_start = bb_flat
+    assign tx_top = bb_flat
+  endif
   assign tx_save = st.save_label | default: 'You save [amount]'
   assign tx_step = st.step_label | default: '[n] scents'
   assign tx_added = st.added_label | default: 'Added to your cart'
@@ -590,6 +599,12 @@
       "id": "discount_steps",
       "label": "Steps (count:percent)",
       "default": "2:25,4:30,6:35,8:40"
+    },
+    {
+      "type": "text",
+      "id": "flat_text",
+      "label": "Flat offer text",
+      "info": "When set, the bottle steps are hidden: the bar shows only the Kite goals and this line replaces the step text (e.g. 30% off your whole order)."
     },
     {
       "type": "text",

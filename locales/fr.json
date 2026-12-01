@@ -3650,6 +3650,23 @@
       }
     }
   },
+  "mgx_search": {
+    "compare": {
+      "group": "Nos parfums",
+      "title": "Comparaison de prix",
+      "back": "Nouvelle recherche",
+      "shop": "MAGYX",
+      "ours": "Notre prix",
+      "ours_name": "MAGYX Nr. {number}",
+      "designer": "Parfum de créateur",
+      "per_100ml": "{price} les 100 ml",
+      "save": "Vous économisez {amount} ({percent} %)",
+      "view_product": "Voir le produit",
+      "man": "Homme",
+      "woman": "Femme",
+      "unisex": "Unisexe"
+    }
+  },
   "mp_trust": {
     "europe_title": "Fabriqué en Europe",
     "europe_text": "Sans phtalates ni parabènes. Aucun perturbateur endocrinien.",

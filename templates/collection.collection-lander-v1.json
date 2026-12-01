@@ -198,6 +198,7 @@
       "blocks": {
         "tier_1": {
           "type": "tier",
+          "disabled": true,
           "settings": {
             "label": "Buy 2",
             "value": "25%",
@@ -207,6 +208,7 @@
         },
         "tier_2": {
           "type": "tier",
+          "disabled": true,
           "settings": {
             "label": "Buy 4",
             "value": "30%",
@@ -217,14 +219,15 @@
         "tier_3": {
           "type": "tier",
           "settings": {
-            "label": "Buy 6",
-            "value": "35%",
+            "label": "FROM 2 PERFUMES",
+            "value": "30%",
             "badge": "",
-            "highlight": false
+            "highlight": true
           }
         },
         "tier_4": {
           "type": "tier",
+          "disabled": true,
           "settings": {
             "label": "Buy 8+",
             "value": "40%",
@@ -240,16 +243,16 @@
         "tier_4"
       ],
       "settings": {
-        "image": "shopify://shop_images/Magyx-BF-Red-01.webp",
-        "mobile_image": "shopify://shop_images/MAGYX_Perfume_Collection_Glow.webp",
+        "image": "shopify://shop_images/geschenkguide-hero-desktop.webp",
+        "mobile_image": "shopify://shop_images/geschenkguide-hero-mobile.webp",
         "min_height": 600,
-        "accent_color": "#ff3b3b",
-        "background_color": "#070707",
+        "accent_color": "#e0323c",
+        "background_color": "#0b1e18",
         "display_font": "anton_n4",
-        "eyebrow": "Only this week",
-        "title": "Black Friday",
-        "subtitle": "The more you buy, the more you save.",
-        "note": "<p>Add 2 perfumes to the cart and get <strong>25% off</strong>, up to <strong>40%</strong> when you buy 8 or more. The discount is applied automatically at checkout.</p>",
+        "eyebrow": "Only at Christmas",
+        "title": "Christmas Sale",
+        "subtitle": "30% OFF YOUR WHOLE ORDER",
+        "note": "<p><strong>Get a FREE Beauty Box with orders from €70</strong></p>",
         "button_text": "",
         "shipping_text": "Free shipping over €50"
       }

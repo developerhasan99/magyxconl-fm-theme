@@ -129,7 +129,7 @@
     "show_cart_note": false,
     "cart_drawer_collection": "bestsellers",
     "cart_color_scheme": "scheme-1",
-    "product_card_promo_text": "Black Friday: 40% off + 2 bottles as a bonus!",
+    "product_card_promo_text": "Christmas sale: 30% off from 2 bottles!",
     "fuel06_pdp_templates": "quantity-breaker,expressive-notes,quantity-breaker-no-insp,expressive-notes-no-insp,e-notes-sof",
     "fuel06_pdp_lead": "Not your scent?",
     "fuel06_pdp_link": "Find your designer scent for less",
@@ -318,6 +318,17 @@
           "button_label": "#334fb4",
           "secondary_button_label": "#ffffff",
           "shadow": "#121212"
+        }
+      },
+      "scheme-xmas": {
+        "settings": {
+          "background": "#0e3b27",
+          "background_gradient": "",
+          "text": "#ffffff",
+          "button": "#ffffff",
+          "button_label": "#0e3b27",
+          "secondary_button_label": "#ffffff",
+          "shadow": "#0a2a1c"
         }
       },
       "scheme-4ecf9bcf-7887-4727-9c21-991f25dd397a": {

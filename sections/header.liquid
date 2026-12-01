@@ -79,7 +79,7 @@
 </style>
 
 {%- style -%}
-  {%- if section.settings.pm_logo_on_header == blank and section.settings.color_scheme.id == 'scheme-4' -%}
+  {%- if section.settings.pm_logo_on_header == blank and section.settings.color_scheme.id == 'scheme-4' or section.settings.pm_logo_on_header == blank and section.settings.color_scheme.id == 'scheme-xmas' -%}
     .header-wrapper .header__heading-logo {
       filter: invert(1);
       mix-blend-mode: screen;

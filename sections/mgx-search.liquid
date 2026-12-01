@@ -9,9 +9,15 @@
   Before typing: category pills (links), scent pills (type their word into the field), set cards and
   a hint. While typing: up to 20 result rows plus a link to the full /search page.
   The input has no name attribute, so search apps that bind to name="q" leave it alone.
+
+  Price comparison (port of tryscent.co's search step B, assets/mgx-compare.js): while typing, designer
+  perfumes with a designer price (custom.original_retail_price) come first as rows (name, house, gender),
+  then "Our scents". Picking one fills [data-mgx-search-compare]: our scent vs the designer price, per
+  100 ml and the saving. Its labels are locale keys (mgx_search.compare.*) in the hidden texts below.
 {%- endcomment -%}
 {{ 'mgx-search.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'mgx-search-core.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'mgx-compare.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'mgx-search.js' | asset_url }}" defer="defer"></script>
 
 {%- liquid
@@ -222,7 +228,27 @@
       {%- endif -%}
     </div>
 
+    <section class="mgx-search__compare" data-mgx-search-compare hidden></section>
+
     <p class="mgx-search__status visually-hidden" role="status" aria-live="polite" data-mgx-search-status></p>
+  </div>
+
+  {%- comment -%} Labels for assets/mgx-compare.js (step B and the perfume rows), one element each. {%- endcomment -%}
+  <div class="mgx-search__texts" hidden>
+    <span data-mgx-cmp-text="group">{{ 'mgx_search.compare.group' | t }}</span>
+    <span data-mgx-cmp-text="title">{{ 'mgx_search.compare.title' | t }}</span>
+    <span data-mgx-cmp-text="back">{{ 'mgx_search.compare.back' | t }}</span>
+    <span data-mgx-cmp-text="shop">{{ 'mgx_search.compare.shop' | t }}</span>
+    <span data-mgx-cmp-text="ours">{{ 'mgx_search.compare.ours' | t }}</span>
+    <span data-mgx-cmp-text="oursName">{{ 'mgx_search.compare.ours_name' | t }}</span>
+    <span data-mgx-cmp-text="designer">{{ 'mgx_search.compare.designer' | t }}</span>
+    <span data-mgx-cmp-text="per100">{{ 'mgx_search.compare.per_100ml' | t }}</span>
+    <span data-mgx-cmp-text="save">{{ 'mgx_search.compare.save' | t }}</span>
+    <span data-mgx-cmp-text="viewProduct">{{ 'mgx_search.compare.view_product' | t }}</span>
+    <span data-mgx-cmp-text="soldOut">{{ 'products.product.sold_out' | t }}</span>
+    <span data-mgx-cmp-text="man">{{ 'mgx_search.compare.man' | t }}</span>
+    <span data-mgx-cmp-text="woman">{{ 'mgx_search.compare.woman' | t }}</span>
+    <span data-mgx-cmp-text="unisex">{{ 'mgx_search.compare.unisex' | t }}</span>
   </div>
 </div>
 
