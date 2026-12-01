@@ -317,6 +317,104 @@
     "header": {
       "type": "header",
       "blocks": {
+        "nav_category_gifts": {
+          "type": "nav_category",
+          "settings": {
+            "label": "Gift guide",
+            "url": "shopify://pages/gift-guide",
+            "image": "shopify://shop_images/geschenkguide-hero-mobile.webp"
+          }
+        },
+        "nav_category_her": {
+          "type": "nav_category",
+          "settings": {
+            "label": "For Her",
+            "collection": "alle-damesgeuren",
+            "image": "shopify://shop_images/Magyx_Website_02.webp"
+          }
+        },
+        "nav_category_him": {
+          "type": "nav_category",
+          "settings": {
+            "label": "For Him",
+            "collection": "alle-herengeuren",
+            "image": "shopify://shop_images/Magyx_Website_01.jpg"
+          }
+        },
+        "nav_category_unisex": {
+          "type": "nav_category",
+          "settings": {
+            "label": "Unisex",
+            "collection": "unisex",
+            "image": "shopify://shop_images/Magyx_Website_03.webp"
+          }
+        },
+        "nav_family_vanilla": {
+          "type": "nav_family",
+          "settings": {
+            "emoji": "🍦",
+            "label": "Vanilla",
+            "url": "/search?q=vanilla&options%5Bprefix%5D=last"
+          }
+        },
+        "nav_family_fresh": {
+          "type": "nav_family",
+          "settings": {
+            "emoji": "🌿",
+            "label": "Fresh",
+            "url": "/search?q=fresh&options%5Bprefix%5D=last"
+          }
+        },
+        "nav_family_woody": {
+          "type": "nav_family",
+          "settings": {
+            "emoji": "🪵",
+            "label": "Woody",
+            "url": "/search?q=woody&options%5Bprefix%5D=last"
+          }
+        },
+        "nav_family_floral": {
+          "type": "nav_family",
+          "settings": {
+            "emoji": "🌸",
+            "label": "Floral",
+            "url": "/search?q=floral&options%5Bprefix%5D=last"
+          }
+        },
+        "nav_family_amber": {
+          "type": "nav_family",
+          "settings": {
+            "emoji": "🌙",
+            "label": "Amber",
+            "url": "/search?q=amber&options%5Bprefix%5D=last"
+          }
+        },
+        "nav_family_sweet": {
+          "type": "nav_family",
+          "settings": {
+            "emoji": "🍓",
+            "label": "Sweet",
+            "url": "/search?q=gourmand&options%5Bprefix%5D=last"
+          }
+        },
+        "nav_deal_3x50": {
+          "type": "nav_deal",
+          "settings": {
+            "product": "3-x-50ml-geurgarderobe-44",
+            "title": "",
+            "badge": "",
+            "image": ""
+          }
+        },
+        "nav_deal_6x50": {
+          "type": "nav_deal",
+          "settings": {
+            "product": "6-x-50ml-geurgarderobe-64",
+            "title": "",
+            "badge": "Best value",
+            "image": ""
+          }
+        },
         "menu_item_giftguide": {
           "type": "menu_item",
           "settings": {
@@ -327,14 +425,14 @@
         "sub_menu_items_im8CWQ": {
           "type": "sub_menu_items",
           "settings": {
-            "label": "For Her",
+            "label": "Women's scents by occasion",
             "link_list": "for-her"
           }
         },
         "sub_menu_items_M8nfJY": {
           "type": "sub_menu_items",
           "settings": {
-            "label": "For Him",
+            "label": "Men's scents by occasion",
             "link_list": "for-him"
           }
         },
@@ -343,7 +441,8 @@
           "settings": {
             "label": "Unisex",
             "url": "shopify://collections/unisex"
-          }
+          },
+          "disabled": true
         },
         "menu_item_keTJid": {
           "type": "menu_item",
@@ -368,6 +467,18 @@
         }
       },
       "block_order": [
+        "nav_category_gifts",
+        "nav_category_her",
+        "nav_category_him",
+        "nav_category_unisex",
+        "nav_family_vanilla",
+        "nav_family_fresh",
+        "nav_family_woody",
+        "nav_family_floral",
+        "nav_family_amber",
+        "nav_family_sweet",
+        "nav_deal_3x50",
+        "nav_deal_6x50",
         "menu_item_giftguide",
         "sub_menu_items_im8CWQ",
         "sub_menu_items_M8nfJY",
@@ -382,9 +493,9 @@
         "menu": "main-menu",
         "mobile_menu": "",
         "search_style": "icon",
-        "show_category_row": true,
+        "show_category_row": false,
         "category_menu": "main-menu",
-        "menu_type_desktop": "dropdown",
+        "menu_type_desktop": "drawer",
         "sticky_header_type": "on-scroll-up",
         "show_line_separator": false,
         "color_scheme": "scheme-xmas",
@@ -394,7 +505,21 @@
         "enable_customer_avatar": true,
         "margin_bottom": 0,
         "padding_top": 0,
-        "padding_bottom": 0
+        "padding_bottom": 0,
+        "nav_accent": "#d4a72c",
+        "nav_accent_text": "#121212",
+        "nav_card_bg": "#0f3d27",
+        "nav_search_placeholder": "Search perfume or brand",
+        "nav_show_card": true,
+        "nav_card_eyebrow": "Price comparison",
+        "nav_card_title": "Search & compare",
+        "nav_card_text": "Compare the price of your scent instantly",
+        "nav_card_button": "Search",
+        "nav_label_categories": "Shop by category",
+        "nav_label_families": "Scent families",
+        "nav_label_deals": "Perfume sets",
+        "nav_deal_sub": "Set price · save [percent]%",
+        "nav_label_more": "More"
       }
     },
     "mgx_search": {
