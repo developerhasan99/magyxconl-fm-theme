@@ -1,160 +1,309 @@
 {%- comment -%}
-  fmx-variant-selector (aaroma.co): aaroma's snippets/reactive-variant-selector.liquid buying function (sizes 30 / 50 /
-  100 ml, 50 ml preselected, prices, sold-out alternative, "Inspired By" line property, bundle-mix dropdown for
-  bundle products, variant note, add to cart) in the markup of magicperfume.co snippets/fmx-reactive-atc.liquid
-  (= tryscent.co snippets/fmx-variant-selector.liquid, premium-redesign):
-  "Choose your size" head with hint -> FM size cards (pm-size, flags "Most popular" 50 ml / "Best value" 100 ml,
-  price per ml) -> "Subtotal" line (struck compare-at + price) -> label-only add-to-cart (pm-atc) -> finder link
-  -> payment icons -> badge row. Styles: assets/fmx-pdp.css. Rendered by sections/fmx-main-product.liquid
-  (atc_bundle_builder block, single scents). Texts = locale keys.
+  fmx-variant-selector (Magyxco.nl): retains the existing premium product form, 50 ml default preference,
+  50 ml-only size suppression, subtotal, ATC, finder link, payment icons and shipping badges.
+  Multi-option products now render one row per product option (for example size and concentration).
+  The bundle product flow remains in fmx-bundle-builder.liquid and is intentionally not changed.
 {%- endcomment -%}
 {% liquid
   assign product_form_id = 'product-form-' | append: section.id
   assign selected_variant = product.selected_or_first_available_variant
 
-  # 30 ml and 100 ml are not offered on their own (Adrian, 04.11.2026): a scent with a 50 ml variant shows only 50 ml.
-  # The variants stay in the store (the 3 x 100 ml bundles still use the 100 ml ones).
+  # Preserve the existing single-size rule: if the exact 50 ml variant exists, do not show a size chooser.
   assign has_50 = false
   for variant in product.variants
     assign variant_size = variant.title | downcase | remove: ' '
-
     if variant_size == '50ml'
       assign selected_variant = variant
       assign has_50 = true
       break
     endif
   endfor
+
+  # For products with multiple options (for example 50 ml / 20%), retain the existing 50 ml default preference.
+  if product.options.size > 1 and has_50 == false
+    for variant in product.variants
+      assign variant_title_down = variant.title | downcase
+      if variant_title_down contains '50'
+        assign selected_variant = variant
+        break
+      endif
+    endfor
+  endif
 %}
 
-{% unless product.available %}
-  {% render 'sold-out-alternative', product: product %}
-{% else %}
-{% if product.variants.size > 1 %}
-  {%- comment -%} 50 ml = the only size on offer: no size chooser at all (Adrian, 05.11.2026) {%- endcomment -%}
-  {% unless has_50 %}
-  <div class="pm-size-head">
-    <h2 class="pm-eyebrow pm-size-head__label" id="fmx-size-label-{{ section.id }}">{{ 'aaroma.size.choose' | t }}</h2>
-    <span class="pm-size-head__hint">{{ 'aaroma.size.hint_80' | t }}</span>
-  </div>
+<div id="fmx-variant-selector-{{ section.id }}" class="fmx-variant-selector-root">
+  {% unless product.available %}
+    {% render 'sold-out-alternative', product: product %}
+  {% else %}
+    {% if product.options.size > 1 %}
+      {% comment %} Multi-option picker: separate rows for size, concentration and any additional product options. {% endcomment %}
+      <div class="fmx-multi-variant-selector mb-4" id="variant-selector">
+        {% for option in product.options_with_values %}
+          {% liquid
+            assign option_index = forloop.index0
+            assign option_name_down = option.name | downcase
+            assign first_value_down = option.values.first | downcase
+            assign option_kind = 'other'
+            if option_name_down contains 'size' or option_name_down contains 'volume' or option_name_down contains 'inhoud' or option_name_down contains 'grootte' or option_name_down contains 'pojemno' or option_name_down contains 'storlek' or option_name_down contains 'größe' or first_value_down contains 'ml'
+              assign option_kind = 'size'
+            endif
 
-  <div class="pm-sizes" id="variant-selector" role="group" aria-labelledby="fmx-size-label-{{ section.id }}">
-    {% for variant in product.variants %}
-      {% liquid
-        assign variant_size = variant.title | downcase | remove: ' '
-        if has_50
-          if variant_size == '30ml' or variant_size == '100ml'
-            continue
-          endif
-        endif
-        assign variant_ml = 0
-        if variant.title contains '100'
-          assign variant_ml = 100
-        elsif variant.title contains '50'
-          assign variant_ml = 50
-        elsif variant.title contains '30'
-          assign variant_ml = 30
-        endif
+            if option_kind == 'size'
+              assign option_heading = 'aaroma.size.choose' | t
+            elsif option_name_down contains 'concentratie' or option_name_down contains 'concentration' or option_name_down contains 'strength'
+              assign option_heading = 'Kies concentratie'
+            else
+              assign option_heading = option.name | downcase | prepend: 'Kies '
+            endif
+          %}
 
-        if variant_ml > 0
-          assign price_per_ml = variant.price | times: 1.0 | divided_by: variant_ml
-          assign price_per_ml_money = price_per_ml | money
-        endif
-      %}
-      <button
-        type="button"
-        class="variant-button pm-size{% if variant.id == selected_variant.id %} is-selected{% endif %}"
-        aria-pressed="{% if variant.id == selected_variant.id %}true{% else %}false{% endif %}"
-        data-variant-id="{{ variant.id }}"
-        data-variant-ml="{{ variant_ml }}"
-        data-variant-title="{{ variant.title }}"
-        data-original-price="{{ variant.price | money }}"
-        data-compare-price="{{ variant.compare_at_price | money }}">
-        <span class="pm-size__title">{{ variant.title }}</span>
-        {% if variant_ml == 50 %}
-          <span class="pm-size__flag pm-size__flag--popular">{{ 'aaroma.common.most_popular' | t }}</span>
-        {% endif %}
-        {% if variant_ml == 100 %}
-          <span class="pm-size__flag pm-size__flag--value">{{ 'aaroma.common.best_value' | t }}</span>
-        {% endif %}
-        {% if variant_ml > 0 %}
-          <span class="pm-size__meta price-per-ml">{{ 'aaroma.size.per_ml' | t: price: price_per_ml_money }}</span>
-        {% endif %}
-      </button>
-    {% endfor %}
-  </div>
-  {% endunless %}
-  {% if product.tags contains 'variant_note' %}
-    <div id="variantSuggestion" class="pm-sdesc"></div>
-  {% endif %}
-{% endif %}
+          <div class="pm-size-head{% unless option_kind == 'size' %} mt-4{% endunless %}">
+            <h2 class="pm-eyebrow pm-size-head__label" id="fmx-option-label-{{ section.id }}-{{ option_index }}">{{ option_heading }}</h2>
+            {% if option_kind == 'size' %}
+              <span class="pm-size-head__hint">{{ 'aaroma.size.hint_80' | t }}</span>
+            {% endif %}
+          </div>
 
-<product-form
-  class="product-form fmx-product-form"
-  data-hide-errors="{{ gift_card_recipient_feature_active }}"
-  data-section-id="{{ section.id }}">
-  {%- form 'product'
-    , product
-    , id: product_form_id
-    , class: 'form'
-    , novalidate: 'novalidate'
-    , data-type: 'add-to-cart-form'
-  -%}
-    <input
-      type="hidden"
-      name="id"
-      id="product-variant-id"
-      value="{{ selected_variant.id }}"
-      class="product-variant-id">
-    {% if product.metafields.custom.choose_your_fragrances_options != blank %}
-      {% render 'bundle-mix-dropdown' %}
-    {% else %}
-      <input
-        type="hidden"
-        name="properties[Inspired By]"
-        value="{{ product.metafields.custom.nuta }}" />
+          <div
+            class="pm-sizes fmx-option-values"
+            role="group"
+            aria-labelledby="fmx-option-label-{{ section.id }}-{{ option_index }}"
+            style="display: grid; grid-template-columns: repeat({{ option.values.size }}, minmax(0, 1fr));">
+            {% for value in option.values %}
+              {% liquid
+                assign value_available = false
+                assign value_variant = nil
+
+                for candidate_variant in product.variants
+                  if candidate_variant.options[option_index] == value
+                    if candidate_variant.available
+                      assign value_available = true
+                    endif
+
+                    assign matches_other_options = true
+                    for candidate_option in candidate_variant.options
+                      assign candidate_option_index = forloop.index0
+                      unless candidate_option_index == option_index
+                        if candidate_option != selected_variant.options[candidate_option_index]
+                          assign matches_other_options = false
+                        endif
+                      endunless
+                    endfor
+
+                    if matches_other_options
+                      if candidate_variant.available
+                        assign value_variant = candidate_variant
+                        break
+                      elsif value_variant == nil
+                        assign value_variant = candidate_variant
+                      endif
+                    endif
+                  endif
+                endfor
+
+                if value_variant == nil and value_available
+                  for candidate_variant in product.variants
+                    if candidate_variant.options[option_index] == value and candidate_variant.available
+                      assign value_variant = candidate_variant
+                      break
+                    endif
+                  endfor
+                endif
+
+                assign value_selected = false
+                if selected_variant.options[option_index] == value
+                  assign value_selected = true
+                endif
+
+                assign value_ml = value | downcase | remove: 'ml' | remove: ' ' | times: 1
+                assign price_per_ml_money = blank
+                if option_kind == 'size' and value_ml > 0 and value_variant != nil
+                  assign price_per_ml = value_variant.price | times: 1.0 | divided_by: value_ml
+                  assign price_per_ml_money = price_per_ml | money
+                endif
+              %}
+
+              <button
+                type="button"
+                class="option-button pm-size{% if value_selected %} is-selected{% endif %}{% unless value_available %} is-unavailable opacity-40 cursor-not-allowed{% endunless %}"
+                aria-pressed="{% if value_selected %}true{% else %}false{% endif %}"
+                aria-disabled="{% unless value_available %}true{% else %}false{% endunless %}"
+                data-option-index="{{ option_index }}"
+                data-value="{{ value | escape }}"
+                {% unless value_available %}disabled{% endunless %}>
+                <span class="pm-size__title">{{ value }}</span>
+                {% if option_kind == 'size' %}
+                  {% if value_ml == 50 %}
+                    <span class="pm-size__flag pm-size__flag--popular">{{ 'aaroma.common.most_popular' | t }}</span>
+                  {% endif %}
+                  {% if value_ml == 100 %}
+                    <span class="pm-size__flag pm-size__flag--value">{{ 'aaroma.common.best_value' | t }}</span>
+                  {% endif %}
+                  <span
+                    class="pm-size__meta price-per-ml option-per-ml"
+                    data-per-ml-template="{{ 'aaroma.size.per_ml' | t: price: '__PRICE__' | escape }}">
+                    {% if price_per_ml_money != blank %}
+                      {{ 'aaroma.size.per_ml' | t: price: price_per_ml_money }}
+                    {% else %}
+                      &nbsp;
+                    {% endif %}
+                  </span>
+                {% endif %}
+              </button>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+    {% elsif product.variants.size > 1 %}
+      {%- comment -%} Existing single-option behaviour. Keep the 50 ml-only suppression rule unchanged. {%- endcomment -%}
+      {% unless has_50 %}
+        <div class="pm-size-head">
+          <h2 class="pm-eyebrow pm-size-head__label" id="fmx-size-label-{{ section.id }}">{{ 'aaroma.size.choose' | t }}</h2>
+          <span class="pm-size-head__hint">{{ 'aaroma.size.hint_80' | t }}</span>
+        </div>
+
+        <div class="pm-sizes" id="variant-selector" role="group" aria-labelledby="fmx-size-label-{{ section.id }}">
+          {% for variant in product.variants %}
+            {% liquid
+              assign variant_ml = 0
+              if variant.title contains '100'
+                assign variant_ml = 100
+              elsif variant.title contains '50'
+                assign variant_ml = 50
+              elsif variant.title contains '30'
+                assign variant_ml = 30
+              endif
+
+              if variant_ml > 0
+                assign price_per_ml = variant.price | times: 1.0 | divided_by: variant_ml
+                assign price_per_ml_money = price_per_ml | money
+              endif
+            %}
+            <button
+              type="button"
+              class="variant-button pm-size{% if variant.id == selected_variant.id %} is-selected{% endif %}"
+              aria-pressed="{% if variant.id == selected_variant.id %}true{% else %}false{% endif %}"
+              data-variant-id="{{ variant.id }}"
+              data-variant-ml="{{ variant_ml }}"
+              data-variant-title="{{ variant.title | escape }}"
+              data-original-price="{{ variant.price | money | escape }}"
+              data-compare-price="{{ variant.compare_at_price | money | escape }}">
+              <span class="pm-size__title">{{ variant.title }}</span>
+              {% if variant_ml == 50 %}
+                <span class="pm-size__flag pm-size__flag--popular">{{ 'aaroma.common.most_popular' | t }}</span>
+              {% endif %}
+              {% if variant_ml == 100 %}
+                <span class="pm-size__flag pm-size__flag--value">{{ 'aaroma.common.best_value' | t }}</span>
+              {% endif %}
+              {% if variant_ml > 0 %}
+                <span class="pm-size__meta price-per-ml">{{ 'aaroma.size.per_ml' | t: price: price_per_ml_money }}</span>
+              {% endif %}
+            </button>
+          {% endfor %}
+        </div>
+      {% endunless %}
     {% endif %}
-    <div class="pm-subtotal">
-      <span>{{ 'premium.pdp.subtotal' | t }}</span>
-      <span class="fmx-subtotal__price" id="product-price" role="status">
-        {%- if selected_variant.compare_at_price > selected_variant.price -%}
-          <span class="compare-price pm-subtotal__compare">{{ selected_variant.compare_at_price | money }}</span>
-        {%- endif -%}
-        <span class="current-price pm-subtotal__value">{{ selected_variant.price | money }}</span>
-      </span>
-    </div>
-    <button
-      type="submit"
-      name="add"
-      value="1"
-      class="atc-button cta_product_from_submit_btn button button--full-width button--primary pm-btn pm-btn--primary pm-atc"
-      aria-label="{{ 'products.product.add_to_cart' | t }}"
-      {% if product.metafields.custom.choose_your_fragrances_options != blank %}
-      disabled="disabled"
-      {% endif %}>
-      <span class="fmx-atc__label">{{ 'products.product.add_to_cart' | t }}</span>
-      {%- render 'loading-spinner' -%}
-    </button>
-    <div class="product-form__error-message-wrapper fmx-atc__error" role="alert" hidden>
-      <span class="svg-wrapper">
-        {{- 'icon-error.svg' | inline_asset_content -}}
-      </span>
-      <span class="product-form__error-message"></span>
-    </div>
-  {%- endform -%}
-</product-form>
+
+    {% if product.tags contains 'variant_note' %}
+      <div id="variantSuggestion" class="pm-sdesc"></div>
+    {% endif %}
+
+  {% comment %} Existing product form, Inspired By property and bundle-mix dropdown remain intact. {% endcomment %}
+  <product-form
+      class="product-form fmx-product-form"
+      data-hide-errors="{{ gift_card_recipient_feature_active }}"
+      data-section-id="{{ section.id }}">
+      {%- form 'product'
+        , product
+        , id: product_form_id
+        , class: 'form'
+        , novalidate: 'novalidate'
+        , data-type: 'add-to-cart-form'
+      -%}
+        <input
+          type="hidden"
+          name="id"
+          id="product-variant-id"
+          value="{{ selected_variant.id }}"
+          class="product-variant-id">
+        {% if product.metafields.custom.choose_your_fragrances_options != blank %}
+          {% render 'bundle-mix-dropdown' %}
+        {% else %}
+          <input
+            type="hidden"
+            name="properties[Inspired By]"
+            value="{{ product.metafields.custom.nuta }}" />
+        {% endif %}
+        <div class="pm-subtotal">
+          <span>{{ 'premium.pdp.subtotal' | t }}</span>
+          <span class="fmx-subtotal__price" id="product-price" role="status">
+            {%- if selected_variant.compare_at_price > selected_variant.price -%}
+              <span class="compare-price pm-subtotal__compare">{{ selected_variant.compare_at_price | money }}</span>
+            {%- endif -%}
+            <span class="current-price pm-subtotal__value">{{ selected_variant.price | money }}</span>
+          </span>
+        </div>
+        <button
+          type="submit"
+          name="add"
+          value="1"
+          class="atc-button cta_product_from_submit_btn button button--full-width button--primary pm-btn pm-btn--primary pm-atc"
+          aria-label="{{ 'products.product.add_to_cart' | t }}"
+          {% if product.metafields.custom.choose_your_fragrances_options != blank %}disabled="disabled"{% endif %}>
+          <span class="fmx-atc__label">{{ 'products.product.add_to_cart' | t }}</span>
+          {%- render 'loading-spinner' -%}
+        </button>
+        <div class="product-form__error-message-wrapper fmx-atc__error" role="alert" hidden>
+          <span class="svg-wrapper">
+            {{- 'icon-error.svg' | inline_asset_content -}}
+          </span>
+          <span class="product-form__error-message"></span>
+        </div>
+      {%- endform -%}
+    </product-form>
 {% endunless %}
 
-{%- render 'fuel06-pdp-link' -%}
-
-{% render 'fmx-payment-icons' %}
-{% render 'fmx-shipping-badges', product: product %}
+  {%- render 'fuel06-pdp-link' -%}
+  {% render 'fmx-payment-icons' %}
+  {% render 'fmx-shipping-badges', product: product %}
+</div>
 
 <script>
   (function() {
+    const root = document.getElementById('fmx-variant-selector-{{ section.id }}');
+    if (!root) return;
+
     const variantsData = {
       {% for variant in product.variants %}
-        "{{ variant.id }}": {
+        {%- liquid
+          assign variant_ml = 0
+          for variant_option in variant.options
+            assign variant_option_down = variant_option | downcase
+            if variant_option_down contains 'ml'
+              assign variant_ml = variant_option_down | remove: 'ml' | remove: ' ' | times: 1
+              break
+            endif
+          endfor
+          if variant_ml == 0
+            if variant.title contains '100'
+              assign variant_ml = 100
+            elsif variant.title contains '50'
+              assign variant_ml = 50
+            elsif variant.title contains '30'
+              assign variant_ml = 30
+            endif
+          endif
+          if variant_ml > 0
+            assign variant_per_ml = variant.price | times: 1.0 | divided_by: variant_ml | money
+          else
+            assign variant_per_ml = ''
+          endif
+        -%}
+        {{ variant.id | json }}: {
           title: {{ variant.title | json }},
+          options: {{ variant.options | json }},
+          available: {{ variant.available | json }},
+          perMl: {{ variant_per_ml | json }},
           originalPrice: {{ variant.price | money | json }},
           compareAtPrice: {{ variant.compare_at_price | money | json }},
           hasComparePrice: {% if variant.compare_at_price > variant.price %}true{% else %}false{% endif %}
@@ -162,47 +311,114 @@
       {% endfor %}
     };
 
-    const variantButtons = document.querySelectorAll('#variant-selector .variant-button');
-    const variantIdInput = document.getElementById('product-variant-id');
-    const priceContainer = document.getElementById('product-price');
-    // No size buttons when 50 ml is the only size; the floating-bar price sync below still runs.
+    let selectedVariantId = String({{ selected_variant.id | json }});
+    const optionButtons = Array.from(root.querySelectorAll('.option-button'));
+    const variantButtons = Array.from(root.querySelectorAll('.variant-button'));
+    const variantIdInput = root.querySelector('#product-variant-id');
+    const priceContainer = root.querySelector('#product-price');
     if (!variantIdInput) return;
+
     const currentPriceSpan = priceContainer ? priceContainer.querySelector('.current-price') : null;
 
+    function findVariantForOption(index, value, currentOptions, requireAvailable = false) {
+      const matching = Object.entries(variantsData).filter(([, data]) => data.options[index] === value);
+      if (!matching.length) return null;
+
+      matching.sort((a, b) => {
+        const mismatchCount = (options) => options.reduce((count, option, optionIndex) => {
+          return count + (optionIndex !== index && option !== currentOptions[optionIndex] ? 1 : 0);
+        }, 0);
+        const aMismatch = mismatchCount(a[1].options);
+        const bMismatch = mismatchCount(b[1].options);
+        if (requireAvailable && a[1].available !== b[1].available) return a[1].available ? -1 : 1;
+        if (aMismatch !== bMismatch) return aMismatch - bMismatch;
+        if (a[1].available !== b[1].available) return a[1].available ? -1 : 1;
+        return 0;
+      });
+
+      return matching[0];
+    }
+
+    function refreshOptionButtons(selectedOptions) {
+      optionButtons.forEach(button => {
+        const index = Number(button.dataset.optionIndex);
+        const value = button.dataset.value;
+        const isSelected = selectedOptions[index] === value;
+        const isAvailable = Object.values(variantsData).some(data => data.available && data.options[index] === value);
+
+        button.classList.toggle('is-selected', isSelected);
+        button.classList.toggle('is-unavailable', !isAvailable);
+        button.classList.toggle('opacity-40', !isAvailable);
+        button.classList.toggle('cursor-not-allowed', !isAvailable);
+        button.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        button.setAttribute('aria-disabled', isAvailable ? 'false' : 'true');
+        button.disabled = !isAvailable;
+
+        const perMlElement = button.querySelector('.option-per-ml');
+        if (perMlElement) {
+          const priceVariant = findVariantForOption(index, value, selectedOptions);
+          const perMl = priceVariant && priceVariant[1].perMl ? priceVariant[1].perMl : '';
+          const template = perMlElement.dataset.perMlTemplate || '';
+          perMlElement.innerHTML = perMl && template ? template.replace('__PRICE__', perMl) : '&nbsp;';
+        }
+      });
+    }
+
     function updateVariant(variantId) {
-      const variantData = variantsData[variantId];
+      const variantData = variantsData[String(variantId)];
       if (!variantData) return;
-      variantIdInput.value = variantId;
+
+      selectedVariantId = String(variantId);
+      variantIdInput.value = selectedVariantId;
 
       variantButtons.forEach(button => {
-        const selected = button.dataset.variantId === variantId;
+        const selected = button.dataset.variantId === selectedVariantId;
         button.classList.toggle('is-selected', selected);
         button.setAttribute('aria-pressed', selected ? 'true' : 'false');
       });
 
+      refreshOptionButtons(variantData.options || []);
+
       if (priceContainer) {
         let compareSpan = priceContainer.querySelector('.compare-price');
         if (variantData.hasComparePrice) {
-          if (!compareSpan) {
+          if (!compareSpan && currentPriceSpan) {
             compareSpan = document.createElement('span');
             compareSpan.className = 'compare-price pm-subtotal__compare';
             priceContainer.insertBefore(compareSpan, currentPriceSpan);
           }
-          compareSpan.innerHTML = variantData.compareAtPrice;
-          compareSpan.style.display = '';
+          if (compareSpan) {
+            compareSpan.innerHTML = variantData.compareAtPrice;
+            compareSpan.style.display = '';
+          }
         } else if (compareSpan) {
           compareSpan.style.display = 'none';
         }
         if (currentPriceSpan) currentPriceSpan.innerHTML = variantData.originalPrice;
       }
 
-      // Other current-price elements on the page (floating bar)
+      // Keep the floating ATC bar's price in sync with the selected variant.
       document.querySelectorAll('.current-price').forEach(element => {
         if (element !== currentPriceSpan && element.textContent.trim() !== '') {
           element.innerHTML = variantData.originalPrice;
         }
       });
+
     }
+
+    optionButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        if (this.disabled) return;
+        const index = Number(this.dataset.optionIndex);
+        const value = this.dataset.value;
+        const currentOptions = (variantsData[selectedVariantId] || {}).options || [];
+        const exactMatch = Object.entries(variantsData).find(([, data]) => {
+          return data.available && data.options.every((option, optionIndex) => option === (optionIndex === index ? value : currentOptions[optionIndex]));
+        });
+        const fallbackMatch = exactMatch || findVariantForOption(index, value, currentOptions, true);
+        if (fallbackMatch && fallbackMatch[1].available) updateVariant(fallbackMatch[0]);
+      });
+    });
 
     variantButtons.forEach(button => {
       button.addEventListener('click', function() {
@@ -210,10 +426,6 @@
       });
     });
 
-    // The floating bar (sections/floating-atc.liquid) prints the first variant's price (it looks for "50ML");
-    // sync it to the preselected size once the page is parsed.
-    const syncSelected = () => updateVariant(variantIdInput.value);
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncSelected);
-    else syncSelected();
+    updateVariant(variantIdInput.value || selectedVariantId);
   })();
 </script>
