@@ -1,11 +1,10 @@
 {% liquid
   assign product_form_id = 'product-form-' | append: section.id
-
   assign selected_variant = product.selected_or_first_available_variant
 
+  # Keep Magyx's existing 50 ml default preference.
   for variant in product.variants
     assign variant_title_down = variant.title | downcase
-
     if variant_title_down contains '50'
       assign selected_variant = variant
       break
@@ -13,212 +12,420 @@
   endfor
 %}
 
-{% unless product.available %}
-  {% render 'sold-out-alternative', product: product %}
-{% else %}
-{% if product.variants.size > 1 %}
-  {% comment %} Variant Selector {% endcomment %}
-  <div class="flex flex-wrap justify-between items-center mb-3 !mt-6">
-    <h2 class="m-0 text-sm md:text-base font-semibold tracking-normal">{{ 'aaroma.size.choose_colon' | t }}</h2>
-    <div class="text-xs md:text-sm italic text-gray-500 tracking-normal">{{ 'aaroma.size.hint_8_of_10' | t }}</div>
-  </div>
+<div id="reactive-variant-selector-{{ section.id }}" class="magyx-reactive-variant-selector">
+  {% unless product.available %}
+    {% render 'sold-out-alternative', product: product %}
+  {% else %}
+    {% if product.options.size > 1 %}
+      {% comment %} Multi-option picker: one row for each product option (for example size and concentration). {% endcomment %}
+      <div id="variant-selector" class="mb-5">
+        {% for option in product.options_with_values %}
+          {% liquid
+            assign option_index = forloop.index0
+            assign option_name_down = option.name | downcase
+            assign first_value_down = option.values.first | downcase
+            assign option_kind = 'other'
 
-  <div class="grid grid-cols-3 gap-3" id="variant-selector">
-    {% for variant in product.variants %}
-      {% liquid
-        assign variant_ml = 0
-        if variant.title contains '100'
-          assign variant_ml = 100
-        elsif variant.title contains '50'
-          assign variant_ml = 50
-        elsif variant.title contains '30'
-          assign variant_ml = 30
-        endif
-        if variant_ml > 0
-          assign price_per_ml = variant.price | times: 1.0 | divided_by: variant_ml
-        endif
-      %}
-      <button
-        type="button"
-        class="variant-button rounded-lg px-2 pt-4 pb-3 bg-white border-2 border-solid cursor-pointer font-['Figtree'] relative {% if variant.id == selected_variant.id %}border-[#944234]{% else %}border-gray-200{% endif %}"
-        data-variant-id="{{ variant.id }}"
-        data-variant-title="{{ variant.title }}"
-        data-original-price="{{ variant.price | money }}"
-        data-compare-price="{{ variant.compare_at_price | money }}">
-        <div class="text-center">
-          <div class="text-sm font-semibold">{{ variant.title }}</div>
-        </div>
-        {% if variant.title contains '50' %}
-          <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5 whitespace-nowrap">{{ 'aaroma.common.popular' | t }}</span>
-        {% endif %}
-        {% if variant.title contains '100' %}
-          <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#944234] px-2 py-0.5 whitespace-nowrap">{{ 'aaroma.common.bestseller' | t }}</span>
-        {% endif %}
-        {% if variant_ml > 0 %}
-          {%- assign price_per_ml_money = price_per_ml | money -%}
-          <div class="text-xs text-gray-500">{{ 'aaroma.size.per_ml' | t: price: price_per_ml_money }}</div>
-        {% endif %}
-      </button>
-    {% endfor %}
-  </div>
-  {% if product.tags contains 'variant_note' %}
-    <div id="variantSuggestion" class="mb-4 text-black text-lg"></div>
-  {% endif %}
-{% endif %}
+            if option_name_down contains 'size' or option_name_down contains 'volume' or option_name_down contains 'inhoud' or option_name_down contains 'grootte' or option_name_down contains 'pojemno' or option_name_down contains 'storlek' or option_name_down contains 'größe' or first_value_down contains 'ml'
+              assign option_kind = 'size'
+            endif
 
-{% comment %} Add to cart form {% endcomment %}
-<product-form
-  class="product-form !m-0"
-  data-hide-errors="{{ gift_card_recipient_feature_active }}"
-  data-section-id="{{ section.id }}">
-  {%- form 'product'
-    , product
-    , id: product_form_id
-    , class: 'form'
-    , novalidate: 'novalidate'
-    , data-type: 'add-to-cart-form' -%}
-    <input
-      type="hidden"
-      name="id"
-      id="product-variant-id"
-      value="{{ selected_variant.id }}"
-      class="product-variant-id">
-    {% if product.metafields.custom.choose_your_fragrances_options != blank %}
-      {% render 'bundle-mix-dropdown' %}
-    {% else %}
-      <input
-        type="hidden"
-        name="properties[Inspired By]"
-        value="{{ product.metafields.custom.nuta }}" />
-    {% endif %}
-    <button
-      type="submit"
-      name="add"
-      value="1"
-      class="atc-button shimmer-btn cta_product_from_submit_btn flex gap-2 flex-wrap items-center !mb-0 !py-4 !px-3 rounded-lg button bg-[#22613a] hover:bg-[#368856] transition-colors shadow-xl tracking-normal button--full-width button--primary"
-      aria-label="{{ 'products.product.add_to_cart' | t }}"
-      {% if product.metafields.custom.choose_your_fragrances_options != blank %}
-      disabled="disabled"
-      {% endif %}>
-      <span class="text-[20px] md:text-[24px]">{{ 'products.product.add_to_cart' | t }}</span>
-      <div class="flex items-center">
-        <div
-          class="inline-block text-base md:text-lg bg-[#1E5834] px-3 rounded"
-          id="product-price"
-          role="status"
-          {{ block.shopify_attributes }}>
-          {% if selected_variant.compare_at_price > selected_variant.price %}
-            <span class="compare-price line-through text-white/50 text-sm md:text-base">{{ selected_variant.compare_at_price | money }}</span>
-          {% endif %}
-          <span class="current-price">{{ selected_variant.price | money }}</span>
-        </div>
+            if option_kind == 'size'
+              assign option_heading = 'aaroma.size.choose_colon' | t
+            elsif option_name_down contains 'concentratie' or option_name_down contains 'concentration' or option_name_down contains 'strength'
+              assign option_heading = 'Kies concentratie:'
+            else
+              assign option_heading = option.name | downcase | prepend: 'Kies ' | append: ':'
+            endif
+          %}
+
+          <div class="flex justify-between items-center mb-3 !mt-6">
+            <h2 class="m-0 text-sm md:text-base font-semibold tracking-normal">{{ option_heading }}</h2>
+            {% if option_kind == 'size' %}
+              <div class="text-xs md:text-sm italic text-gray-500 tracking-normal">{{ 'aaroma.size.hint_8_of_10' | t }}</div>
+            {% endif %}
+          </div>
+
+          <div class="grid gap-3" style="grid-template-columns: repeat({{ option.values.size }}, minmax(0, 1fr));">
+            {% for value in option.values %}
+              {% liquid
+                assign value_available = false
+                assign value_variant = nil
+
+                for candidate_variant in product.variants
+                  if candidate_variant.options[option_index] == value
+                    if candidate_variant.available
+                      assign value_available = true
+                    endif
+
+                    assign matches_other_options = true
+                    for candidate_option in candidate_variant.options
+                      assign candidate_option_index = forloop.index0
+                      unless candidate_option_index == option_index
+                        if candidate_option != selected_variant.options[candidate_option_index]
+                          assign matches_other_options = false
+                        endif
+                      endunless
+                    endfor
+
+                    if matches_other_options
+                      if candidate_variant.available
+                        assign value_variant = candidate_variant
+                        break
+                      elsif value_variant == nil
+                        assign value_variant = candidate_variant
+                      endif
+                    endif
+                  endif
+                endfor
+
+                if value_variant == nil and value_available
+                  for candidate_variant in product.variants
+                    if candidate_variant.options[option_index] == value and candidate_variant.available
+                      assign value_variant = candidate_variant
+                      break
+                    endif
+                  endfor
+                endif
+
+                assign value_selected = false
+                if selected_variant.options[option_index] == value
+                  assign value_selected = true
+                endif
+
+                assign value_ml = value | downcase | remove: 'ml' | remove: ' ' | times: 1
+                assign price_per_ml_money = blank
+                if option_kind == 'size' and value_ml > 0 and value_variant != nil
+                  assign price_per_ml = value_variant.price | times: 1.0 | divided_by: value_ml
+                  assign price_per_ml_money = price_per_ml | money
+                endif
+              %}
+
+              <button
+                type="button"
+                class="option-button rounded-lg px-2 pt-4 pb-3 bg-white border-2 border-solid cursor-pointer font-['Figtree'] relative {% if value_selected %}border-[#944234]{% else %}border-gray-200{% endif %} {% unless value_available %}opacity-40 cursor-not-allowed{% endunless %}"
+                data-option-index="{{ option_index }}"
+                data-value="{{ value | escape }}"
+                aria-pressed="{{ value_selected }}"
+                aria-disabled="{% unless value_available %}true{% else %}false{% endunless %}"
+                {% unless value_available %}disabled title="{{ 'products.product.sold_out' | t | escape }}"{% endunless %}>
+                <div class="text-center">
+                  <div class="text-sm font-semibold">{{ value }}</div>
+                  {% if option_kind == 'size' %}
+                    <div
+                      class="text-xs text-gray-500 option-per-ml"
+                      data-per-ml-template="{{ 'aaroma.size.per_ml' | t: price: '__PRICE__' | escape }}">
+                      {% if price_per_ml_money != blank %}
+                        {{ 'aaroma.size.per_ml' | t: price: price_per_ml_money }}
+                      {% else %}
+                        &nbsp;
+                      {% endif %}
+                    </div>
+                    {% if value_ml == 50 %}
+                      <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5 whitespace-nowrap">{{ 'aaroma.common.popular' | t }}</span>
+                    {% endif %}
+                    {% if value_ml == 100 %}
+                      <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#944234] px-2 py-0.5 whitespace-nowrap">{{ 'aaroma.common.bestseller' | t }}</span>
+                    {% endif %}
+                  {% endif %}
+                </div>
+              </button>
+            {% endfor %}
+          </div>
+        {% endfor %}
       </div>
-      {%- render 'loading-spinner' -%}
-    </button>
-  {%- endform -%}
-</product-form>
-{% endunless %}
+    {% elsif product.variants.size > 1 %}
+      {% comment %} Existing single-option size selector. {% endcomment %}
+      <div class="flex flex-wrap justify-between items-center mb-3 !mt-6">
+        <h2 class="m-0 text-sm md:text-base font-semibold tracking-normal">{{ 'aaroma.size.choose_colon' | t }}</h2>
+        <div class="text-xs md:text-sm italic text-gray-500 tracking-normal">{{ 'aaroma.size.hint_8_of_10' | t }}</div>
+      </div>
 
-<div>
-  <img
-    class="max-w-full mx-auto mt-8 block"
-    src="{{ 'payment-badge-nl.png' | asset_url }}"
-    alt="{{ 'aaroma.common.payment_alt' | t | escape }}"
-    width="100%"
-    height="auto"
-    loading="lazy">
-</div>
+      <div class="grid grid-cols-3 gap-3" id="variant-selector">
+        {% for variant in product.variants %}
+          {% liquid
+            assign variant_ml = 0
+            if variant.title contains '100'
+              assign variant_ml = 100
+            elsif variant.title contains '50'
+              assign variant_ml = 50
+            elsif variant.title contains '30'
+              assign variant_ml = 30
+            endif
+            if variant_ml > 0
+              assign price_per_ml = variant.price | times: 1.0 | divided_by: variant_ml
+            endif
+          %}
+          <button
+            type="button"
+            class="variant-button rounded-lg px-2 pt-4 pb-3 bg-white border-2 border-solid cursor-pointer font-['Figtree'] relative {% if variant.id == selected_variant.id %}border-[#944234]{% else %}border-gray-200{% endif %}"
+            data-variant-id="{{ variant.id }}"
+            data-variant-ml="{{ variant_ml }}"
+            data-variant-title="{{ variant.title | escape }}"
+            data-original-price="{{ variant.price | money | escape }}"
+            data-compare-price="{{ variant.compare_at_price | money | escape }}">
+            <div class="text-center">
+              <div class="text-sm font-semibold">{{ variant.title }}</div>
+            </div>
+            {% if variant.title contains '50' %}
+              <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5 whitespace-nowrap">{{ 'aaroma.common.popular' | t }}</span>
+            {% endif %}
+            {% if variant.title contains '100' %}
+              <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#944234] px-2 py-0.5 whitespace-nowrap">{{ 'aaroma.common.bestseller' | t }}</span>
+            {% endif %}
+            {% if variant_ml > 0 %}
+              <div class="text-xs text-gray-500 price-per-ml">{{ price_per_ml | money }} / ml</div>
+            {% endif %}
+          </button>
+        {% endfor %}
+      </div>
+    {% endif %}
 
-<div class="!my-6">
-  <p class="my-0 text-center font-semibold tracking-normal">
-    {{ 'aaroma.pdp.shipped_within' | t: country: localization.country.name }}
-  </p>
+    {% if product.tags contains 'variant_note' %}
+      <div id="variantSuggestion" class="mb-4 text-black text-lg"></div>
+    {% endif %}
+
+    {% comment %} Existing Add to cart form and bundle-mix behaviour. {% endcomment %}
+    <product-form
+      class="product-form !m-0"
+      data-hide-errors="{{ gift_card_recipient_feature_active }}"
+      data-section-id="{{ section.id }}">
+      {%- form 'product'
+        , product
+        , id: product_form_id
+        , class: 'form'
+        , novalidate: 'novalidate'
+        , data-type: 'add-to-cart-form' -%}
+        <input
+          type="hidden"
+          name="id"
+          id="product-variant-id"
+          value="{{ selected_variant.id }}"
+          class="product-variant-id">
+        {% if product.metafields.custom.choose_your_fragrances_options != blank %}
+          {% render 'bundle-mix-dropdown' %}
+        {% else %}
+          <input
+            type="hidden"
+            name="properties[Inspired By]"
+            value="{{ product.metafields.custom.nuta }}" />
+        {% endif %}
+        <button
+          type="submit"
+          name="add"
+          value="1"
+          class="atc-button shimmer-btn cta_product_from_submit_btn flex gap-2 flex-wrap items-center !mb-0 !py-4 !px-3 rounded-lg button bg-[#22613a] hover:bg-[#368856] transition-colors shadow-xl tracking-normal button--full-width button--primary"
+          aria-label="{{ 'products.product.add_to_cart' | t }}"
+          {% if product.metafields.custom.choose_your_fragrances_options != blank %}disabled="disabled"{% endif %}>
+          <span class="text-[20px] md:text-[24px]">{{ 'products.product.add_to_cart' | t }}</span>
+          <div class="flex items-center">
+            <div
+              class="inline-block text-base md:text-lg bg-[#1E5834] px-3 rounded"
+              id="product-price"
+              role="status"
+              {{ block.shopify_attributes }}>
+              {% if selected_variant.compare_at_price > selected_variant.price %}
+                <span class="compare-price line-through text-white/50 text-sm md:text-base">{{ selected_variant.compare_at_price | money }}</span>
+              {% endif %}
+              <span class="current-price">{{ selected_variant.price | money }}</span>
+            </div>
+          </div>
+          {%- render 'loading-spinner' -%}
+        </button>
+      {%- endform -%}
+    </product-form>
+  {% endunless %}
+
+  <div>
+    <img
+      class="max-w-full mx-auto mt-8 block"
+      src="{{ 'payment-badge-nl.png' | asset_url }}"
+      alt="{{ 'aaroma.common.payment_alt' | t | escape }}"
+      width="100%"
+      height="auto"
+      loading="lazy">
+  </div>
+
+  <div class="!my-6">
+    <p class="my-0 text-center font-semibold tracking-normal">
+      {{ 'aaroma.pdp.shipped_within' | t: country: localization.country.name }}
+    </p>
+  </div>
 </div>
 
 <script>
   (function() {
-    // Variant data object
+    const root = document.getElementById('reactive-variant-selector-{{ section.id }}');
+    if (!root) return;
+
     const variantsData = {
       {% for variant in product.variants %}
-        "{{ variant.id }}": {
-          title: "{{ variant.title }}",
-          originalPrice: "{{ variant.price | money }}",
-          compareAtPrice: "{{ variant.compare_at_price | money }}",
+        {%- liquid
+          assign variant_ml = 0
+          for variant_option in variant.options
+            assign variant_option_down = variant_option | downcase
+            if variant_option_down contains 'ml'
+              assign variant_ml = variant_option_down | remove: 'ml' | remove: ' ' | times: 1
+              break
+            endif
+          endfor
+          if variant_ml == 0
+            if variant.title contains '100'
+              assign variant_ml = 100
+            elsif variant.title contains '50'
+              assign variant_ml = 50
+            elsif variant.title contains '30'
+              assign variant_ml = 30
+            endif
+          endif
+          if variant_ml > 0
+            assign variant_per_ml = variant.price | times: 1.0 | divided_by: variant_ml | money
+          else
+            assign variant_per_ml = ''
+          endif
+        -%}
+        {{ variant.id | json }}: {
+          title: {{ variant.title | json }},
+          options: {{ variant.options | json }},
+          available: {{ variant.available | json }},
+          perMl: {{ variant_per_ml | json }},
+          originalPrice: {{ variant.price | money | json }},
+          compareAtPrice: {{ variant.compare_at_price | money | json }},
           hasComparePrice: {% if variant.compare_at_price > variant.price %}true{% else %}false{% endif %},
-          nextVariant: "{{ variant.metafields.custom.next_variant }}",
-          priceDifference: "{{ variant.metafields.custom.price_difference.value | money }}"
+          nextVariant: {{ variant.metafields.custom.next_variant | default: '' | json }},
+          priceDifference: {{ variant.metafields.custom.price_difference.value | money | json }}
         }{% unless forloop.last %},{% endunless %}
       {% endfor %}
     };
 
-    // State
-    let selectedVariantId = "{{ selected_variant.id }}";
+    let selectedVariantId = String({{ selected_variant.id | json }});
+    const optionButtons = Array.from(root.querySelectorAll('.option-button'));
+    const variantButtons = Array.from(root.querySelectorAll('.variant-button'));
+    const variantIdInput = root.querySelector('#product-variant-id');
+    const priceContainer = root.querySelector('#product-price');
+    if (!variantIdInput) return;
 
-    // DOM elements
-    const variantButtons = document.querySelectorAll('.variant-button');
-    const variantIdInput = document.getElementById('product-variant-id');
-    const priceContainer = document.getElementById('product-price');
-    if (!priceContainer || !variantIdInput) return; // sold out: selector + form not rendered
-    const comparePriceSpan = priceContainer.querySelector('.compare-price');
-    const currentPriceSpan = priceContainer.querySelector('.current-price');
-    const variantSuggestion = document.getElementById('variantSuggestion');
+    const currentPriceSpan = priceContainer ? priceContainer.querySelector('.current-price') : null;
+    const variantSuggestion = root.querySelector('#variantSuggestion');
 
-    // Update variant selection
-    function updateVariant(variantId) {
-      selectedVariantId = variantId;
-      const variantData = variantsData[variantId];
+    function findVariantForOption(index, value, currentOptions, requireAvailable = false) {
+      const matching = Object.entries(variantsData).filter(([, data]) => data.options[index] === value);
+      if (!matching.length) return null;
 
-      // Update hidden input
-      variantIdInput.value = variantId;
-
-      // Update button styles
-      variantButtons.forEach(button => {
-        if (button.dataset.variantId === variantId) {
-          button.classList.add('border-[#944234]');
-          button.classList.remove('border-gray-200');
-        } else {
-          button.classList.remove('border-[#944234]');
-          button.classList.add('border-gray-200');
-        }
+      matching.sort((a, b) => {
+        const mismatchCount = (options) => options.reduce((count, option, optionIndex) => {
+          return count + (optionIndex !== index && option !== currentOptions[optionIndex] ? 1 : 0);
+        }, 0);
+        const aMismatch = mismatchCount(a[1].options);
+        const bMismatch = mismatchCount(b[1].options);
+        if (requireAvailable && a[1].available !== b[1].available) return a[1].available ? -1 : 1;
+        if (aMismatch !== bMismatch) return aMismatch - bMismatch;
+        if (a[1].available !== b[1].available) return a[1].available ? -1 : 1;
+        return 0;
       });
 
-      // Update price display
-      if (variantData.hasComparePrice) {
-        if (!comparePriceSpan) {
-          const newCompareSpan = document.createElement('span');
-          newCompareSpan.className = 'compare-price line-through text-white/50 text-base';
-          priceContainer.insertBefore(newCompareSpan, currentPriceSpan);
-        }
-        const compareSpan = priceContainer.querySelector('.compare-price');
-        compareSpan.innerHTML = variantData.compareAtPrice;
-        compareSpan.style.display = '';
-      } else {
-        if (comparePriceSpan) {
-          comparePriceSpan.style.display = 'none';
-        }
-      }
-
-      currentPriceSpan.innerHTML = variantData.originalPrice;
-
-      {% comment %} if(typeof variantSuggestion !== 'undefined') {
-        if(variantData.title !== "100ML") {
-          if(variantData.title === '50ML') {
-            variantSuggestion.innerHTML = `⚡ You’re <strong>${variantData.priceDifference}</strong> away from the best value size.`;
-          } else {
-            variantSuggestion.innerHTML = `⚡ Upgrade to ${variantData.nextVariant} for <strong>${variantData.priceDifference}</strong> more!`;
-          }
-        } else {
-          variantSuggestion.innerHTML = '🎉 Congratulations! You have the best deal!';
-        }
-      } {% endcomment %}
+      return matching[0];
     }
 
-    // Add click event listeners to variant buttons
-    variantButtons.forEach(button => {
+    function refreshOptionButtons(selectedOptions) {
+      optionButtons.forEach(button => {
+        const index = Number(button.dataset.optionIndex);
+        const value = button.dataset.value;
+        const isSelected = selectedOptions[index] === value;
+        const isAvailable = Object.values(variantsData).some(data => data.available && data.options[index] === value);
+
+        button.classList.toggle('border-[#944234]', isSelected);
+        button.classList.toggle('border-gray-200', !isSelected);
+        button.classList.toggle('opacity-40', !isAvailable);
+        button.classList.toggle('cursor-not-allowed', !isAvailable);
+        button.classList.toggle('cursor-pointer', isAvailable);
+        button.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        button.setAttribute('aria-disabled', isAvailable ? 'false' : 'true');
+        button.disabled = !isAvailable;
+
+        const perMlElement = button.querySelector('.option-per-ml');
+        if (perMlElement) {
+          const priceVariant = findVariantForOption(index, value, selectedOptions);
+          const perMl = priceVariant && priceVariant[1].perMl ? priceVariant[1].perMl : '';
+          const template = perMlElement.dataset.perMlTemplate || '';
+          perMlElement.innerHTML = perMl && template ? template.replace('__PRICE__', perMl) : '&nbsp;';
+        }
+      });
+    }
+
+    function updateVariant(variantId) {
+      const variantData = variantsData[String(variantId)];
+      if (!variantData) return;
+
+      selectedVariantId = String(variantId);
+      variantIdInput.value = selectedVariantId;
+
+      variantButtons.forEach(button => {
+        const selected = button.dataset.variantId === selectedVariantId;
+        button.classList.toggle('border-[#944234]', selected);
+        button.classList.toggle('border-gray-200', !selected);
+        button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      });
+
+      refreshOptionButtons(variantData.options || []);
+
+      if (priceContainer) {
+        let compareSpan = priceContainer.querySelector('.compare-price');
+        if (variantData.hasComparePrice) {
+          if (!compareSpan && currentPriceSpan) {
+            compareSpan = document.createElement('span');
+            compareSpan.className = 'compare-price line-through text-white/50 text-sm md:text-base';
+            priceContainer.insertBefore(compareSpan, currentPriceSpan);
+          }
+          if (compareSpan) {
+            compareSpan.innerHTML = variantData.compareAtPrice;
+            compareSpan.style.display = '';
+          }
+        } else if (compareSpan) {
+          compareSpan.style.display = 'none';
+        }
+        if (currentPriceSpan) currentPriceSpan.innerHTML = variantData.originalPrice;
+      }
+
+      document.querySelectorAll('.current-price').forEach(element => {
+        if (element !== currentPriceSpan && element.textContent.trim() !== '') {
+          element.innerHTML = variantData.originalPrice;
+        }
+      });
+
+      if (variantSuggestion) {
+        const sizeValue = (variantData.options || []).find(option => /ml/i.test(option)) || variantData.title;
+        const normalizedSize = String(sizeValue).replace(/\s/g, '').toUpperCase();
+        if (normalizedSize.includes('100')) {
+          variantSuggestion.innerHTML = 'Congratulations! You have the best deal!';
+        } else if (normalizedSize.includes('50')) {
+          variantSuggestion.innerHTML = `You're <strong>${variantData.priceDifference}</strong> away from the best value size.`;
+        } else if (variantData.nextVariant) {
+          variantSuggestion.innerHTML = `Upgrade to ${variantData.nextVariant} for <strong>${variantData.priceDifference}</strong> more!`;
+        }
+      }
+    }
+
+    optionButtons.forEach(button => {
       button.addEventListener('click', function() {
-        const variantId = this.dataset.variantId;
-        updateVariant(variantId);
+        if (this.disabled) return;
+        const index = Number(this.dataset.optionIndex);
+        const value = this.dataset.value;
+        const currentOptions = (variantsData[selectedVariantId] || {}).options || [];
+        const exactMatch = Object.entries(variantsData).find(([, data]) => {
+          return data.available && data.options.every((option, optionIndex) => option === (optionIndex === index ? value : currentOptions[optionIndex]));
+        });
+        const fallbackMatch = exactMatch || findVariantForOption(index, value, currentOptions, true);
+        if (fallbackMatch && fallbackMatch[1].available) updateVariant(fallbackMatch[0]);
       });
     });
+
+    variantButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        updateVariant(this.dataset.variantId);
+      });
+    });
+
+    updateVariant(variantIdInput.value || selectedVariantId);
   })();
 </script>
