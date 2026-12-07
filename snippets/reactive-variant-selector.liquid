@@ -110,7 +110,7 @@
                 aria-disabled="{% unless value_available %}true{% else %}false{% endunless %}"
                 {% unless value_available %}disabled title="{{ 'products.product.sold_out' | t | escape }}"{% endunless %}>
                 <div class="text-center">
-                  <div class="text-sm font-semibold">{{ value }}</div>
+                  <div class="text-sm font-semibold option-value-label{% unless value_available %} line-through{% endunless %}">{{ value }}</div>
                   {% if option_kind == 'size' %}
                     <div
                       class="text-xs text-gray-500 option-per-ml"

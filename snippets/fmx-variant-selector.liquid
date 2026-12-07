@@ -131,7 +131,7 @@
                 data-option-index="{{ option_index }}"
                 data-value="{{ value | escape }}"
                 {% unless value_available %}disabled{% endunless %}>
-                <span class="pm-size__title">{{ value }}</span>
+               <span class="pm-size__title{% unless value_available %} line-through{% endunless %}">{{ value }}</span>
                 {% if option_kind == 'size' %}
                   {% if value_ml == 50 %}
                     <span class="pm-size__flag pm-size__flag--popular">{{ 'aaroma.common.most_popular' | t }}</span>
