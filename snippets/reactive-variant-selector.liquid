@@ -343,6 +343,9 @@
         button.setAttribute('aria-disabled', isAvailable ? 'false' : 'true');
         button.disabled = !isAvailable;
 
+        const valueLabel = button.querySelector('.option-value-label');
+        if (valueLabel) valueLabel.classList.toggle('line-through', !isAvailable);
+
         const perMlElement = button.querySelector('.option-per-ml');
         if (perMlElement) {
           const priceVariant = findVariantForOption(index, value, selectedOptions);
