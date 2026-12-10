@@ -393,4 +393,80 @@ html.tg-has-strip:has(.section-header.shopify-section-header-sticky.scrolled-pas
   .tb-goal:not([data-tg-sticky]):has(.tb-goal__kite) .tb-goal__body {
     flex-basis: 320px;
   }
+
+/* =====================================================
+   RIBBON TOPBAR — MAGYX COLOUR AND RESPONSIVE OVERRIDES
+   ===================================================== */
+
+.tb-ribbon {
+  --ribbon-fill: #ff334f !important;
+  --ribbon-empty: #47705f !important;
+  --ribbon-text: #ffffff !important;
+  --ribbon-icon: #ffffff !important;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  color: #ffffff !important;
+}
+
+.tb-ribbon,
+.tb-ribbon * {
+  box-sizing: border-box;
+}
+
+.tb-ribbon .ribbon {
+  width: 100%;
+  min-width: 0;
+}
+
+.tb-ribbon .ribbon__fill {
+  background-color: #ff334f !important;
+}
+
+.tb-ribbon .ribbon__track {
+  background-color: #47705f !important;
+}
+
+.tb-ribbon .ribbon__label {
+  color: #ffffff !important;
+}
+
+.tb-ribbon .ribbon__dot {
+  border-color: #ff334f !important;
+}
+
+/* Mobile adjustments */
+@media screen and (max-width: 767px) {
+  .tb-ribbon {
+    width: 100%;
+    padding: 5px 8px;
+    overflow: hidden;
+  }
+
+  .tb-ribbon .ribbon {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .tb-ribbon .ribbon__steps {
+    width: 100%;
+    max-width: 100%;
+    gap: 6px;
+  }
+
+  .tb-ribbon .ribbon__step {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+
+  .tb-ribbon .ribbon__label {
+    font-size: 10px !important;
+    line-height: 1.25 !important;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+}
+
 }
