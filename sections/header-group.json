@@ -198,11 +198,11 @@
         "secondary_color": "#ffffff",
         "timer_box_color": "#14502f",
         "timer_label_color": "#ffffff",
-        "top_banner_text": "The Christmas sale is here",
-        "prepend_text": "30% OFF",
-        "countdown_date": "",
+        "top_banner_text": "CHRISTMAS SALE IS HERE",
+        "prepend_text": "30% OFF YOUR ENTIRE CART",
+        "countdown_date": "2026/12/18 23:59:59",
         "append_text": "",
-        "link": "shopify://collections/all",
+        "link": "",
         "goal_line_enable": true,
         "goal_line_markets": "",
         "goal_line_lang": "",
@@ -321,6 +321,7 @@
           "type": "nav_category",
           "settings": {
             "label": "Gift guide",
+            "collection": "",
             "url": "shopify://pages/gift-guide",
             "image": "shopify://shop_images/geschenkguide-hero-mobile.webp"
           }
@@ -330,6 +331,7 @@
           "settings": {
             "label": "For Her",
             "collection": "alle-damesgeuren",
+            "url": "",
             "image": "shopify://shop_images/Magyx_Website_02.webp"
           }
         },
@@ -338,6 +340,7 @@
           "settings": {
             "label": "For Him",
             "collection": "alle-herengeuren",
+            "url": "",
             "image": "shopify://shop_images/Magyx_Website_01.jpg"
           }
         },
@@ -346,6 +349,7 @@
           "settings": {
             "label": "Unisex",
             "collection": "unisex",
+            "url": "",
             "image": "shopify://shop_images/Magyx_Website_03.webp"
           }
         },
@@ -402,8 +406,7 @@
           "settings": {
             "product": "3-x-50ml-geurgarderobe-44",
             "title": "",
-            "badge": "",
-            "image": ""
+            "badge": ""
           }
         },
         "nav_deal_6x50": {
@@ -411,8 +414,7 @@
           "settings": {
             "product": "6-x-50ml-geurgarderobe-64",
             "title": "",
-            "badge": "Best value",
-            "image": ""
+            "badge": "Best value"
           }
         },
         "menu_item_giftguide": {
@@ -438,11 +440,11 @@
         },
         "menu_item_H4UXV8": {
           "type": "menu_item",
+          "disabled": true,
           "settings": {
             "label": "Unisex",
             "url": "shopify://collections/unisex"
-          },
-          "disabled": true
+          }
         },
         "menu_item_keTJid": {
           "type": "menu_item",
@@ -649,4 +651,3 @@
     "mgx_search"
   ]
 }
-
