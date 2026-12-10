@@ -1,22 +1,16 @@
 
+{%- comment -%}
+  Ribbon progress bar mount for the website topbar.
+
+  Styling is enforced here so the Ribbon app's default inline
+  variables cannot override the website's topbar design.
+
+  This mount is exclusively for the topbar.
+  Do not add data-ribbon-location.
+
+
 <style>
-  /* Topbar Ribbon design */
-  .tb-ribbon-offer {
-    display: block;
-    width: 100%;
-    margin: 0 0 5px;
-    color: #ffffff !important;
-    font-family: 'Figtree', sans-serif !important;
-    font-size: 12px;
-    line-height: 16px;
-    font-weight: 700;
-    text-align: left;
-  }
-
-  .tb-ribbon-offer[hidden] {
-    display: none !important;
-  }
-
+  /* Main Ribbon mount */
   .tb-ribbon {
     --ribbon-fill: #e0201b !important;
     --ribbon-empty: #47705f !important;
@@ -43,6 +37,7 @@
     box-sizing: border-box !important;
   }
 
+  /* App-generated inner wrapper */
   .tb-ribbon .ribbon {
     display: block !important;
     width: 100% !important;
@@ -52,6 +47,7 @@
     padding: 0 !important;
   }
 
+  /* Empty progress track */
   .tb-ribbon .ribbon__track {
     display: block !important;
     width: 100% !important;
@@ -63,6 +59,7 @@
     overflow: hidden !important;
   }
 
+  /* Completed progress */
   .tb-ribbon .ribbon__fill {
     height: 100% !important;
     min-height: 7px !important;
@@ -73,12 +70,40 @@
     box-shadow: none !important;
   }
 
-  /* The topbar uses the message above the track.
-     Cart milestone labels remain untouched. */
+  /* Milestone labels */
   .tb-ribbon .ribbon__steps {
-    display: none !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    width: 100% !important;
+    margin: 7px 0 0 !important;
+    padding: 0 !important;
   }
 
+  .tb-ribbon .ribbon__step {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .tb-ribbon .ribbon__label {
+    display: block !important;
+    color: #ffffff !important;
+    font-family: 'Figtree', sans-serif !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    font-weight: 600 !important;
+    text-align: left !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  /* Milestone markers */
   .tb-ribbon .ribbon__dot {
     flex: 0 0 9px !important;
     width: 9px !important;
@@ -101,18 +126,19 @@
     color: #ffffff !important;
   }
 
+  /* Classic topbar: Ribbon gets its own full-width row */
   .mgx-tb__timer {
     flex-wrap: wrap !important;
   }
 
-  .mgx-tb__timer > .tb-ribbon-offer,
   .mgx-tb__timer > .tb-ribbon {
     order: 10 !important;
     flex: 1 0 100% !important;
     width: 100% !important;
-    margin-top: 5px !important;
+    margin: 5px 0 3px !important;
   }
 
+  /* Countdown-off layout */
   .tb-goal-slot {
     display: block !important;
     width: 100% !important;
@@ -121,21 +147,12 @@
     box-sizing: border-box !important;
   }
 
-  .tb-goal-slot > .tb-ribbon-offer {
-    margin-bottom: 5px !important;
-  }
-
   .tb-goal-slot > .tb-ribbon {
     width: 100% !important;
   }
 
+  /* Mobile */
   @media screen and (max-width: 767px) {
-    .tb-ribbon-offer {
-      font-size: 11px;
-      line-height: 15px;
-      margin-bottom: 4px;
-    }
-
     .tb-ribbon {
       --ribbon-size: 11px !important;
       --ribbon-py: 4px !important;
@@ -150,14 +167,21 @@
       min-height: 6px !important;
     }
 
-    .mgx-tb__timer > .tb-ribbon-offer,
+    .tb-ribbon .ribbon__steps {
+      gap: 8px !important;
+      margin-top: 6px !important;
+    }
+
+    .tb-ribbon .ribbon__label {
+      font-size: 10px !important;
+      line-height: 1.3 !important;
+    }
+
     .mgx-tb__timer > .tb-ribbon {
       margin-top: 7px !important;
     }
   }
 </style>
-
-<div class="tb-ribbon-offer" data-ribbon-offer-message aria-live="polite" hidden></div>
 
 <div
   class="tb-ribbon"
@@ -167,54 +191,4 @@
   tabindex="0"
   aria-haspopup="dialog"
 ></div>
-
-<script>
-(function () {
-  var currentScript = document.currentScript;
-  var parent = currentScript ? currentScript.previousElementSibling : null;
-
-  if (!parent || !parent.matches('[data-ribbon-bar]')) return;
-
-  var mount = parent;
-  var message = mount.previousElementSibling;
-
-  if (!message || !message.matches('[data-ribbon-offer-message]')) return;
-
-  function updateOfferMessage() {
-    var steps = Array.prototype.slice.call(
-      mount.querySelectorAll('.ribbon__step')
-    );
-
-    if (!steps.length) return;
-
-    var nextStep = steps.find(function (step) {
-      return !step.classList.contains('is-done');
-    });
-
-    if (nextStep) {
-      var label = nextStep.querySelector('.ribbon__label');
-
-      if (label && label.textContent.trim()) {
-        message.textContent = label.textContent.trim();
-        message.hidden = false;
-      }
-      return;
-    }
-
-    message.textContent = 'Both offers unlocked!';
-    message.hidden = false;
-  }
-
-  var observer = new MutationObserver(updateOfferMessage);
-
-  observer.observe(mount, {
-    childList: true,
-    subtree: true,
-    characterData: true,
-    attributes: true,
-    attributeFilter: ['class']
-  });
-
-  updateOfferMessage();
-})();
-</script>
+{%- endcomment -%}
