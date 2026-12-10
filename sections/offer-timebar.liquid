@@ -269,7 +269,7 @@
         <span class="pm-timebar__cta">{{ tb_append }}{% render 'pm-icon', icon: 'arrow-right', size: 12, stroke: 2, class: 'pm-timebar__arrow' %}</span>
       {%- endif -%}
     </a>
-    {%- unless tb_bs -%}<div class="tb-goal-slot">{% render 'tb-goal-line', section: section, minimal: true %}</div>{%- endunless -%}
+    {%- unless tb_bs -%}<div class="tb-goal-slot">{% render 'tb-ribbon-bar' %}</div>{%- endunless -%}
   </div>
   {%- else -%}
   <div id="{{ section.id }}">
@@ -305,7 +305,7 @@
             <div class="mgx-tb__unit"><div class="mgx-tb__num" data-unit="s">00</div><div class="mgx-tb__cap">{{ 'aaroma.timer.seconds' | t }}</div></div>
           </div>
 
-          {%- unless tb_bs -%}{% render 'tb-goal-line', section: section %}{%- endunless -%}
+          {%- unless tb_bs -%}{% render 'tb-ribbon-bar' %}{%- endunless -%}
 
           {%- if section.settings.enable_badges and tb_badge_count > 0 -%}
             <span class="mgx-tb__badges">
@@ -327,7 +327,7 @@
           {%- endif -%}
         </div>
       {%- else -%}
-        <div class="tb-goal-slot">{% render 'tb-goal-line', section: section %}</div>
+       <div class="tb-goal-slot">{% render 'tb-ribbon-bar' %}</div>
       {%- endif -%}
 
         </a>

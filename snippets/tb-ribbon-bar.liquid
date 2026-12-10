@@ -1,0 +1,20 @@
+
+{%- comment -%}
+  Ribbon progress bar mount for the website topbar.
+
+  Ribbon reads data-ribbon-bar and renders the configured offers.
+  The cart URL is provided for topbar cart navigation.
+
+  Do not add data-ribbon-location here.
+  This mount is for the topbar, not the cart drawer, cart page
+  or product page.
+{%- endcomment -%}
+
+<div
+  class="tb-ribbon"
+  data-ribbon-bar
+  data-cart-url="{{ routes.cart_url }}"
+  role="button"
+  tabindex="0"
+  aria-haspopup="dialog"
+></div>
