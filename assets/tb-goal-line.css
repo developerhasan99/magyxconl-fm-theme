@@ -1,7 +1,7 @@
 
-/* Goal line in the classic top bar.
-   The old Kite goal-line styles are retained for compatibility.
-   Ribbon styling is added separately below. */
+/* =====================================================
+   OLD KITE GOAL LINE — RETAINED FOR COMPATIBILITY
+   ===================================================== */
 
 /* Weglot language gating: inline in snippets/tb-goal-line.liquid. */
 
@@ -369,17 +369,18 @@ html.tg-has-strip:has(.section-header.shopify-section-header-sticky.scrolled-pas
   }
 }
 
+
 /* =====================================================
    RIBBON TOPBAR — COLOURS AND BASE LAYOUT
    ===================================================== */
 
 .tb-ribbon {
-  --ribbon-fill: #ff334f !important;
+  --ribbon-fill: #e0201b !important;
   --ribbon-empty: #47705f !important;
   --ribbon-text: #ffffff !important;
   --ribbon-icon: #ffffff !important;
 
-  display: block;
+  display: block !important;
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -404,13 +405,14 @@ html.tg-has-strip:has(.section-header.shopify-section-header-sticky.scrolled-pas
   display: block;
   width: 100%;
   background: #47705f !important;
-  border-radius: 20px;
+  border-radius: 20px !important;
   overflow: hidden;
 }
 
 .tb-ribbon .ribbon__fill {
-  background: #ff334f !important;
-  border-radius: 20px;
+  background: #e0201b !important;
+  background-image: none !important;
+  border-radius: 20px !important;
 }
 
 .tb-ribbon .ribbon__steps {
@@ -425,13 +427,22 @@ html.tg-has-strip:has(.section-header.shopify-section-header-sticky.scrolled-pas
   min-width: 0;
 }
 
-.tb-ribbon .ribbon__label {
+.tb-ribbon .ribbon__label,
+.tb-ribbon .ribbon__label * {
   color: #ffffff !important;
 }
 
 .tb-ribbon .ribbon__dot {
-  border-color: #ff334f !important;
+  background: #ffffff !important;
+  border: 2px solid #e0201b !important;
+  box-shadow: none !important;
 }
+
+.tb-ribbon .ribbon__step.is-done .ribbon__dot {
+  background: #ffffff !important;
+  border-color: #e0201b !important;
+}
+
 
 /* =====================================================
    RIBBON — MOBILE TOPBAR LAYOUT
@@ -439,7 +450,7 @@ html.tg-has-strip:has(.section-header.shopify-section-header-sticky.scrolled-pas
 
 @media screen and (max-width: 767px) {
 
-  /* Prevent the topbar and its children from creating horizontal scrolling. */
+  /* Prevent horizontal overflow. */
   .mgx-tb,
   .mgx-tb__offer,
   .mgx-tb__timer,
@@ -452,7 +463,7 @@ html.tg-has-strip:has(.section-header.shopify-section-header-sticky.scrolled-pas
     min-width: 0;
   }
 
-  /* Offer text remains centred and can wrap. */
+  /* Offer text. */
   .mgx-tb__offer {
     width: 100%;
     justify-content: center;
@@ -476,7 +487,7 @@ html.tg-has-strip:has(.section-header.shopify-section-header-sticky.scrolled-pas
     text-align: center;
   }
 
-  /* Ribbon receives its own full-width row. */
+  /* Ribbon gets its own full-width row. */
   .mgx-tb__timer .tb-ribbon,
   .tb-goal-slot .tb-ribbon,
   .tb-ribbon {
@@ -512,11 +523,11 @@ html.tg-has-strip:has(.section-header.shopify-section-header-sticky.scrolled-pas
 
   .tb-ribbon .ribbon__fill {
     height: 100%;
-    background: #ff334f !important;
+    background: #e0201b !important;
     border-radius: 20px;
   }
 
-  /* Keep both milestone labels inside the available width. */
+  /* Keep milestone labels inside the screen. */
   .tb-ribbon .ribbon__steps {
     display: flex;
     align-items: flex-start;
@@ -535,7 +546,8 @@ html.tg-has-strip:has(.section-header.shopify-section-header-sticky.scrolled-pas
     text-align: center;
   }
 
-  .tb-ribbon .ribbon__label {
+  .tb-ribbon .ribbon__label,
+  .tb-ribbon .ribbon__label * {
     display: block;
     width: 100%;
     max-width: 100%;
@@ -548,10 +560,11 @@ html.tg-has-strip:has(.section-header.shopify-section-header-sticky.scrolled-pas
   }
 
   .tb-ribbon .ribbon__dot {
-    border-color: #ff334f !important;
+    background: #ffffff !important;
+    border-color: #e0201b !important;
   }
 
-  /* Badges wrap beneath the Ribbon instead of overflowing. */
+  /* Badges wrap without overflowing. */
   .mgx-tb__badges {
     display: flex;
     flex-wrap: wrap;
