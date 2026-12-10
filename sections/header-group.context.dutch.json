@@ -12,5 +12,12 @@
     "market": "dutch"
   },
   "parent": "header-group.json",
-  "sections": {}
+  "sections": {
+    "offer_timebar_PNTbqg": {
+      "settings": {
+        "goal_source": "steps"
+      },
+      "blocks": {}
+    }
+  }
 }
