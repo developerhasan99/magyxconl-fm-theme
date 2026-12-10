@@ -1,21 +1,26 @@
-
 {%- comment -%}
-  Offer Timebar — gotryscent.co
+  Port of the magyx.co top bar.
+  Top bar in two halves: the offer on Primary colour, the countdown on Timer background.
+  Phones stack them (offer above, timer below); from 768px they share one row with a slanted join.
+  The countdown is plain JS (no flip library): HH:MM:SS to midnight, or to "Countdown date" with days.
 
-  Display-only offer bar. No links, buttons or clickable wrappers.
-  Classic: two colour sections with countdown.
-  Minimal: single-line layout.
-  Market offers and market-specific badges are supported.
+  FM parity with magicperfume.co (04.11.2026): Style = Minimal renders magicperfume's FM bar instead, one line on the
+  section's colour scheme: {prepend} · ENDS IN hh:mm:ss + {append} as a solid button (assets/pm-s-offer-timebar.css).
+  The timer follows "Enable Countdown Timer"; the colours, top bar and badges below are for Style = Classic only.
 
-  Ribbon progress integration intentionally removed because the
-  tb-ribbon-bar snippet is not present in this theme.
+  Market offers (04.11.2026): a "Market offer" block whose Markets field lists the visitor's market handle
+  (localization.market.handle, e.g. "france, switz") replaces the section's Top Banner / Prepend / Append texts in
+  that market; an empty field keeps the section's text; the first matching block wins. Badges work the same way:
+  badges with Markets filled replace the default badges (Markets empty) in those markets.
+  Goal line (snippets/tb-goal-line.liquid, "Goal line" settings), not on the Bundle & Save page.
 {%- endcomment -%}
 
 {%- liquid
   assign market_needle = localization.market.handle | downcase | prepend: ',' | append: ','
-
   assign tb_top_text = section.settings.top_banner_text
   assign tb_prepend = section.settings.prepend_text
+  assign tb_append = section.settings.append_text
+  assign tb_countdown_label = section.settings.countdown_label | default: 'Kerstlevering eindigt over'
 
   assign tb_offer_block = nil
   assign tb_offer_found = false
@@ -46,9 +51,11 @@
     if tb_offer_block.settings.top_banner_text != blank
       assign tb_top_text = tb_offer_block.settings.top_banner_text
     endif
-
     if tb_offer_block.settings.prepend_text != blank
       assign tb_prepend = tb_offer_block.settings.prepend_text
+    endif
+    if tb_offer_block.settings.append_text != blank
+      assign tb_append = tb_offer_block.settings.append_text
     endif
   endif
 
@@ -76,17 +83,20 @@
     assign tb_badge_ids = tb_badge_ids | append: ',' | append: block.id | append: ','
   endfor
 
-  assign tb_badge_count = 0
-  if tb_badge_ids != blank
-    assign tb_badge_count = tb_badge_ids | split: ',,' | size
+  assign tb_badge_count = tb_badge_ids | split: ',,' | size
+
+  if tb_badge_ids == blank
+    assign tb_badge_count = 0
   endif
 
   assign tb_bs = false
+
   if product and product.template_suffix == 'bundle-save'
     assign tb_bs = true
   endif
 
   assign pm_minimal = false
+
   if section.settings.style == 'minimal'
     assign pm_minimal = true
   endif
@@ -106,8 +116,8 @@
     flex-direction: column;
     background-color: {{ tb_timer_bg }};
     color: {{ tb_text }};
+    text-decoration: none;
     font-family: 'Figtree', sans-serif;
-    cursor: default;
   }
 
   #shopify-section-{{ section.id }} .mgx-tb__offer {
@@ -137,12 +147,18 @@
     background-color: {{ tb_text | color_modify: 'alpha', 0.35 }};
   }
 
+  #shopify-section-{{ section.id }} .mgx-tb__deal {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
   #shopify-section-{{ section.id }} .mgx-tb__lead {
     font-size: 14px;
     line-height: 20px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-weight: 600;
   }
 
   #shopify-section-{{ section.id }} .mgx-tb__timer {
@@ -180,14 +196,8 @@
     padding: 3px 4px;
     border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 6px;
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.12) 0%,
-      rgba(255, 255, 255, 0.03) 100%
-    );
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.08),
-      0 2px 6px rgba(0, 0, 0, 0.35);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 6px rgba(0, 0, 0, 0.35);
     color: #ffffff;
     font-size: 16px;
     line-height: 20px;
@@ -237,6 +247,7 @@
       font-size: 12px;
     }
 
+    #shopify-section-{{ section.id }} .mgx-tb__deal,
     #shopify-section-{{ section.id }} .mgx-tb__lead {
       font-size: 15px;
       line-height: 20px;
@@ -282,36 +293,45 @@
 {%- endif -%}
 
 {% unless product.template_suffix == 'payday-60' or product.template_suffix == 'bundle-save' or collection.template_suffix == 'bundle-save' %}
-
   {%- if pm_minimal -%}
-
     <div id="{{ section.id }}" class="pm-timebar color-{{ section.settings.color_scheme }}">
-      <div class="pm-timebar__link">
+      <a href="{{ section.settings.link }}" class="pm-timebar__link">
         <span class="pm-timebar__info"{% if tb_offer_found %} {{ tb_offer_block.shopify_attributes }}{% endif %}>
           <span class="pm-timebar__text">{{ tb_prepend }}</span>
 
           {%- if section.settings.enable_timer -%}
             <span class="pm-timebar__sep" aria-hidden="true">&middot;</span>
             <span class="pm-timebar__ends">
-              {{ 'aaroma.timer.ends_in' | t }}
+              {{ tb_countdown_label }}
               <span class="pm-timebar__clock" data-pm-countdown>00:00:00</span>
             </span>
           {%- endif -%}
         </span>
-      </div>
+
+        {%- if tb_append != blank -%}
+          <span class="pm-timebar__cta">
+            {{ tb_append }}
+            {% render 'pm-icon', icon: 'arrow-right', size: 12, stroke: 2, class: 'pm-timebar__arrow' %}
+          </span>
+        {%- endif -%}
+      </a>
+
+      {%- unless tb_bs -%}
+        <div class="tb-goal-slot">
+          {% render 'tb-goal-line', section: section, minimal: true %}
+        </div>
+      {%- endunless -%}
     </div>
 
   {%- else -%}
-
     <div id="{{ section.id }}">
-      <div class="mgx-tb">
+      <a href="{{ section.settings.link }}" class="mgx-tb">
 
         <div class="mgx-tb__offer"{% if tb_offer_found %} {{ tb_offer_block.shopify_attributes }}{% endif %}>
-
           {%- if section.settings.enable_top_bar and tb_top_text != blank -%}
             <div class="mgx-tb__eyebrow">{{ tb_top_text }}</div>
 
-            {%- if tb_prepend != blank -%}
+            {%- if tb_prepend != blank or tb_append != blank -%}
               <span class="mgx-tb__rule" aria-hidden="true"></span>
             {%- endif -%}
           {%- endif -%}
@@ -320,14 +340,14 @@
             <div class="mgx-tb__lead">{{ tb_prepend }}</div>
           {%- endif -%}
 
+          {%- if tb_append != blank -%}
+            <div class="mgx-tb__deal">{{ tb_append }}</div>
+          {%- endif -%}
         </div>
 
         {%- if section.settings.enable_timer -%}
           <div class="mgx-tb__timer">
-
-            <div class="mgx-tb__ends">
-              {{ 'aaroma.timer.ends_in' | t }}
-            </div>
+            <div class="mgx-tb__ends">{{ tb_countdown_label }}</div>
 
             <div
               class="mgx-tb__clock"
@@ -336,7 +356,6 @@
               role="timer"
               aria-live="off"
             >
-
               {%- if section.settings.countdown_date != blank -%}
                 <div class="mgx-tb__unit">
                   <div class="mgx-tb__num" data-unit="d">00</div>
@@ -349,26 +368,26 @@
                 <div class="mgx-tb__num" data-unit="h">00</div>
                 <div class="mgx-tb__cap">{{ 'aaroma.timer.hours' | t }}</div>
               </div>
-
               <i class="mgx-tb__sep" aria-hidden="true">:</i>
 
               <div class="mgx-tb__unit">
                 <div class="mgx-tb__num" data-unit="m">00</div>
                 <div class="mgx-tb__cap">{{ 'aaroma.timer.minutes' | t }}</div>
               </div>
-
               <i class="mgx-tb__sep" aria-hidden="true">:</i>
 
               <div class="mgx-tb__unit">
                 <div class="mgx-tb__num" data-unit="s">00</div>
                 <div class="mgx-tb__cap">{{ 'aaroma.timer.seconds' | t }}</div>
               </div>
-
             </div>
+
+            {%- unless tb_bs -%}
+              {% render 'tb-goal-line', section: section %}
+            {%- endunless -%}
 
             {%- if section.settings.enable_badges and tb_badge_count > 0 -%}
               <span class="mgx-tb__badges">
-
                 {%- for block in section.blocks -%}
                   {%- assign badge_key = ',' | append: block.id | append: ',' -%}
                   {%- unless tb_badge_ids contains badge_key -%}
@@ -376,12 +395,12 @@
                   {%- endunless -%}
 
                   <span class="flex flex-col items-center" {{ block.shopify_attributes }}>
-
                     {%- if block.settings.use_country_flag -%}
                       <img
                         class="rounded"
                         src="{{ localization.country | image_url: width: 72 }}"
                         height="22"
+                        width=""
                         alt="{{ localization.country.name | escape }}"
                       >
                     {%- elsif block.settings.icon != blank -%}
@@ -389,6 +408,7 @@
                         class="rounded"
                         src="{{ block.settings.icon | image_url }}"
                         height="22"
+                        width=""
                         alt="{{ block.settings.label | escape }}"
                       >
                     {%- endif -%}
@@ -398,87 +418,81 @@
                         {{ block.settings.label }}
                       </span>
                     {%- endif -%}
-
                   </span>
                 {%- endfor -%}
-
               </span>
             {%- endif -%}
+          </div>
 
+        {%- else -%}
+          <div class="tb-goal-slot">
+            {% render 'tb-goal-line', section: section %}
           </div>
         {%- endif -%}
 
-      </div>
+      </a>
     </div>
-
   {%- endif -%}
-
 {% endunless %}
 
-{% if section.settings.enable_badges and pm_minimal == false and tb_badge_count > 0 %}
+{% if section.settings.enable_badges and pm_minimal == false %}
+  {% if tb_badge_count > 0 %}
+    <div
+      class="mgx-tb-badges md:hidden py-3 border-0 border-t border-solid"
+      style="background-color: {{ section.settings.primary_color }}; border-color: {{ section.settings.secondary_color | color_modify: 'alpha', 0.15 }};"
+    >
+      <div class="page-width">
+        <div class="mgx-tb-badges__row flex gap-2 justify-between">
+          {%- assign badge_shown = 0 -%}
 
-  <div
-    class="mgx-tb-badges md:hidden py-3 border-0 border-t border-solid"
-    style="
-      background-color: {{ section.settings.primary_color }};
-      border-color: {{ section.settings.secondary_color | color_modify: 'alpha', 0.15 }};
-    "
-  >
-    <div class="page-width">
-      <div class="mgx-tb-badges__row flex gap-2 justify-between">
+          {% for block in section.blocks %}
+            {%- assign badge_key = ',' | append: block.id | append: ',' -%}
+            {%- unless tb_badge_ids contains badge_key -%}
+              {%- continue -%}
+            {%- endunless -%}
 
-        {%- assign badge_shown = 0 -%}
-
-        {% for block in section.blocks %}
-          {%- assign badge_key = ',' | append: block.id | append: ',' -%}
-
-          {%- unless tb_badge_ids contains badge_key -%}
-            {%- continue -%}
-          {%- endunless -%}
-
-          {% if badge_shown > 0 %}
-            <div
-              class="!block w-[1px] self-stretch"
-              style="background-color: {{ section.settings.secondary_color | color_modify: 'alpha', 0.25 }};"
-            ></div>
-          {% endif %}
-
-          {%- assign badge_shown = badge_shown | plus: 1 -%}
-
-          <div class="mgx-tb-badge flex flex-col items-center" {{ block.shopify_attributes }}>
-
-            {% if block.settings.use_country_flag %}
-              <img
-                class="mgx-tb-badge__icon rounded"
-                src="{{ localization.country | image_url: width: 72 }}"
-                height="25"
-                alt="{{ localization.country.name | escape }}"
-              >
-            {% elsif block.settings.icon != blank %}
-              <img
-                class="mgx-tb-badge__icon rounded"
-                src="{{ block.settings.icon | image_url }}"
-                height="25"
-                alt="{{ block.settings.label | escape }}"
-              >
-            {% endif %}
-
-            {% if block.settings.label != blank %}
+            {% if badge_shown > 0 %}
               <div
-                class="mgx-tb-badge__label leading-none text-xs mt-1 font-semibold"
-                style="color: {{ section.settings.secondary_color }};"
-              >
-                {{ block.settings.label }}
-              </div>
+                class="!block w-[1px] self-stretch"
+                style="background-color: {{ section.settings.secondary_color | color_modify: 'alpha', 0.25 }};"
+              ></div>
             {% endif %}
 
-          </div>
-        {% endfor %}
+            {%- assign badge_shown = badge_shown | plus: 1 -%}
 
+            <div class="mgx-tb-badge flex flex-col items-center" {{ block.shopify_attributes }}>
+              {% if block.settings.use_country_flag %}
+                <img
+                  class="mgx-tb-badge__icon rounded"
+                  src="{{ localization.country | image_url: width: 72 }}"
+                  height="25"
+                  width=""
+                  alt="{{ localization.country.name | escape }}"
+                >
+              {% elsif block.settings.icon != blank %}
+                <img
+                  class="mgx-tb-badge__icon rounded"
+                  src="{{ block.settings.icon | image_url }}"
+                  height="25"
+                  width=""
+                  alt="{{ block.settings.label }}"
+                >
+              {% endif %}
+
+              {% if block.settings.label != blank %}
+                <div
+                  class="mgx-tb-badge__label leading-none text-xs mt-1 font-semibold"
+                  style="color: {{ section.settings.secondary_color }};"
+                >
+                  {{ block.settings.label }}
+                </div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
       </div>
     </div>
-  </div>
-
+  {% endif %}
 {% endif %}
 
 {%- if pm_minimal and section.settings.enable_timer -%}
@@ -486,7 +500,6 @@
   (function () {
     var root = document.getElementById({{ section.id | json }});
     var clock = root ? root.querySelector('[data-pm-countdown]') : null;
-
     if (!clock) return;
 
     var configured = {{ section.settings.countdown_date | json }};
@@ -531,10 +544,7 @@
 {% if section.settings.enable_timer and pm_minimal == false %}
 <script>
   (function () {
-    var clock = document.querySelector(
-      '#shopify-section-{{ section.id }} [data-mgx-countdown]'
-    );
-
+    var clock = document.querySelector('#shopify-section-{{ section.id }} [data-mgx-countdown]');
     if (!clock) return;
 
     var cells = {};
@@ -552,7 +562,6 @@
 
       var midnight = new Date();
       midnight.setHours(24, 0, 0, 0);
-
       return midnight.getTime();
     }
 
@@ -581,10 +590,10 @@
       };
 
       for (var k in cells) {
-        var value = pad(values[k]);
+        var text = pad(values[k]);
 
-        if (cells[k].textContent !== value) {
-          cells[k].textContent = value;
+        if (cells[k].textContent !== text) {
+          cells[k].textContent = text;
         }
       }
     }
@@ -614,12 +623,12 @@
         }
       ],
       "default": "classic",
-      "info": "Minimal uses the colour scheme below."
+      "info": "Minimal uses the colour scheme below and ignores the colours, top bar and badges."
     },
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Colour scheme",
+      "label": "t:sections.all.colors.label",
       "default": "scheme-4",
       "info": "Minimal style only."
     },
@@ -645,18 +654,20 @@
       "type": "color",
       "id": "primary_color",
       "label": "Primary Color",
+      "info": "Background of the offer half (left on desktop, top on phones).",
       "default": "#C8202F"
     },
     {
       "type": "color",
       "id": "secondary_color",
       "label": "Secondary Color",
+      "info": "Text in the top bar.",
       "default": "#FFFFFF"
     },
     {
       "type": "color",
       "id": "timer_box_color",
-      "label": "Timer background",
+      "label": "Timer background (the countdown half)",
       "default": "#0B0B0B"
     },
     {
@@ -669,7 +680,7 @@
       "type": "text",
       "id": "top_banner_text",
       "label": "Top Banner Text",
-      "info": "Leave empty to hide the top banner text."
+      "info": "Leaving this field empty will also disable the top banner."
     },
     {
       "type": "text",
@@ -681,15 +692,33 @@
       "type": "text",
       "id": "countdown_date",
       "label": "End Date and Time",
-      "info": "Format: YYYY/MM/DD HH:MM:SS. Empty or passed: counts down to midnight every day."
+      "info": "Format: YYYY/MM/DD HH:MM:SS (e.g., 2026/12/25 23:59:59). Empty (or once the date has passed): counts down to midnight, every day."
+    },
+    {
+      "type": "text",
+      "id": "countdown_label",
+      "label": "Countdown Label",
+      "default": "Kerstlevering eindigt over",
+      "info": "Text displayed immediately before the countdown timer."
+    },
+    {
+      "type": "text",
+      "id": "append_text",
+      "label": "Append Text",
+      "default": "Shop Now 👉"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
     },
     {
       "type": "header",
-      "content": "Goal line settings"
+      "content": "Goal line"
     },
     {
       "type": "paragraph",
-      "content": "These settings are retained for compatibility with the existing goal-line integration. This section no longer renders the missing Ribbon snippet."
+      "content": "One sentence about the next discount step above a track with one marker per goal: the discount steps below plus the gift app's goals (free gifts, free shipping; marker only, never in the sentence). Display only: the discount comes from the discount codes, the gifts from the gift app."
     },
     {
       "type": "checkbox",
@@ -707,12 +736,13 @@
       "type": "text",
       "id": "goal_line_lang",
       "label": "Weglot language",
-      "info": "Language code, e.g. en. Empty = no language check."
+      "info": "Language code the texts are written in (e.g. en). Hides the line on Weglot pages in other languages. Empty = no Weglot check."
     },
     {
       "type": "select",
       "id": "goal_source",
       "label": "Goal source",
+      "info": "Kite goals = the gift app's progress bar goals for the shopper's market (free gifts, free shipping), filled with the cart value. The line stays hidden on markets where Kite has no goals.",
       "options": [
         {
           "value": "steps",
@@ -729,12 +759,14 @@
       "type": "text",
       "id": "goal_kite_gift",
       "label": "Kite text, next goal is a gift",
+      "info": "[x] = amount still needed",
       "default": "Only [x] to a free mystery beauty box!"
     },
     {
       "type": "text",
       "id": "goal_kite_ship",
       "label": "Kite text, next goal is free shipping",
+      "info": "[x] = amount still needed",
       "default": "Only [x] to free shipping!"
     },
     {
@@ -747,36 +779,42 @@
       "type": "text",
       "id": "goal_steps",
       "label": "Discount steps",
+      "info": "bottles:percent, comma separated. Must match the discount codes. Every bottle size counts as 1.",
       "default": "2:25, 4:30, 6:35, 8:40"
     },
     {
       "type": "text",
       "id": "goal_bs_handle",
       "label": "Choose & Save product handle",
+      "info": "Its price per bottle places the gift app's markers on the track.",
       "default": "bundle-and-save"
     },
     {
       "type": "text",
       "id": "goal_text_empty",
       "label": "Text, empty cart",
+      "info": "[n] = bottles of the first step, [pct] = its discount",
       "default": "Add [n] and get [pct] OFF"
     },
     {
       "type": "text",
       "id": "goal_text_step",
       "label": "Text, next discount step",
+      "info": "[n] = bottles still needed, [pct] = that step's discount",
       "default": "Add [n] and get [pct] OFF"
     },
     {
       "type": "text",
       "id": "goal_text_unlocked",
       "label": "Text, step reached",
+      "info": "Shown for 3 seconds after the cart reaches a discount step. [rewards] = the label below",
       "default": "[rewards] unlocked"
     },
     {
       "type": "text",
       "id": "goal_text_done",
       "label": "Text, every step reached",
+      "info": "[pct] = the top discount",
       "default": "You get [pct] OFF"
     },
     {
@@ -807,7 +845,7 @@
           "type": "text",
           "id": "markets",
           "label": "Markets",
-          "info": "Market handles, comma separated. These markets use the text below."
+          "info": "Market handles, comma separated (e.g. france, switz). In these markets the texts below replace the section's texts. Empty fields keep the section's text. Handles only: don't translate this field."
         },
         {
           "type": "text",
@@ -818,6 +856,11 @@
           "type": "text",
           "id": "prepend_text",
           "label": "Prepend Text"
+        },
+        {
+          "type": "text",
+          "id": "append_text",
+          "label": "Append Text"
         }
       ]
     },
@@ -829,12 +872,13 @@
           "type": "text",
           "id": "markets",
           "label": "Markets",
-          "info": "Empty = default badge. Market-specific badges replace defaults in those markets."
+          "info": "Empty = default badge. Badges with market handles (comma separated, e.g. germany) replace the default badges in those markets. Handles only: don't translate this field."
         },
         {
           "type": "checkbox",
           "id": "use_country_flag",
           "label": "Show the visitor's country flag",
+          "info": "Uses the flag of the country the shopper browses in, instead of the icon below.",
           "default": false
         },
         {
