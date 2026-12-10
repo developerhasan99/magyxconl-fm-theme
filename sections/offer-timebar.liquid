@@ -2,22 +2,13 @@
 {%- comment -%}
   Offer Timebar — gotryscent.co
 
-  Classic layout:
-  - Offer half uses Primary Color.
-  - Countdown half uses Timer Background.
-  - Phones stack the two halves.
-  - Desktop joins them in one row.
-  - The top bar is display-only: no links, buttons or clickable wrapper.
+  Display-only offer bar. No links, buttons or clickable wrappers.
+  Classic: two colour sections with countdown.
+  Minimal: single-line layout.
+  Market offers and market-specific badges are supported.
 
-  Market offers:
-  A matching Market offer block replaces the section's top banner and
-  prepend text for that market. First matching block wins.
-
-  Badges:
-  Market-specific badges replace default badges in that market.
-
-  Ribbon:
-  The Ribbon progress integration remains available in its existing slot.
+  Ribbon progress integration intentionally removed because the
+  tb-ribbon-bar snippet is not present in this theme.
 {%- endcomment -%}
 
 {%- liquid
@@ -86,19 +77,16 @@
   endfor
 
   assign tb_badge_count = 0
-
   if tb_badge_ids != blank
     assign tb_badge_count = tb_badge_ids | split: ',,' | size
   endif
 
   assign tb_bs = false
-
   if product and product.template_suffix == 'bundle-save'
     assign tb_bs = true
   endif
 
   assign pm_minimal = false
-
   if section.settings.style == 'minimal'
     assign pm_minimal = true
   endif
@@ -118,7 +106,6 @@
     flex-direction: column;
     background-color: {{ tb_timer_bg }};
     color: {{ tb_text }};
-    text-decoration: none;
     font-family: 'Figtree', sans-serif;
     cursor: default;
   }
@@ -312,12 +299,6 @@
           {%- endif -%}
         </span>
       </div>
-
-      {%- unless tb_bs -%}
-        <div class="tb-goal-slot">
-          {% render 'tb-ribbon-bar' %}
-        </div>
-      {%- endunless -%}
     </div>
 
   {%- else -%}
@@ -342,7 +323,6 @@
         </div>
 
         {%- if section.settings.enable_timer -%}
-
           <div class="mgx-tb__timer">
 
             <div class="mgx-tb__ends">
@@ -386,10 +366,6 @@
 
             </div>
 
-            {%- unless tb_bs -%}
-              {% render 'tb-ribbon-bar' %}
-            {%- endunless -%}
-
             {%- if section.settings.enable_badges and tb_badge_count > 0 -%}
               <span class="mgx-tb__badges">
 
@@ -430,13 +406,6 @@
             {%- endif -%}
 
           </div>
-
-        {%- else -%}
-
-          <div class="tb-goal-slot">
-            {% render 'tb-ribbon-bar' %}
-          </div>
-
         {%- endif -%}
 
       </div>
@@ -446,74 +415,70 @@
 
 {% endunless %}
 
-{% if section.settings.enable_badges and pm_minimal == false %}
-  {% if tb_badge_count > 0 %}
+{% if section.settings.enable_badges and pm_minimal == false and tb_badge_count > 0 %}
 
-    <div
-      class="mgx-tb-badges md:hidden py-3 border-0 border-t border-solid"
-      style="
-        background-color: {{ section.settings.primary_color }};
-        border-color: {{ section.settings.secondary_color | color_modify: 'alpha', 0.15 }};
-      "
-    >
+  <div
+    class="mgx-tb-badges md:hidden py-3 border-0 border-t border-solid"
+    style="
+      background-color: {{ section.settings.primary_color }};
+      border-color: {{ section.settings.secondary_color | color_modify: 'alpha', 0.15 }};
+    "
+  >
+    <div class="page-width">
+      <div class="mgx-tb-badges__row flex gap-2 justify-between">
 
-      <div class="page-width">
-        <div class="mgx-tb-badges__row flex gap-2 justify-between">
+        {%- assign badge_shown = 0 -%}
 
-          {%- assign badge_shown = 0 -%}
+        {% for block in section.blocks %}
+          {%- assign badge_key = ',' | append: block.id | append: ',' -%}
 
-          {% for block in section.blocks %}
-            {%- assign badge_key = ',' | append: block.id | append: ',' -%}
+          {%- unless tb_badge_ids contains badge_key -%}
+            {%- continue -%}
+          {%- endunless -%}
 
-            {%- unless tb_badge_ids contains badge_key -%}
-              {%- continue -%}
-            {%- endunless -%}
+          {% if badge_shown > 0 %}
+            <div
+              class="!block w-[1px] self-stretch"
+              style="background-color: {{ section.settings.secondary_color | color_modify: 'alpha', 0.25 }};"
+            ></div>
+          {% endif %}
 
-            {% if badge_shown > 0 %}
-              <div
-                class="!block w-[1px] self-stretch"
-                style="background-color: {{ section.settings.secondary_color | color_modify: 'alpha', 0.25 }};"
-              ></div>
+          {%- assign badge_shown = badge_shown | plus: 1 -%}
+
+          <div class="mgx-tb-badge flex flex-col items-center" {{ block.shopify_attributes }}>
+
+            {% if block.settings.use_country_flag %}
+              <img
+                class="mgx-tb-badge__icon rounded"
+                src="{{ localization.country | image_url: width: 72 }}"
+                height="25"
+                alt="{{ localization.country.name | escape }}"
+              >
+            {% elsif block.settings.icon != blank %}
+              <img
+                class="mgx-tb-badge__icon rounded"
+                src="{{ block.settings.icon | image_url }}"
+                height="25"
+                alt="{{ block.settings.label | escape }}"
+              >
             {% endif %}
 
-            {%- assign badge_shown = badge_shown | plus: 1 -%}
+            {% if block.settings.label != blank %}
+              <div
+                class="mgx-tb-badge__label leading-none text-xs mt-1 font-semibold"
+                style="color: {{ section.settings.secondary_color }};"
+              >
+                {{ block.settings.label }}
+              </div>
+            {% endif %}
 
-            <div class="mgx-tb-badge flex flex-col items-center" {{ block.shopify_attributes }}>
+          </div>
+        {% endfor %}
 
-              {% if block.settings.use_country_flag %}
-                <img
-                  class="mgx-tb-badge__icon rounded"
-                  src="{{ localization.country | image_url: width: 72 }}"
-                  height="25"
-                  alt="{{ localization.country.name | escape }}"
-                >
-              {% elsif block.settings.icon != blank %}
-                <img
-                  class="mgx-tb-badge__icon rounded"
-                  src="{{ block.settings.icon | image_url }}"
-                  height="25"
-                  alt="{{ block.settings.label | escape }}"
-                >
-              {% endif %}
-
-              {% if block.settings.label != blank %}
-                <div
-                  class="mgx-tb-badge__label leading-none text-xs mt-1 font-semibold"
-                  style="color: {{ section.settings.secondary_color }};"
-                >
-                  {{ block.settings.label }}
-                </div>
-              {% endif %}
-
-            </div>
-
-          {% endfor %}
-
-        </div>
       </div>
     </div>
+  </div>
 
-  {% endif %}
 {% endif %}
 
 {%- if pm_minimal and section.settings.enable_timer -%}
@@ -649,7 +614,7 @@
         }
       ],
       "default": "classic",
-      "info": "Minimal uses the colour scheme below and ignores the colours, top bar and badges."
+      "info": "Minimal uses the colour scheme below."
     },
     {
       "type": "color_scheme",
@@ -680,20 +645,18 @@
       "type": "color",
       "id": "primary_color",
       "label": "Primary Color",
-      "info": "Background of the offer half (left on desktop, top on phones).",
       "default": "#C8202F"
     },
     {
       "type": "color",
       "id": "secondary_color",
       "label": "Secondary Color",
-      "info": "Text in the top bar.",
       "default": "#FFFFFF"
     },
     {
       "type": "color",
       "id": "timer_box_color",
-      "label": "Timer background (the countdown half)",
+      "label": "Timer background",
       "default": "#0B0B0B"
     },
     {
@@ -706,7 +669,7 @@
       "type": "text",
       "id": "top_banner_text",
       "label": "Top Banner Text",
-      "info": "Leaving this field empty will also disable the top banner."
+      "info": "Leave empty to hide the top banner text."
     },
     {
       "type": "text",
@@ -722,11 +685,11 @@
     },
     {
       "type": "header",
-      "content": "Goal line"
+      "content": "Goal line settings"
     },
     {
       "type": "paragraph",
-      "content": "Goal line and Ribbon progress settings. The progress integration is display-only in this section."
+      "content": "These settings are retained for compatibility with the existing goal-line integration. This section no longer renders the missing Ribbon snippet."
     },
     {
       "type": "checkbox",
@@ -744,13 +707,12 @@
       "type": "text",
       "id": "goal_line_lang",
       "label": "Weglot language",
-      "info": "Language code the texts are written in (e.g. en). Empty = no Weglot check."
+      "info": "Language code, e.g. en. Empty = no language check."
     },
     {
       "type": "select",
       "id": "goal_source",
       "label": "Goal source",
-      "info": "Kite goals = gift app cart-value goals. Discount steps = bottle quantity goals.",
       "options": [
         {
           "value": "steps",
@@ -767,14 +729,12 @@
       "type": "text",
       "id": "goal_kite_gift",
       "label": "Kite text, next goal is a gift",
-      "info": "[x] = amount still needed",
       "default": "Only [x] to a free mystery beauty box!"
     },
     {
       "type": "text",
       "id": "goal_kite_ship",
       "label": "Kite text, next goal is free shipping",
-      "info": "[x] = amount still needed",
       "default": "Only [x] to free shipping!"
     },
     {
@@ -787,7 +747,6 @@
       "type": "text",
       "id": "goal_steps",
       "label": "Discount steps",
-      "info": "bottles:percent, comma separated. Must match the discount codes.",
       "default": "2:25, 4:30, 6:35, 8:40"
     },
     {
@@ -800,28 +759,24 @@
       "type": "text",
       "id": "goal_text_empty",
       "label": "Text, empty cart",
-      "info": "[n] = bottles of the first step, [pct] = its discount",
       "default": "Add [n] and get [pct] OFF"
     },
     {
       "type": "text",
       "id": "goal_text_step",
       "label": "Text, next discount step",
-      "info": "[n] = bottles still needed, [pct] = that step's discount",
       "default": "Add [n] and get [pct] OFF"
     },
     {
       "type": "text",
       "id": "goal_text_unlocked",
       "label": "Text, step reached",
-      "info": "[rewards] = the label below",
       "default": "[rewards] unlocked"
     },
     {
       "type": "text",
       "id": "goal_text_done",
       "label": "Text, every step reached",
-      "info": "[pct] = the top discount",
       "default": "You get [pct] OFF"
     },
     {
@@ -852,7 +807,7 @@
           "type": "text",
           "id": "markets",
           "label": "Markets",
-          "info": "Market handles, comma separated. These markets use the text below instead of the section text."
+          "info": "Market handles, comma separated. These markets use the text below."
         },
         {
           "type": "text",
@@ -874,7 +829,7 @@
           "type": "text",
           "id": "markets",
           "label": "Markets",
-          "info": "Empty = default badge. Market-specific badges replace default badges in those markets."
+          "info": "Empty = default badge. Market-specific badges replace defaults in those markets."
         },
         {
           "type": "checkbox",
