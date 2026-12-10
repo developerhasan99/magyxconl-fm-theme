@@ -202,7 +202,7 @@
         "prepend_text": "30% OFF YOUR ENTIRE CART",
         "countdown_date": "2026/12/18 23:59:59",
         "append_text": "",
-        "link": "",
+        "link": "shopify://collections/all",
         "goal_line_enable": true,
         "goal_line_markets": "",
         "goal_line_lang": "",
