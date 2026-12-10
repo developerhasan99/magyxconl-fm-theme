@@ -111,77 +111,110 @@
   {{ 'pm-s-offer-timebar.css' | asset_url | stylesheet_tag }}
 {%- else -%}
 <style>
+  /* Classic bar. Offer half (Primary colour) and countdown half (Timer background), joined by a slant from 768px.
+     Colours come in as variables; shades are mixed in CSS so the settings stay the only source. */
   #shopify-section-{{ section.id }} .mgx-tb {
+    --tb-offer: {{ tb_offer_bg }};
+    --tb-timer: {{ tb_timer_bg }};
+    --tb-fg: {{ tb_text }};
+    --tb-label: {{ tb_label }};
+    position: relative;
     display: flex;
     flex-direction: column;
-    background-color: {{ tb_timer_bg }};
-    color: {{ tb_text }};
+    background-color: var(--tb-timer);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.12));
+    color: var(--tb-fg);
     text-decoration: none;
     font-family: 'Figtree', sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
 
+  /* Offer: two rows. Small tracked line (Prepend Text) with a tick, over the deal in bold caps (Top Banner Text). */
   #shopify-section-{{ section.id }} .mgx-tb__offer {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px 12px;
-    padding: 9px 16px;
-    background-color: {{ tb_offer_bg }};
+    gap: 4px;
+    padding: 10px 16px;
+    background-color: var(--tb-offer);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.14));
     text-align: center;
   }
 
   #shopify-section-{{ section.id }} .mgx-tb__eyebrow {
-    font-size: 11px;
-    line-height: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 12px;
+    font-size: 10px;
+    line-height: 14px;
     font-weight: 700;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    opacity: 0.85;
+    color: color-mix(in srgb, var(--tb-fg) 88%, transparent);
   }
 
-  #shopify-section-{{ section.id }} .mgx-tb__rule {
-    display: block;
+  #shopify-section-{{ section.id }} .mgx-tb__tick {
+    display: none;
     width: 1px;
     height: 14px;
-    background-color: {{ tb_text | color_modify: 'alpha', 0.35 }};
+    background-color: currentColor;
+    opacity: 0.45;
+  }
+
+  #shopify-section-{{ section.id }} .mgx-tb__headline {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2px 10px;
+    font-size: 14px;
+    line-height: 19px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    text-wrap: balance;
   }
 
   #shopify-section-{{ section.id }} .mgx-tb__deal {
-    font-size: 14px;
-    line-height: 20px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background-color: var(--tb-fg);
+    color: var(--tb-offer);
+    font-size: 12px;
+    line-height: 16px;
     font-weight: 800;
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
 
-  #shopify-section-{{ section.id }} .mgx-tb__lead {
-    font-size: 14px;
-    line-height: 20px;
-    font-weight: 600;
-  }
-
+  /* Countdown: label, four tiles, then Ribbon's progress bar. */
   #shopify-section-{{ section.id }} .mgx-tb__timer {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    padding: 7px 16px 8px;
+    gap: 8px 12px;
+    padding: 8px 16px 10px;
   }
 
   #shopify-section-{{ section.id }} .mgx-tb__ends {
-    font-size: 10px;
+    max-width: 140px;
+    font-size: 11px;
     line-height: 14px;
+    text-align: right;
     font-weight: 700;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: {{ tb_label | color_modify: 'alpha', 0.7 }};
+    color: color-mix(in srgb, var(--tb-label) 75%, transparent);
   }
 
   #shopify-section-{{ section.id }} .mgx-tb__clock {
     display: flex;
     align-items: flex-start;
-    gap: 4px;
+    gap: 3px;
   }
 
   #shopify-section-{{ section.id }} .mgx-tb__unit {
@@ -191,19 +224,17 @@
   }
 
   #shopify-section-{{ section.id }} .mgx-tb__num {
-    display: block;
-    min-width: 30px;
-    padding: 3px 4px;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 6px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 6px rgba(0, 0, 0, 0.35);
-    color: #ffffff;
-    font-size: 16px;
-    line-height: 20px;
-    font-weight: 700;
+    min-width: 32px;
+    padding: 3px 5px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 7px;
+    background-color: rgba(0, 0, 0, 0.28);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    color: var(--tb-label);
+    font-size: 17px;
+    line-height: 22px;
+    font-weight: 800;
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0.02em;
     text-align: center;
   }
 
@@ -211,18 +242,128 @@
     margin-top: 3px;
     font-size: 8px;
     line-height: 10px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: {{ tb_label | color_modify: 'alpha', 0.55 }};
+    color: color-mix(in srgb, var(--tb-label) 55%, transparent);
   }
 
   #shopify-section-{{ section.id }} .mgx-tb__sep {
     font-style: normal;
-    font-size: 16px;
+    font-size: 14px;
     line-height: 28px;
     font-weight: 800;
-    color: {{ tb_offer_bg | color_lighten: 12 }};
+    color: color-mix(in srgb, var(--tb-label) 28%, transparent);
+  }
+
+  /* Ribbon app's progress bar (snippets/tb-goal-line.liquid): its own row under the countdown. */
+  #shopify-section-{{ section.id }} .tb-ribbon {
+    flex: 1 1 100%;
+    max-width: 380px;
+    min-width: 0;
+    color: var(--tb-label);
+    font-size: 13px;
+    line-height: 1.3;
+    text-align: left;
+  }
+
+  #shopify-section-{{ section.id }} .tb-ribbon:empty {
+    display: none;
+  }
+
+  /* Ribbon's own markup (ribbon.js: .ribbon > heading?, track > fill, steps > step(.is-done) > dot + label), restyled
+     to the bar: one line of text over a thin red-striped track with small markers. The labels under the markers are
+     hidden; the next goal's label becomes the line (Ribbon's heading instead, when the app shows one). Ribbon sets
+     its colours inline on .tb-ribbon, so the variables are set again on .ribbon. */
+  #shopify-section-{{ section.id }} .tb-ribbon[hidden] {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .tb-ribbon .ribbon {
+    --ribbon-text: var(--tb-label);
+    position: relative;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--tb-label);
+    font-size: 14px;
+    line-height: 18px;
+    text-align: left;
+  }
+
+  #shopify-section-{{ section.id }} .tb-ribbon .ribbon:not(:has(.ribbon__heading)):has(.ribbon__step:not(.is-done)) {
+    padding-top: 26px;
+  }
+
+  #shopify-section-{{ section.id }} .tb-ribbon .ribbon__heading,
+  #shopify-section-{{ section.id }} .tb-ribbon .ribbon__label {
+    margin: 0 0 8px;
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #shopify-section-{{ section.id }} .tb-ribbon .ribbon__label {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .tb-ribbon .ribbon:not(:has(.ribbon__heading)) .ribbon__step:first-child:not(.is-done) .ribbon__label,
+  #shopify-section-{{ section.id }} .tb-ribbon .ribbon:not(:has(.ribbon__heading)) .ribbon__step.is-done + .ribbon__step:not(.is-done) .ribbon__label {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+
+  #shopify-section-{{ section.id }} .tb-ribbon .ribbon__track {
+    height: 6px;
+    margin: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  #shopify-section-{{ section.id }} .tb-ribbon .ribbon__fill {
+    border-radius: 999px;
+    background-color: #e0201b;
+    background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.22) 0 6px, transparent 6px 12px);
+    box-shadow: 0 0 8px rgba(224, 32, 27, 0.55);
+  }
+
+  /* Steps: static, so the label above anchors to .ribbon; the dots paint over the track themselves. */
+  #shopify-section-{{ section.id }} .tb-ribbon .ribbon__steps {
+    position: static;
+    margin-top: -10px;
+  }
+
+  #shopify-section-{{ section.id }} .tb-ribbon .ribbon__step {
+    gap: 4px;
+    padding: 0;
+  }
+
+  #shopify-section-{{ section.id }} .tb-ribbon .ribbon__dot {
+    position: relative;
+    z-index: 1;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    background: var(--tb-timer);
+  }
+
+  #shopify-section-{{ section.id }} .tb-ribbon .is-done .ribbon__dot {
+    border-color: #e0201b;
+    background: #e0201b;
+  }
+
+  #shopify-section-{{ section.id }} .tb-ribbon .ribbon__add {
+    padding: 2px 8px;
+    border-color: currentColor;
+    color: var(--tb-label);
+    font-size: 11px;
   }
 
   #shopify-section-{{ section.id }} .mgx-tb__badges {
@@ -233,60 +374,87 @@
     #shopify-section-{{ section.id }} .mgx-tb {
       flex-direction: row;
       align-items: stretch;
+      min-height: 58px;
     }
 
     #shopify-section-{{ section.id }} .mgx-tb__offer {
       flex: 1 1 50%;
-      justify-content: flex-end;
+      align-items: flex-end;
       text-align: right;
-      padding: 7px 44px 7px 24px;
+      padding: 10px 48px 10px 24px;
       clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
+    }
+
+    #shopify-section-{{ section.id }} .mgx-tb__eyebrow,
+    #shopify-section-{{ section.id }} .mgx-tb__headline {
+      justify-content: flex-end;
     }
 
     #shopify-section-{{ section.id }} .mgx-tb__eyebrow {
       font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.18em;
     }
 
-    #shopify-section-{{ section.id }} .mgx-tb__deal,
-    #shopify-section-{{ section.id }} .mgx-tb__lead {
-      font-size: 15px;
-      line-height: 20px;
+    #shopify-section-{{ section.id }} .mgx-tb__tick {
+      display: block;
+    }
+
+    #shopify-section-{{ section.id }} .mgx-tb__headline {
+      font-size: 19px;
+      line-height: 24px;
     }
 
     #shopify-section-{{ section.id }} .mgx-tb__timer {
       flex: 1 1 50%;
       justify-content: flex-start;
-      gap: 10px;
-      padding: 5px 24px 5px 22px;
+      gap: 8px 16px;
+      padding: 8px 24px 8px 28px;
     }
 
     #shopify-section-{{ section.id }} .mgx-tb__ends {
-      font-size: 11px;
+      flex: none;
+      max-width: 180px;
+      font-size: 12px;
+      line-height: 15px;
     }
 
-    #shopify-section-{{ section.id }} .mgx-tb__num {
-      min-width: 30px;
-      padding: 2px 4px;
-      font-size: 16px;
-      line-height: 18px;
-    }
-
-    #shopify-section-{{ section.id }} .mgx-tb__cap {
-      margin-top: 2px;
-    }
-
-    #shopify-section-{{ section.id }} .mgx-tb__sep {
-      font-size: 16px;
-      line-height: 24px;
+    #shopify-section-{{ section.id }} .tb-ribbon {
+      max-width: 420px;
     }
 
     #shopify-section-{{ section.id }} .mgx-tb__badges {
       display: flex;
       align-items: center;
       gap: 16px;
-      margin-left: 16px;
-      padding-left: 16px;
+      margin-left: 8px;
+      padding-left: 20px;
       border-left: 1px solid rgba(255, 255, 255, 0.15);
+    }
+  }
+
+  /* From 1360px Ribbon's bar sits beside the countdown, after a hairline. */
+  @media screen and (min-width: 1360px) {
+    #shopify-section-{{ section.id }} .mgx-tb__timer {
+      flex-wrap: nowrap;
+    }
+
+    #shopify-section-{{ section.id }} .tb-ribbon {
+      flex: 0 1 400px;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-left: 12px;
+      padding-left: 28px;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+    }
+  }
+
+  /* Under 1940px the countdown half has no room for countdown, Ribbon's bar and badges: the badges step aside. */
+  @media screen and (max-width: 1939px) {
+    #shopify-section-{{ section.id }} .mgx-tb__timer:has(.tb-ribbon:not(:empty)) .mgx-tb__badges {
+      display: none;
     }
   }
 </style>
@@ -328,20 +496,22 @@
       <a href="{{ section.settings.link }}" class="mgx-tb">
 
         <div class="mgx-tb__offer"{% if tb_offer_found %} {{ tb_offer_block.shopify_attributes }}{% endif %}>
-          {%- if section.settings.enable_top_bar and tb_top_text != blank -%}
-            <div class="mgx-tb__eyebrow">{{ tb_top_text }}</div>
-
-            {%- if tb_prepend != blank or tb_append != blank -%}
-              <span class="mgx-tb__rule" aria-hidden="true"></span>
-            {%- endif -%}
-          {%- endif -%}
-
           {%- if tb_prepend != blank -%}
-            <div class="mgx-tb__lead">{{ tb_prepend }}</div>
+            {%- comment -%} Row 1: Prepend Text, small and tracked, with a tick toward the slant. {%- endcomment -%}
+            <div class="mgx-tb__eyebrow">
+              <span>{{ tb_prepend }}</span>
+              <span class="mgx-tb__tick" aria-hidden="true"></span>
+            </div>
           {%- endif -%}
 
-          {%- if tb_append != blank -%}
-            <div class="mgx-tb__deal">{{ tb_append }}</div>
+          {%- assign tb_show_top = false -%}
+          {%- if section.settings.enable_top_bar and tb_top_text != blank -%}{%- assign tb_show_top = true -%}{%- endif -%}
+          {%- if tb_show_top or tb_append != blank -%}
+            {%- comment -%} Row 2: Top Banner Text in bold caps; Append Text as a pill. {%- endcomment -%}
+            <div class="mgx-tb__headline">
+              {%- if tb_show_top -%}<span>{{ tb_top_text }}</span>{%- endif -%}
+              {%- if tb_append != blank -%}<span class="mgx-tb__deal">{{ tb_append }}</span>{%- endif -%}
+            </div>
           {%- endif -%}
         </div>
 

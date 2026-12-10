@@ -24,6 +24,9 @@
   sentence is the next goal's text (goal_kite_gift / goal_kite_ship, [x] = amount still needed) or goal_kite_done.
   A market without Kite goals gets no line.
 
+  Now: the Ribbon app's progress bar (data-ribbon-bar) takes this place on every market where the goal line is on,
+  whatever "Goal source" says. Kite's app embed is off on this shop, so the Kite line only removed itself.
+
   Accepts:
   - section: {Object} the hosting offer-timebar section (required)
   - minimal: {Boolean} true inside the minimal bar: colours follow its colour scheme
@@ -41,6 +44,9 @@
   if st.goal_source == 'kite'
     assign tg_kite = true
   endif
+  # Ribbon app (Kite's embed is off): Ribbon's progress bar mounts here on every market; the old line below is skipped.
+  assign tg_ribbon = tg_on
+  assign tg_on = false
   if tg_kite == false
     if st.goal_steps == blank or st.goal_text_empty == blank
       assign tg_on = false
@@ -83,6 +89,10 @@
     assign tg_edge = 'rgba(var(--color-foreground), 0.55)'
   endif
 -%}
+{%- if tg_ribbon -%}
+  {%- comment -%} Layout and colours: .tb-ribbon in sections/offer-timebar.liquid. {%- endcomment -%}
+  <div class="tb-ribbon" data-ribbon-bar data-ribbon-location="drawer"></div>
+{%- endif -%}
 {%- if tg_on -%}
   {{ 'tb-goal-line.css' | asset_url | stylesheet_tag }}
   {%- comment -%}
