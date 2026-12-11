@@ -15,7 +15,7 @@
   "sections": {
     "offer_timebar_PNTbqg": {
       "settings": {
-        "goal_source": "steps"
+        "goal_source": "kite"
       },
       "blocks": {}
     }
