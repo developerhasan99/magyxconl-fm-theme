@@ -44,6 +44,7 @@
         "quantity_breaker_gel": {
           "type": "quantity_breaker",
           "settings": {
+            "picker_collection": "",
             "discount_percent": 30,
             "discount_min_qty": 2,
             "tier_2_qty": 2,
@@ -189,6 +190,7 @@
     },
     "fmx_scent_notes": {
       "type": "fmx-scent-notes",
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-1",
         "band_background": "#000000",
