@@ -299,6 +299,27 @@
                     {% render 'fmx-variant-selector', product: product, section: section %}
                   {% endif %}
                 </div>
+              {%- when 'quantity_breaker' -%}
+                {%- comment -%} Shower gel buy box: quantity cards at the store's flat automatic discount. {%- endcomment -%}
+                <div {{ block.shopify_attributes }}>
+                  {%- if product.available -%}
+                    <div class="fmx-qb">
+                      {% render 'quantity-breaker',
+                        fmx_trust: false,
+                        shower_gel: true,
+                        picker_collection: block.settings.picker_collection,
+                        discount_percent: block.settings.discount_percent,
+                        discount_min_qty: block.settings.discount_min_qty,
+                        tier_2_qty: block.settings.tier_2_qty,
+                        tier_3_qty: block.settings.tier_3_qty
+                      %}
+                    </div>
+                    {% render 'fmx-payment-icons' %}
+                    {% render 'fmx-shipping-badges', product: product %}
+                  {%- else -%}
+                    {% render 'fmx-variant-selector', product: product, section: section %}
+                  {%- endif -%}
+                </div>
               {%- when 'selling_fast' -%}
                 {% render 'selling-fast', block: block %}
               {%- when 'shipping_text' -%}
@@ -1149,6 +1170,57 @@
           "label": "Go to checkout after adding",
           "default": false,
           "info": "When off, the cart drawer opens instead."
+        }
+      ]
+    },
+    {
+      "type": "quantity_breaker",
+      "name": "Shower gel quantity cards",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "collection",
+          "id": "picker_collection",
+          "label": "Shower gel collection",
+          "info": "Scents the customer can choose in the cards. Only products on the same product template are listed. Empty: every piece is the product on screen."
+        },
+        {
+          "type": "range",
+          "id": "discount_percent",
+          "label": "Discount",
+          "min": 0,
+          "max": 70,
+          "step": 5,
+          "unit": "%",
+          "default": 30,
+          "info": "Display only. Must match the automatic discount in Shopify admin > Discounts, and shower gels must be included there. 0 hides the cards and sells single pieces."
+        },
+        {
+          "type": "range",
+          "id": "discount_min_qty",
+          "label": "Discount starts at (pieces)",
+          "min": 1,
+          "max": 6,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "type": "range",
+          "id": "tier_2_qty",
+          "label": "Second card (pieces)",
+          "min": 2,
+          "max": 10,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "type": "range",
+          "id": "tier_3_qty",
+          "label": "Third card (pieces)",
+          "min": 2,
+          "max": 10,
+          "step": 1,
+          "default": 3
         }
       ]
     },

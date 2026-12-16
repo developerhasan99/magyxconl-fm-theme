@@ -65,6 +65,7 @@
       "per_ml": "{{ price }} / ml"
     },
     "qb": {
+      "buy_n": "Buy {{ count }}",
       "buy_more": "Buy more, save more:",
       "buy_more_sub": "Buy more and save, or order a single bottle.",
       "single": "Single 50 ml bottle",

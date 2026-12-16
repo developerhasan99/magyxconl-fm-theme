@@ -9,6 +9,8 @@
     then the language name in the file name, then bundle_<country>, then bundle_usd), then the marketing images;
   - otherwise: the first product image, then the marketing images;
   - tag 'own_gallery': no marketing images;
+  - shower gel template (product.tsr-fm-utique-shower-gel): all the product's own images, no marketing images (those
+    are about perfume);
   - marketing images = metaobject marketing_images/<language>: picked on the server from the storefront language
     (en for-english, fr for-french, nl for-netherland, de for-german, et for-eesti, lt for-lithuania, lv for-lativan;
     anything else for-netherland as live). No Weglot listener (Weglot is off; Shopify serves the languages).
@@ -25,8 +27,13 @@
 {% endif %}
 
 {% liquid
-  # Products tagged 'own_gallery' show only their own images, no marketing images
-  unless product.tags contains 'own_gallery'
+  assign shower_gel = false
+  if product.template_suffix == 'tsr-fm-utique-shower-gel'
+    assign shower_gel = true
+  endif
+
+  # Products tagged 'own_gallery' and shower gels show only their own images, no marketing images
+  unless product.tags contains 'own_gallery' or shower_gel
     assign marketing_images = shop.metaobjects['marketing_images']['for-netherland'].images.value
     assign lithuania_marketing_images = shop.metaobjects['marketing_images']['for-lithuania'].images.value
     assign latvian_marketing_images = shop.metaobjects['marketing_images']['for-lativan'].images.value
@@ -109,7 +116,9 @@
           {%- liquid
             assign show_image = false
             assign img_alt = image.alt | downcase
-            if image_mode == 'first' and forloop.first
+            if shower_gel
+              assign show_image = true
+            elsif image_mode == 'first' and forloop.first
               assign show_image = true
             elsif image_mode == 'local'
               assign img_id = image.id | append: ''
@@ -185,7 +194,9 @@
           {%- liquid
             assign show_image = false
             assign img_alt = image.alt | downcase
-            if image_mode == 'first' and forloop.first
+            if shower_gel
+              assign show_image = true
+            elsif image_mode == 'first' and forloop.first
               assign show_image = true
             elsif image_mode == 'local'
               assign img_id = image.id | append: ''

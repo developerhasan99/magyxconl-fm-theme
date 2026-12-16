@@ -65,6 +65,7 @@
       "per_ml": "{{ price }} / ml"
     },
     "qb": {
+      "buy_n": "Koop {{ count }}",
       "buy_more": "Koop meer, bespaar meer:",
       "buy_more_sub": "Koop meer en bespaar, of bestel één flesje.",
       "single": "Eén flesje van 50 ml",

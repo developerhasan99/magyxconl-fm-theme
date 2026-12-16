@@ -65,6 +65,7 @@
       "per_ml": "{{ price }} / ml"
     },
     "qb": {
+      "buy_n": "Achetez-en {{ count }}",
       "buy_more": "Plus vous achetez, plus vous économisez :",
       "buy_more_sub": "Achetez plus et économisez, ou commandez un seul flacon.",
       "single": "Un seul flacon de 50 ml",

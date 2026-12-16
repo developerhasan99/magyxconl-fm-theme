@@ -1,3 +1,11 @@
+{% comment %}
+  Shower gel mode (the quantity_breaker block in sections/fmx-main-product.liquid). Without it nothing changes.
+  - shower_gel: true = the cards sell N pieces at a flat automatic discount instead of 2+1 / 3+2, and the picker lists
+    only products on this product's own template
+  - picker_collection: collection for the picker; blank = every slot is filled with this product
+  - discount_percent / discount_min_qty: must match the automatic discount in the admin; 0 = single piece only
+  - tier_2_qty / tier_3_qty: pieces in the 2nd and 3rd card
+{% endcomment %}
 {% liquid
   assign product_form_id = 'product-form-' | append: section.id
 
@@ -16,6 +24,16 @@
   endfor
 
   assign bonus_collection = collections['bestseller-singles']
+  assign qb_currency = shop.currency
+  assign qb_gel_single = false
+  if shower_gel
+    assign bonus_collection = picker_collection
+    assign qb_currency = cart.currency.iso_code
+    assign qb_percent_left = 100 | minus: discount_percent
+    if discount_percent == 0
+      assign qb_gel_single = true
+    endif
+  endif
   assign selected_size_key = selected_variant.title | downcase | remove: ' '
 %}
 
@@ -49,7 +67,7 @@
     {% comment %} Variant Selector — 30 / 50 / 100 ml {% endcomment %}
     <div class="flex justify-between items-center mb-3 !mt-6">
       <h2 class="m-0 text-sm md:text-base font-semibold">{{ 'aaroma.size.choose' | t }}</h2>
-      <div class="text-xs md:text-sm italic text-gray-500">{{ 'aaroma.size.hint_80' | t }}</div>
+      {% unless shower_gel %}<div class="text-xs md:text-sm italic text-gray-500">{{ 'aaroma.size.hint_80' | t }}</div>{% endunless %}
     </div>
 
     <div class="grid grid-cols-3 gap-3" id="variant-selector">
@@ -60,7 +78,9 @@
         {% if qb_has_50 and variant_size != '50ml' %}{% continue %}{% endif %}
         {% liquid
           assign variant_ml = 0
-          if variant.title contains '100'
+          if shower_gel
+            assign variant_ml = variant.title | downcase | remove: 'ml' | remove: ' ' | plus: 0
+          elsif variant.title contains '100'
             assign variant_ml = 100
           elsif variant.title contains '50'
             assign variant_ml = 50
@@ -90,10 +110,10 @@
                 <div class="text-[11px] text-gray-500 mt-0.5">{{ 'aaroma.size.per_ml' | t: price: price_per_ml_money }}</div>
               {% endif %}
             </div>
-            {% if variant.title contains '50' %}
+            {% if variant.title contains '50' and shower_gel != true %}
               <span class="whitespace-nowrap text-[10px] italic text-white rounded absolute -top-[10px] left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5 leading-normal">{{ 'aaroma.common.most_popular' | t }}</span>
             {% endif %}
-            {% if variant.title contains '100' %}
+            {% if variant.title contains '100' and shower_gel != true %}
               <span class="whitespace-nowrap text-[10px] italic text-white rounded absolute -top-[10px] left-1/2 [transform:translateX(-50%)] bg-[#17803d] px-2 py-0.5 leading-normal">{{ 'aaroma.common.best_value' | t }}</span>
             {% endif %}
           </button>
@@ -204,6 +224,7 @@
 
               <button
                 type="button"
+                {% if shower_gel %}x-show="$store.qb.availableProducts.length > 1"{% endif %}
                 @click="$store.qb.openModal(i)"
                 class="shrink-0 rounded-lg text-[11px] font-semibold px-3 py-1.5 cursor-pointer border border-solid transition-colors"
                 :class="slot ? 'bg-white text-black border-gray-300 hover:border-black' : 'bg-black text-white border-black hover:bg-gray-800'"
@@ -326,12 +347,13 @@
             </span>
           </h2>
           <p class="my-0 text-center text-sm text-[#6b7280]">
-            <span x-text="{{ 'aaroma.qb.scents_in_bundle' | t: count: '__N__' | json | escape }}.replace('__N__', $store.qb.selectedTier.total)"></span> ·
-              {{ 'aaroma.size.size' | t }} <span x-text="$store.qb.selectedSizeLabel"></span>
+            <span x-text="{{ 'aaroma.qb.scents_in_bundle' | t: count: '__N__' | json | escape }}.replace('__N__', $store.qb.selectedTier.total)"></span>
+              <span x-show="$store.qb.selectedSizeLabel">· {{ 'aaroma.size.size' | t }} <span x-text="$store.qb.selectedSizeLabel"></span></span>
           </p>
         </div>
 
         <div class="px-3 py-2">
+          {% unless shower_gel %}
           <div class="flex gap-1.5">
             <button
               @click="$store.qb.activeCategory = 'All'"
@@ -346,6 +368,7 @@
               :class="$store.qb.activeCategory === 'fuer-frauen' ? 'border-[#17803d] bg-[#17803d] text-white hover:!text-white' : 'bg-white border-gray-200'"
               class="px-2 py-1.5 rounded-full font-semibold border-2 border-solid cursor-pointer hover:text-[#17803d] hover:border-[#17803d]">{{ 'aaroma.common.women' | t }}</button>
           </div>
+          {% endunless %}
         </div>
 
         <div class="px-3 pb-3">
@@ -445,7 +468,7 @@
 
 <script>
   document.addEventListener('alpine:init', function () {
-    var MONEY = new Intl.NumberFormat('de-DE', { style: 'currency', currency: '{{ shop.currency }}' });
+    var MONEY = new Intl.NumberFormat('de-DE', { style: 'currency', currency: '{{ qb_currency }}' });
 
     Alpine.store('qb', {
       variants: {
@@ -453,7 +476,7 @@
           {% if product.available and variant.available == false %}{% continue %}{% endif %}
           "{{ variant.title | downcase | remove: ' ' }}": {
             id: {{ variant.id }},
-            label: "{{ variant.title }}",
+            label: "{% unless shower_gel and product.has_only_default_variant %}{{ variant.title }}{% endunless %}",
             price: {{ variant.price }},
             compare: {{ variant.compare_at_price | default: 0 }}
           },
@@ -469,9 +492,24 @@
 
       {% comment %} pay = bottles the customer pays for · total = bottles shipped (rest free via the automatic discount) {% endcomment %}
       tiers: [
+        {% if shower_gel %}
+          {% comment %} pay = pieces × (1 − discount), so price, per-piece price and savings follow the admin discount {% endcomment %}
+          {% assign qb_quantities = '1,' | append: tier_2_qty | append: ',' | append: tier_3_qty | split: ',' %}
+          {% for qb_quantity in qb_quantities %}
+            {% liquid
+              assign qb_pieces = qb_quantity | plus: 0
+              assign qb_pay = qb_pieces
+              if qb_pieces >= discount_min_qty
+                assign qb_pay = qb_pieces | times: qb_percent_left | divided_by: 100.0
+              endif
+            %}
+            { key: 't{{ forloop.index }}', label: {{ 'aaroma.qb.buy_n' | t: count: qb_quantity | json }}, pay: {{ qb_pay }}, total: {{ qb_pieces }}, badge: '', badgeColor: '', note: {{ 'aaroma.qb.single_note' | t | json }} }{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        {% else %}
         { key: 't1', label: {{ 'aaroma.qb.single' | t | json }}, pay: 1, total: 1, badge: '', badgeColor: '', note: {{ 'aaroma.qb.single_note' | t | json }} },
         { key: 't2', label: {{ 'aaroma.qb.tier2' | t | json }}, pay: 2, total: 3, badge: '', badgeColor: '' },
         { key: 't3', label: {{ 'aaroma.qb.tier3' | t | json }}, pay: 3, total: 5, badge: {{ 'aaroma.qb.best_deal' | t | json }}, badgeColor: '#17803d' }
+        {% endif %}
       ],
       selectedTierKey: 't1',
 
@@ -502,6 +540,7 @@
       availableProducts: [
         {% for bonus_product in bonus_collection.products %}
           {% unless bonus_product.available %}{% continue %}{% endunless %}
+          {% if shower_gel and bonus_product.template_suffix != product.template_suffix %}{% continue %}{% endif %}
           {
             id: {{ bonus_product.id }},
             name: "{{ bonus_product.title | escape }}",
@@ -530,7 +569,7 @@
       },
 
       {% comment %} 30 ml is sold as a single bottle of this product only {% endcomment %}
-      get singleOnly() { return this.selectedSize.indexOf('30') !== -1; },
+      get singleOnly() { return {% if shower_gel %}{{ qb_gel_single }}{% else %}this.selectedSize.indexOf('30') !== -1{% endif %}; },
 
       get selectedTier() {
         var key = this.selectedTierKey;
@@ -546,7 +585,7 @@
       get currentPrice() { return this.tierPrice(this.selectedTier); },
       get currentCompare() { return this.tierCompare(this.selectedTier); },
 
-      tierPrice: function (t) { return t.pay * this.unit.price; },
+      tierPrice: function (t) { return Math.round(t.pay * this.unit.price); },
       tierCompare: function (t) { return t.total * this.unitCompare; },
       perBottle: function (t) { return Math.round(this.tierPrice(t) / t.total); },
       savingsPercent: function (t) {
@@ -578,7 +617,8 @@
         this.selectedTierKey = key;
         var total = this.selectedTier.total;
         this.picks.splice(total);
-        while (this.picks.length < total) this.picks.push(null);
+        {% comment %} Shower gel with nothing else to pick from: every slot is this product {% endcomment %}
+        while (this.picks.length < total) this.picks.push({% if shower_gel %}this.availableProducts.length < 2 ? this.withVariant(this.mainProduct) : {% endif %}null);
       },
 
       withVariant: function (product) {
