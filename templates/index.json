@@ -176,7 +176,7 @@
           "type": "tab",
           "settings": {
             "title": "30% EDP Intense",
-            "collection": "intense-1",
+            "collection": "intense",
             "description": "",
             "button_text": "View all"
           }
@@ -184,7 +184,7 @@
         "tab_8iVqi6": {
           "type": "tab",
           "settings": {
-            "title": "Utique-collectie",
+            "title": "Utique-collection",
             "collection": "black-utique",
             "description": "",
             "button_text": "View all"
