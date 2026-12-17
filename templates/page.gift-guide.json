@@ -388,7 +388,7 @@
         "discount_steps": "2:30",
         "flat_text": "30% off your whole order from 2 scents",
         "discount_collections": "all,bestseller-singles,black-utique",
-        "pool_collection": "bestseller-singles",
+        "pool_collection": "perfumes-all",
         "pool_limit": 200,
         "bottle_size": "50ml",
         "pool_extra": "black-utique:100ml",

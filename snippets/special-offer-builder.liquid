@@ -1,4 +1,5 @@
-{% assign bundle_collection_handles = 'top-sellers,heetste-zomergeuren-2026' | split: ',' %}
+{% comment %} Fixed-price bundles offer only the 20% perfumes; 'New Arrivals' stays a filter by membership {% endcomment %}
+{% assign bundle_collection_handles = 'perfumes-20' | split: ',' %}
 {% assign new_arrival_collection_handle = 'heetste-zomergeuren-2026' %}
 {% assign product_count = product.metafields.custom.choose_your_fragrances_options %}
 {% assign dropdown_ml = product.metafields.custom.select_bundle_dropdown_ml | default: "50" %}
@@ -190,7 +191,7 @@
                 occasion: {{ bundle_product.metafields.custom.occasion.value | default: '' | strip_newlines | json }},
                 tags: {{ bundle_product.tags | json }},
                 collections: "{{ collection_handles }}",
-                isNewArrival: {% if bundle_collection_handle == new_arrival_collection_handle %}true{% else %}false{% endif %},
+                {% assign pool_member_of = ',' | append: collection_handles | append: ',' %}{% assign pool_new_key = ',' | append: new_arrival_collection_handle | append: ',' %}isNewArrival: {% if pool_member_of contains pool_new_key %}true{% else %}false{% endif %},
                 variants: {
                   {{ bundle_size_token | json }}: {
                     title: {{ bundle_variant.title | json }},
