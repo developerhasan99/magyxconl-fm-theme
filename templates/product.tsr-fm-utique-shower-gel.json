@@ -23,6 +23,17 @@
           "type": "title",
           "settings": {}
         },
+        "ph_badges_1": {
+          "type": "ph_badges",
+          "settings": {
+            "icon_1": "flame",
+            "chip_1": "Pheromone-infused",
+            "icon_2": "layers",
+            "chip_2": "Matches the UTIQUE perfume",
+            "icon_3": "leaf",
+            "chip_3": "Vegan"
+          }
+        },
         "inspired_by_gel": {
           "type": "inspired_by",
           "settings": {}
@@ -59,17 +70,6 @@
             "content": "{{ product.description }}",
             "page": ""
           }
-        },
-        "ph_badges_1": {
-          "type": "ph_badges",
-          "settings": {
-            "icon_1": "flame",
-            "chip_1": "Pheromone-infused",
-            "icon_2": "layers",
-            "chip_2": "Matches the UTIQUE perfume",
-            "icon_3": "leaf",
-            "chip_3": "Vegan"
-          }
         }
       },
       "block_order": [
@@ -98,311 +98,6 @@
         "padding_top": 36,
         "padding_bottom": 56
       }
-    },
-    "new_scents_gel": {
-      "type": "home-product-tabs",
-      "blocks": {
-        "tab_new": {
-          "type": "tab",
-          "settings": {
-            "title": "New scents",
-            "collection": "heetste-zomergeuren-2026",
-            "filter": ""
-          }
-        }
-      },
-      "block_order": [
-        "tab_new"
-      ],
-      "settings": {
-        "color_scheme": "scheme-1",
-        "heading": "Discover our new scents",
-        "subheading": "",
-        "products_per_tab": 10,
-        "cards_desktop": "4",
-        "cards_mobile": "2.2",
-        "button_text": "View all",
-        "button_link": "",
-        "padding_top": 16,
-        "padding_bottom": 80
-      }
-    },
-    "fmx_faq": {
-      "type": "fmx-faq",
-      "blocks": {
-        "collapsible_row_1": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "What makes the UTIQUE shower gel special?",
-            "row_content": "<p>The UTIQUE shower gel turns your shower ritual into a captivating experience that pampers your senses. Innovative ingredients improve the condition of your skin and leave it silky soft, wrapped in a seductive scent with a soothing effect.</p><p>The result? You feel completely relaxed. Treat yourself to a moment of pure indulgence with the luxurious UTIQUE shower gel.</p>"
-          }
-        },
-        "collapsible_row_2": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "What is Biohydration Plus™?",
-            "row_content": "<p>Biohydration Plus™ is an innovative, specially selected complex. It helps improve the condition of your skin and gives a pleasant feeling of hydration.</p><p>The formula cleanses gently and doesn’t dry out your skin, so it feels soft and silky after every shower.</p>"
-          }
-        },
-        "collapsible_row_3": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Can I use it together with my perfume?",
-            "row_content": "<p>Yes! The UTIQUE shower gel is made with the same refined scent compositions as the UTIQUE perfumes. Use the shower gel as the first step in your scent layering to intensify and prolong the scent during the day.</p>"
-          }
-        },
-        "collapsible_row_4": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "How long does the scent last after showering?",
-            "row_content": "<p>The shower gel leaves a captivating, relaxing scent on your skin. How long it lasts depends on your skin type and how much you use. For the best result, gently pat your skin dry and finish with your favorite perfume.</p>"
-          }
-        },
-        "collapsible_row_5": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Are your shower gels vegan and cruelty-free?",
-            "row_content": "<p>Yes. Our shower gels are <strong>vegan</strong> and <strong>cruelty-free</strong>.</p>"
-          }
-        },
-        "collapsible_row_6": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Can I return it if I don't like the scent?",
-            "row_content": "<p>Yes. You have a 60-day money-back guarantee. If you are not completely satisfied, send the product back within 60 days and get your money back.</p>"
-          }
-        },
-        "collapsible_row_7": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "How long does delivery take?",
-            "row_content": "<p>We ship your order within 48 hours, with tracking.</p>"
-          }
-        },
-        "ph_faq_1": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "What does pheromone-infused mean?",
-            "row_content": "<p>The formula contains pheromones as part of the scent experience. Use the shower gel just as you normally would, and the scent stays with you when you step out of the shower.</p>"
-          }
-        },
-        "ph_faq_2": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Will other people notice a difference?",
-            "row_content": "<p>The first thing people notice is the scent. How it comes across varies from person to person, so we don’t promise any particular effect. Want the scent to last longer? Finish with the UTIQUE perfume in the same scent.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "ph_faq_1",
-        "ph_faq_2",
-        "collapsible_row_1",
-        "collapsible_row_2",
-        "collapsible_row_3",
-        "collapsible_row_4",
-        "collapsible_row_5",
-        "collapsible_row_6",
-        "collapsible_row_7"
-      ],
-      "settings": {
-        "caption": "",
-        "heading": "Frequently asked questions",
-        "heading_alignment": "center",
-        "closing_text": "",
-        "color_scheme": "scheme-1",
-        "open_first_collapsible_row": false,
-        "padding_top": 96,
-        "padding_bottom": 80
-      }
-    },
-    "fmx_scent_notes": {
-      "type": "fmx-scent-notes",
-      "disabled": true,
-      "settings": {
-        "color_scheme": "scheme-1",
-        "band_background": "#000000",
-        "heading": "Scent notes",
-        "label_top": "Top",
-        "label_heart": "Heart",
-        "label_base": "Base",
-        "show_attributes": true,
-        "label_family": "Scent family",
-        "label_occasion": "Occasion",
-        "label_season": "Season",
-        "padding_top": 80,
-        "padding_bottom": 80
-      }
-    },
-    "fmx_stacks_up": {
-      "type": "fmx-stacks-up",
-      "blocks": {
-        "stack_formula": {
-          "type": "stack",
-          "settings": {
-            "stack_heading": "Biohydration Plus™ formula",
-            "stack_subheading": "Cares for and hydrates the skin",
-            "dupes_mark": "no"
-          }
-        },
-        "stack_foam": {
-          "type": "stack",
-          "settings": {
-            "stack_heading": "Velvety foam",
-            "stack_subheading": "Lathers perfectly and gently",
-            "dupes_mark": "no"
-          }
-        },
-        "stack_gentle": {
-          "type": "stack",
-          "settings": {
-            "stack_heading": "Cleanses gently",
-            "stack_subheading": "Doesn't dry out the skin",
-            "dupes_mark": "no"
-          }
-        },
-        "stack_scent": {
-          "type": "stack",
-          "settings": {
-            "stack_heading": "Seductive scent",
-            "stack_subheading": "Leaves a relaxing aroma on the skin",
-            "dupes_mark": "no"
-          }
-        },
-        "stack_skin": {
-          "type": "stack",
-          "settings": {
-            "stack_heading": "For all skin types",
-            "stack_subheading": "Gentle and hydrating",
-            "dupes_mark": "yes"
-          }
-        },
-        "stack_cruelty": {
-          "type": "stack",
-          "settings": {
-            "stack_heading": "Cruelty-free formula",
-            "stack_subheading": "Pure ingredients, safe for the skin",
-            "dupes_mark": "no"
-          }
-        },
-        "stack_guarantee": {
-          "type": "stack",
-          "settings": {
-            "stack_heading": "60-day money-back guarantee",
-            "stack_subheading": "Love it or get your money back in full, no questions asked",
-            "dupes_mark": "no"
-          }
-        },
-        "ph_stack_1": {
-          "type": "stack",
-          "settings": {
-            "stack_heading": "Pheromone-infused",
-            "stack_subheading": "Pheromones in the formula",
-            "dupes_mark": "no"
-          }
-        }
-      },
-      "block_order": [
-        "ph_stack_1",
-        "stack_formula",
-        "stack_foam",
-        "stack_gentle",
-        "stack_scent",
-        "stack_skin",
-        "stack_cruelty",
-        "stack_guarantee"
-      ],
-      "settings": {
-        "color_scheme": "scheme-1",
-        "kicker": "UTIQUE vs. regular shower gels",
-        "title": "How UTIQUE stacks up",
-        "ours_label": "UTIQUE",
-        "ours_note": "Biohydration Plus™",
-        "theirs_label": "Regular shower gels",
-        "dupes_enable": true,
-        "dupes_label": "Other alternatives",
-        "btn_text": "",
-        "btn_url": "",
-        "proof_1": "Shipped within 48 hours",
-        "proof_2": "4.7/5 from over 1,400 reviews",
-        "yes_label": "Yes",
-        "no_label": "No",
-        "background_color": "#fcfbf9",
-        "padding_top": 96,
-        "padding_bottom": 96
-      }
-    },
-    "fmx_image_and_text": {
-      "type": "fmx-image-and-text",
-      "blocks": {
-        "heading_1": {
-          "type": "heading",
-          "settings": {
-            "content": "No cheap imports. Made without harsh chemicals.",
-            "heading_type": "h2",
-            "font_size": 32,
-            "mobile_font_size": 24,
-            "text_color": "#000000"
-          }
-        },
-        "text_2": {
-          "type": "text",
-          "settings": {
-            "content": "<p>Made in EU facilities with ingredients and formulas that meet IFRA requirements.</p><ul><li>Free from phthalates</li><li>Free from parabens</li><li>Vegan</li><li>Cruelty-free</li><li>IFRA-compliant</li><li>Developed to EU standards</li><li>No known endocrine disruptors</li></ul><p>We make our shower gels to strict European cosmetics standards.</p>",
-            "mobile_content": "",
-            "font_size": 18,
-            "text_color": "#000000"
-          }
-        }
-      },
-      "block_order": [
-        "heading_1",
-        "text_2"
-      ],
-      "disabled": true,
-      "settings": {
-        "color_scheme": "scheme-1",
-        "video": "shopify://files/videos/MAGYX-SITE02.mp4",
-        "video_start": 0,
-        "rounded_image": true,
-        "eyebrow": "Made in Europe",
-        "layout": "split",
-        "image_placement": "1",
-        "mobile_image_placement": "under_heading",
-        "button_text": "Learn more",
-        "button_url": "shopify://pages/over-ons",
-        "content_alignment": "center",
-        "blocks_gap": 24,
-        "padding_top": 72,
-        "padding_bottom": 72,
-        "mobile_padding_top": 40,
-        "mobile_padding_bottom": 40
-      }
-    },
-    "judgeme_all_reviews_fmx": {
-      "type": "apps",
-      "blocks": {
-        "judge_me_reviews_all_reviews_page_fmx": {
-          "type": "shopify://apps/judge-me-reviews/blocks/all_reviews_page/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "max_width": 1200,
-            "review_source": "all",
-            "show_all_reviews_in_same_tab": false,
-            "show_first": "product",
-            "empty_state": "empty_widget"
-          }
-        }
-      },
-      "block_order": [
-        "judge_me_reviews_all_reviews_page_fmx"
-      ],
-      "settings": {
-        "include_margins": true
-      }
-    },
-    "floating-atc": {
-      "type": "floating-atc",
-      "settings": {}
     },
     "ph_benefits": {
       "type": "ph-benefits",
@@ -450,6 +145,7 @@
         "eyebrow": "Pheromone-infused shower gel",
         "heading_1": "Pheromones in the formula.",
         "heading_2": "Made to be noticed.",
+        "text": "",
         "image": "shopify://shop_images/utique-pheromone-mood-1_47b3284e-b72a-4a0b-aebf-6b10d4e7db2a.png",
         "badge_top": "With",
         "badge_main": "Pheromones",
@@ -518,6 +214,7 @@
         "eyebrow": "How it feels in the shower",
         "heading_1": "Velvety foam.",
         "heading_2": "Silky skin.",
+        "text": "",
         "image": "shopify://shop_images/utique-lather-1_40508a58-94e3-4512-a18f-34051c84fa35.png",
         "use_product_image": true,
         "steps_title": "How to use it",
@@ -553,6 +250,311 @@
         "padding_top": 96,
         "padding_bottom": 96
       }
+    },
+    "fmx_stacks_up": {
+      "type": "fmx-stacks-up",
+      "blocks": {
+        "ph_stack_1": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Pheromone-infused",
+            "stack_subheading": "Pheromones in the formula",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_formula": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Biohydration Plus™ formula",
+            "stack_subheading": "Cares for and hydrates the skin",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_foam": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Velvety foam",
+            "stack_subheading": "Lathers perfectly and gently",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_gentle": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Cleanses gently",
+            "stack_subheading": "Doesn't dry out the skin",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_scent": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Seductive scent",
+            "stack_subheading": "Leaves a relaxing aroma on the skin",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_skin": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "For all skin types",
+            "stack_subheading": "Gentle and hydrating",
+            "dupes_mark": "yes"
+          }
+        },
+        "stack_cruelty": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Cruelty-free formula",
+            "stack_subheading": "Pure ingredients, safe for the skin",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_guarantee": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "60-day money-back guarantee",
+            "stack_subheading": "Love it or get your money back in full, no questions asked",
+            "dupes_mark": "no"
+          }
+        }
+      },
+      "block_order": [
+        "ph_stack_1",
+        "stack_formula",
+        "stack_foam",
+        "stack_gentle",
+        "stack_scent",
+        "stack_skin",
+        "stack_cruelty",
+        "stack_guarantee"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "kicker": "UTIQUE vs. regular shower gels",
+        "title": "How UTIQUE stacks up",
+        "ours_label": "UTIQUE",
+        "ours_note": "Biohydration Plus™",
+        "theirs_label": "Regular shower gels",
+        "dupes_enable": true,
+        "dupes_label": "Other alternatives",
+        "btn_text": "",
+        "btn_url": "",
+        "proof_1": "Shipped within 48 hours",
+        "proof_2": "4.7/5 from over 1,400 reviews",
+        "yes_label": "Yes",
+        "no_label": "No",
+        "background_color": "#fcfbf9",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "judgeme_all_reviews_fmx": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_all_reviews_page_fmx": {
+          "type": "shopify://apps/judge-me-reviews/blocks/all_reviews_page/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "max_width": 1200,
+            "review_source": "all",
+            "show_all_reviews_in_same_tab": false,
+            "show_first": "product",
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_all_reviews_page_fmx"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "fmx_faq": {
+      "type": "fmx-faq",
+      "blocks": {
+        "ph_faq_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What does pheromone-infused mean?",
+            "row_content": "<p>The formula contains pheromones as part of the scent experience. Use the shower gel just as you normally would, and the scent stays with you when you step out of the shower.</p>"
+          }
+        },
+        "ph_faq_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Will other people notice a difference?",
+            "row_content": "<p>The first thing people notice is the scent. How it comes across varies from person to person, so we don’t promise any particular effect. Want the scent to last longer? Finish with the UTIQUE perfume in the same scent.</p>"
+          }
+        },
+        "collapsible_row_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What makes the UTIQUE shower gel special?",
+            "row_content": "<p>The UTIQUE shower gel turns your shower ritual into a captivating experience that pampers your senses. Innovative ingredients improve the condition of your skin and leave it silky soft, wrapped in a seductive scent with a soothing effect.</p><p>The result? You feel completely relaxed. Treat yourself to a moment of pure indulgence with the luxurious UTIQUE shower gel.</p>"
+          }
+        },
+        "collapsible_row_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is Biohydration Plus™?",
+            "row_content": "<p>Biohydration Plus™ is an innovative, specially selected complex. It helps improve the condition of your skin and gives a pleasant feeling of hydration.</p><p>The formula cleanses gently and doesn’t dry out your skin, so it feels soft and silky after every shower.</p>"
+          }
+        },
+        "collapsible_row_3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I use it together with my perfume?",
+            "row_content": "<p>Yes! The UTIQUE shower gel is made with the same refined scent compositions as the UTIQUE perfumes. Use the shower gel as the first step in your scent layering to intensify and prolong the scent during the day.</p>"
+          }
+        },
+        "collapsible_row_4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long does the scent last after showering?",
+            "row_content": "<p>The shower gel leaves a captivating, relaxing scent on your skin. How long it lasts depends on your skin type and how much you use. For the best result, gently pat your skin dry and finish with your favorite perfume.</p>"
+          }
+        },
+        "collapsible_row_5": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Are your shower gels vegan and cruelty-free?",
+            "row_content": "<p>Yes. Our shower gels are <strong>vegan</strong> and <strong>cruelty-free</strong>.</p>"
+          }
+        },
+        "collapsible_row_6": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I return it if I don't like the scent?",
+            "row_content": "<p>Yes. You have a 60-day money-back guarantee. If you are not completely satisfied, send the product back within 60 days and get your money back.</p>"
+          }
+        },
+        "collapsible_row_7": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long does delivery take?",
+            "row_content": "<p>We ship your order within 48 hours, with tracking.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "ph_faq_1",
+        "ph_faq_2",
+        "collapsible_row_1",
+        "collapsible_row_2",
+        "collapsible_row_3",
+        "collapsible_row_4",
+        "collapsible_row_5",
+        "collapsible_row_6",
+        "collapsible_row_7"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Frequently asked questions",
+        "heading_alignment": "center",
+        "closing_text": "",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "padding_top": 96,
+        "padding_bottom": 80
+      }
+    },
+    "new_scents_gel": {
+      "type": "home-product-tabs",
+      "blocks": {
+        "tab_new": {
+          "type": "tab",
+          "settings": {
+            "title": "New scents",
+            "collection": "heetste-zomergeuren-2026",
+            "filter": ""
+          }
+        }
+      },
+      "block_order": [
+        "tab_new"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Discover our new scents",
+        "subheading": "",
+        "products_per_tab": 10,
+        "cards_desktop": "4",
+        "cards_mobile": "2.2",
+        "button_text": "View all",
+        "button_link": "",
+        "padding_top": 16,
+        "padding_bottom": 80
+      }
+    },
+    "fmx_scent_notes": {
+      "type": "fmx-scent-notes",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-1",
+        "band_background": "#000000",
+        "heading": "Scent notes",
+        "label_top": "Top",
+        "label_heart": "Heart",
+        "label_base": "Base",
+        "show_attributes": true,
+        "label_family": "Scent family",
+        "label_occasion": "Occasion",
+        "label_season": "Season",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "fmx_image_and_text": {
+      "type": "fmx-image-and-text",
+      "blocks": {
+        "heading_1": {
+          "type": "heading",
+          "settings": {
+            "content": "No cheap imports. Made without harsh chemicals.",
+            "heading_type": "h2",
+            "font_size": 32,
+            "mobile_font_size": 24,
+            "text_color": "#000000"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "content": "<p>Made in EU facilities with ingredients and formulas that meet IFRA requirements.</p><ul><li>Free from phthalates</li><li>Free from parabens</li><li>Vegan</li><li>Cruelty-free</li><li>IFRA-compliant</li><li>Developed to EU standards</li><li>No known endocrine disruptors</li></ul><p>We make our shower gels to strict European cosmetics standards.</p>",
+            "mobile_content": "",
+            "font_size": 18,
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "heading_1",
+        "text_2"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-1",
+        "video": "shopify://files/videos/MAGYX-SITE02.mp4",
+        "video_start": 0,
+        "rounded_image": true,
+        "eyebrow": "Made in Europe",
+        "layout": "split",
+        "image_placement": "1",
+        "mobile_image_placement": "under_heading",
+        "button_text": "Learn more",
+        "button_url": "shopify://pages/over-ons",
+        "content_alignment": "center",
+        "blocks_gap": 24,
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 40
+      }
+    },
+    "floating-atc": {
+      "type": "floating-atc",
+      "settings": {}
     }
   },
   "order": [
