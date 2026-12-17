@@ -9,8 +9,9 @@
     then the language name in the file name, then bundle_<country>, then bundle_usd), then the marketing images;
   - otherwise: the first product image, then the marketing images;
   - tag 'own_gallery': no marketing images;
-  - shower gel template (product.tsr-fm-utique-shower-gel): all the product's own images, no marketing images (those
-    are about perfume);
+  - shower gel template (product.tsr-fm-utique-shower-gel): the first product image, then only the shower gel's own
+    marketing images = the marketing_images entry with ID 474706280586 (all languages). Never the perfume ones. Entry
+    missing, empty or draft: all the product's own images;
   - marketing images = metaobject marketing_images/<language>: picked on the server from the storefront language
     (en for-english, fr for-french, nl for-netherland, de for-german, et for-eesti, lt for-lithuania, lv for-lativan;
     anything else for-netherland as live). No Weglot listener (Weglot is off; Shopify serves the languages).
@@ -28,11 +29,27 @@
 
 {% liquid
   assign shower_gel = false
-  if product.template_suffix == 'tsr-fm-utique-shower-gel'
+  # template.suffix = the template on screen (theme editor preview, ?view=); product.template_suffix = the assigned one
+  if template.suffix == 'tsr-fm-utique-shower-gel' or product.template_suffix == 'tsr-fm-utique-shower-gel'
     assign shower_gel = true
   endif
 
-  # Products tagged 'own_gallery' and shower gels show only their own images, no marketing images
+  # Shower gels: their own marketing_images entry, found by ID (the number at the end of its admin URL)
+  assign gel_all_images = false
+  if shower_gel
+    for entry in shop.metaobjects.marketing_images.values
+      assign entry_id = entry.system.id | append: ''
+      if entry_id contains '474706280586'
+        assign marketing_images = entry.images.value
+        break
+      endif
+    endfor
+    if marketing_images == blank
+      assign gel_all_images = true
+    endif
+  endif
+
+  # Products tagged 'own_gallery' show only their own images, no marketing images
   unless product.tags contains 'own_gallery' or shower_gel
     assign marketing_images = shop.metaobjects['marketing_images']['for-netherland'].images.value
     assign lithuania_marketing_images = shop.metaobjects['marketing_images']['for-lithuania'].images.value
@@ -116,7 +133,7 @@
           {%- liquid
             assign show_image = false
             assign img_alt = image.alt | downcase
-            if shower_gel
+            if gel_all_images
               assign show_image = true
             elsif image_mode == 'first' and forloop.first
               assign show_image = true
@@ -194,7 +211,7 @@
           {%- liquid
             assign show_image = false
             assign img_alt = image.alt | downcase
-            if shower_gel
+            if gel_all_images
               assign show_image = true
             elsif image_mode == 'first' and forloop.first
               assign show_image = true

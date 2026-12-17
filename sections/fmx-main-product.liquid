@@ -360,6 +360,16 @@
                     <ul class="pm-benefits">{{ fmx_benefits }}</ul>
                   </div>
                 {%- endif -%}
+              {%- when 'ph_badges' -%}
+                {%- comment -%} Pheromone chips under the title: up to 3 short labels with icons. {%- endcomment -%}
+                {%- if block.settings.chip_1 != blank or block.settings.chip_2 != blank or block.settings.chip_3 != blank -%}
+                  {{ 'ph-pheromone.css' | asset_url | stylesheet_tag }}
+                  <ul class="ph-chips" role="list" {{ block.shopify_attributes }}>
+                    {%- if block.settings.chip_1 != blank -%}<li class="ph-chip ph-chip--first">{%- render 'ph-icon', icon: block.settings.icon_1, size: 15, stroke: 1.7 -%}{{ block.settings.chip_1 | escape }}</li>{%- endif -%}
+                    {%- if block.settings.chip_2 != blank -%}<li class="ph-chip">{%- render 'ph-icon', icon: block.settings.icon_2, size: 15, stroke: 1.7 -%}{{ block.settings.chip_2 | escape }}</li>{%- endif -%}
+                    {%- if block.settings.chip_3 != blank -%}<li class="ph-chip">{%- render 'ph-icon', icon: block.settings.icon_3, size: 15, stroke: 1.7 -%}{{ block.settings.chip_3 | escape }}</li>{%- endif -%}
+                  </ul>
+                {%- endif -%}
               {%- when 'money_back' -%}
                 <div class="flex items-center gap-3 text-base">
                   <img
@@ -1365,6 +1375,19 @@
           "type": "paragraph",
           "content": "All three empty: the product's custom.bullets list."
         }
+      ]
+    },
+    {
+      "type": "ph_badges",
+      "name": "Pheromone badges",
+      "limit": 1,
+      "settings": [
+        { "type": "select", "id": "icon_1", "label": "Icon 1", "default": "flame", "options": [ { "value": "flame", "label": "Flame" }, { "value": "layers", "label": "Layers" }, { "value": "leaf", "label": "Leaf" }, { "value": "drop", "label": "Drop" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "heart", "label": "Heart" } ] },
+        { "type": "text", "id": "chip_1", "label": "Badge 1", "default": "Pheromone-infused" },
+        { "type": "select", "id": "icon_2", "label": "Icon 2", "default": "layers", "options": [ { "value": "flame", "label": "Flame" }, { "value": "layers", "label": "Layers" }, { "value": "leaf", "label": "Leaf" }, { "value": "drop", "label": "Drop" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "heart", "label": "Heart" } ] },
+        { "type": "text", "id": "chip_2", "label": "Badge 2", "default": "Matches the UTIQUE perfume" },
+        { "type": "select", "id": "icon_3", "label": "Icon 3", "default": "leaf", "options": [ { "value": "flame", "label": "Flame" }, { "value": "layers", "label": "Layers" }, { "value": "leaf", "label": "Leaf" }, { "value": "drop", "label": "Drop" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "heart", "label": "Heart" } ] },
+        { "type": "text", "id": "chip_3", "label": "Badge 3", "default": "Vegan" }
       ]
     },
     {
