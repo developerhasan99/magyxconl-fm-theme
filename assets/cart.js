@@ -270,7 +270,7 @@ class CartItems extends HTMLElement {
             // paid total with what was asked, not this one line.
             const keyVariant = parseInt(key.split(":")[0]);
             const paid = cartLines
-              .filter((item) => item.variant_id === keyVariant && !(item.properties && item.properties._free_product))
+              .filter((item) => item.variant_id === keyVariant && !(item.properties && (item.properties._free_product || item.properties._ribbon_gift)))
               .reduce((sum, item) => sum + item.quantity, 0);
             if (paid < parseInt(quantity)) {
               message = paid
@@ -344,7 +344,7 @@ class CartItems extends HTMLElement {
         .then((response) => response.json())
         .then((cart) => {
           const same = cart.items.filter(
-            (item) => String(item.variant_id) === variant && !(item.properties && item.properties._free_product)
+            (item) => String(item.variant_id) === variant && !(item.properties && (item.properties._free_product || item.properties._ribbon_gift))
           );
           if (same.length !== 1 || same[0].key === key || same[0].quantity !== shown)
             return { parsedState, usedKey: key };

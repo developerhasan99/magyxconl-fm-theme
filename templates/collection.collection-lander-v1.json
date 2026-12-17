@@ -252,9 +252,9 @@
         "eyebrow": "Only at Christmas",
         "title": "Christmas Sale",
         "subtitle": "30% OFF YOUR WHOLE ORDER",
-        "note": "<p><strong>Get a FREE Beauty Box with orders from €70</strong></p>",
+        "note": "<p><strong>Get a FREE Beauty Box with orders from [gift_1]</strong></p>",
         "button_text": "",
-        "shipping_text": "Free shipping over €50"
+        "shipping_text": "Free shipping over [shipping]"
       }
     }
   },
