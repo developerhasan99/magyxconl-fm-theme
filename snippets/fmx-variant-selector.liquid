@@ -3,6 +3,8 @@
   50 ml-only size suppression, subtotal, ATC, finder link, payment icons and shipping badges.
   Multi-option products now render one row per product option (for example size and concentration).
   The bundle product flow remains in fmx-bundle-builder.liquid and is intentionally not changed.
+  Body balm template only (product.tsr-fm-utique-body-balm): every size shows, 200 ml first and preselected, sold-out
+  sizes greyed out, no "100 ml" hint.
 {%- endcomment -%}
 {% liquid
   assign product_form_id = 'product-form-' | append: section.id
@@ -24,6 +26,20 @@
     for variant in product.variants
       assign variant_title_down = variant.title | downcase
       if variant_title_down contains '50'
+        assign selected_variant = variant
+        break
+      endif
+    endfor
+  endif
+
+  # Body balm: show the size chooser and start on 200 ml (first size in stock when 200 ml is missing or sold out).
+  assign body_balm = false
+  if template.suffix == 'tsr-fm-utique-body-balm' or product.template_suffix == 'tsr-fm-utique-body-balm'
+    assign body_balm = true
+    assign has_50 = false
+    assign selected_variant = product.selected_or_first_available_variant
+    for variant in product.variants
+      if variant.title contains '200' and variant.available
         assign selected_variant = variant
         break
       endif
@@ -59,7 +75,7 @@
 
           <div class="pm-size-head{% unless option_kind == 'size' %} mt-4{% endunless %}">
             <h2 class="pm-eyebrow pm-size-head__label" id="fmx-option-label-{{ section.id }}-{{ option_index }}">{{ option_heading }}</h2>
-            {% if option_kind == 'size' %}
+            {% if option_kind == 'size' and body_balm == false %}
               <span class="pm-size-head__hint">{{ 'aaroma.size.hint_80' | t }}</span>
             {% endif %}
           </div>
@@ -159,14 +175,20 @@
       {% unless has_50 %}
         <div class="pm-size-head">
           <h2 class="pm-eyebrow pm-size-head__label" id="fmx-size-label-{{ section.id }}">{{ 'aaroma.size.choose' | t }}</h2>
-          <span class="pm-size-head__hint">{{ 'aaroma.size.hint_80' | t }}</span>
+          {% unless body_balm %}<span class="pm-size-head__hint">{{ 'aaroma.size.hint_80' | t }}</span>{% endunless %}
         </div>
 
         <div class="pm-sizes" id="variant-selector" role="group" aria-labelledby="fmx-size-label-{{ section.id }}">
           {% for variant in product.variants %}
             {% liquid
               assign variant_ml = 0
-              if variant.title contains '100'
+              assign balm_sold_out = false
+              if body_balm and variant.available == false
+                assign balm_sold_out = true
+              endif
+              if body_balm and variant.title contains '200'
+                assign variant_ml = 200
+              elsif variant.title contains '100'
                 assign variant_ml = 100
               elsif variant.title contains '50'
                 assign variant_ml = 50
@@ -181,14 +203,16 @@
             %}
             <button
               type="button"
-              class="variant-button pm-size{% if variant.id == selected_variant.id %} is-selected{% endif %}"
+              class="variant-button pm-size{% if variant.id == selected_variant.id %} is-selected{% endif %}{% if balm_sold_out %} is-unavailable opacity-40 cursor-not-allowed{% endif %}"
+              {% if variant_ml == 200 %}style="order: -1;"{% endif %}
+              {% if balm_sold_out %}disabled aria-disabled="true"{% endif %}
               aria-pressed="{% if variant.id == selected_variant.id %}true{% else %}false{% endif %}"
               data-variant-id="{{ variant.id }}"
               data-variant-ml="{{ variant_ml }}"
               data-variant-title="{{ variant.title | escape }}"
               data-original-price="{{ variant.price | money | escape }}"
               data-compare-price="{{ variant.compare_at_price | money | escape }}">
-              <span class="pm-size__title">{{ variant.title }}</span>
+              <span class="pm-size__title{% if balm_sold_out %} line-through{% endif %}">{{ variant.title }}</span>
               {% if variant_ml == 50 %}
                 <span class="pm-size__flag pm-size__flag--popular">{{ 'aaroma.common.most_popular' | t }}</span>
               {% endif %}

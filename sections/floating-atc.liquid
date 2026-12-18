@@ -8,6 +8,16 @@
       break
     endif
   endfor
+  # Body balm template: same preselected size as its size picker (snippets/fmx-variant-selector.liquid), so the prices match
+  if template.suffix == 'tsr-fm-utique-body-balm' or product.template_suffix == 'tsr-fm-utique-body-balm'
+    assign selected_variant = product.selected_or_first_available_variant
+    for variant in product.variants
+      if variant.title contains '200' and variant.available
+        assign selected_variant = variant
+        break
+      endif
+    endfor
+  endif
 %}
 
 {%- comment -%} FM (magicperfume.co floating-atc): only for a product that can be bought; content in a centred 768px row. {%- endcomment -%}
