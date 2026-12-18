@@ -258,12 +258,12 @@
       },
       "9122569156222951699": {
         "type": "shopify://apps/compass/blocks/compass-embed/01a256b4-22aa-707a-9954-762d8a47923e",
-        "disabled": false,
+        "disabled": true,
         "settings": {}
       },
       "5537102726230261467": {
         "type": "shopify://apps/rh-product-quiz-builder/blocks/v2-link-quiz/672f3d48-fd3b-4227-8778-c6e58c4f8a98",
-        "disabled": true,
+        "disabled": false,
         "settings": {
           "quiz_width": "100",
           "quiz_height": "100",
