@@ -11,7 +11,7 @@
     line, no vendor, no add-to-cart button and a fixed 1:1 image (magicperfume's cards show none of them).
   - placeholder_image: {String} placeholder when no product is given (editor previews)
 
-  Card: 1:1 image, badges top-left (Sold out, New = tag "new", Bestseller = tag "bestseller"; the old 25_edp /
+  Card: 1:1 image, badges top-left (Sold out, New = tag "new", Bestseller = tag "bestseller", Pheromone+ = tag "pheromone"; the old 25_edp /
   bundle_banner ribbons are gone: no product carries those tags, 04.11.2026), uppercase title, 20px rule, designer bottle (blurred 2px) + "Inspired by: X",
   price of the first available variant, struck compare-at only on products tagged "onsale" (aaroma's rule: most
   products carry a compare-at price the shop never shows). No % OFF ribbon, no rating, no button.
@@ -76,6 +76,10 @@
     if pm_tags contains ',bestseller,'
       assign pm_is_best = true
     endif
+    assign pm_is_phero = false
+    if pm_tags contains ',pheromone,'
+      assign pm_is_phero = true
+    endif
 
     assign pm_badge_count = 0
     if card_product.available == false
@@ -85,6 +89,9 @@
       assign pm_badge_count = pm_badge_count | plus: 1
     endif
     if pm_is_best
+      assign pm_badge_count = pm_badge_count | plus: 1
+    endif
+    if pm_is_phero
       assign pm_badge_count = pm_badge_count | plus: 1
     endif
 
@@ -142,6 +149,9 @@
           {%- endif -%}
           {%- if pm_is_best -%}
             <span class="pm-badge pm-badge--ink">{{ 'aaroma.common.bestseller' | t }}</span>
+          {%- endif -%}
+          {%- if pm_is_phero -%}
+            <span class="pm-badge pm-badge--ink">Pheromone+</span>
           {%- endif -%}
         </div>
       {%- endif -%}

@@ -233,6 +233,21 @@
    .fmx-pdp-scope + one or two classes, so they beat single Tailwind utilities without importance;
    utilities written with "!" in the markup (padding, margins) stay as live. */
 
+/* Section setting "Hide image gallery" (hide_media): only the main image shows; the other slides,
+   the thumbnails and the counter + arrows bar are hidden (Swiper skips hidden slides). */
+.fmx-scope .pm-pdp.pm-pdp--main-only .pm-gallery__row .swiper-slide:not(:first-child),
+.fmx-scope .pm-pdp.pm-pdp--main-only .pm-gallery__bar,
+.fmx-scope .pm-pdp.pm-pdp--main-only .pm-gallery__side {
+  display: none;
+}
+
+@media (max-width: 989px) {
+  .fmx-scope .pm-pdp.pm-pdp--main-only .pm-gallery:has(.pm-gallery__thumbs .productThumbnail) {
+    display: block;
+    padding-right: 0;
+  }
+}
+
 /* M0. Page ground: white, FM ink (main section runs on scheme-2) */
 .fmx-pdp-scope product-info.gradient,
 .fmx-pdp-scope product-info {

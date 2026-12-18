@@ -1,0 +1,373 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "fmx-main-product",
+      "blocks": {
+        "custom_rating_text_fmx": {
+          "type": "custom_rating_text",
+          "settings": {
+            "text": "4.7/5 stars (10,000+ reviews)",
+            "use_judgeme": true
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "inspired_by_fmx": {
+          "type": "inspired_by",
+          "settings": {}
+        },
+        "selling_points_fmx": {
+          "type": "selling_points",
+          "settings": {
+            "benefit_1": "",
+            "benefit_2": "",
+            "benefit_3": "Free from parabens and phthalates"
+          }
+        },
+        "custom_liquid_fmx": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'fmx-scent-profiling' %}"
+          }
+        },
+        "atc_bundle_builder_fmx": {
+          "type": "atc_bundle_builder",
+          "settings": {
+            "skip_atc_button": true,
+            "open_checkout": false
+          }
+        }
+      },
+      "block_order": [
+        "custom_rating_text_fmx",
+        "title",
+        "inspired_by_fmx",
+        "selling_points_fmx",
+        "custom_liquid_fmx",
+        "atc_bundle_builder_fmx"
+      ],
+      "settings": {
+        "hide_media": true,
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "stacked",
+        "mobile_thumbnails": "hide",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 8
+      }
+    },
+    "fmx_faq": {
+      "type": "fmx-faq",
+      "blocks": {
+        "collapsible_row_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is this perfumed water?",
+            "row_content": "<p>Our fragrances are much more than simple perfumed water. You get a high-quality Elixir de Parfum with 35% fragrance oils: long-lasting, with strong projection and depth.</p><p>Unlike light body sprays or scented waters, our compositions last up to 12 hours on your skin. So you enjoy an intense, refined scent experience for a fraction of the price of luxury brands.</p>"
+          },
+          "disabled": true
+        },
+        "collapsible_row_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What does 35% fragrance oils mean?",
+            "row_content": "<p>The percentage tells you how much pure fragrance oil is in the product. With us, 35% fragrance oils means:</p><p>✔️ It is an Elixir de Parfum, one of the most intense types of perfume for everyday wear.</p><p>✔️ The high share of fragrance oils makes it last: the scent stays noticeable on the skin for up to 12 hours.</p><p>✔️ Strong projection and depth: the scent unfolds in layers and keeps its full, lasting character.</p><p>For comparison: an Eau de Toilette usually contains 5–15% fragrance oils. With 35% you get an intense, long-lasting, high-quality scent experience at a fair price.</p>"
+          },
+          "disabled": true
+        },
+        "collapsible_row_3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do the scents smell like the designer fragrances that inspired them?",
+            "row_content": "<p>Our fragrances capture the character of well-known designer fragrances. They are inspired interpretations with a ~95% scent match to the original.</p>"
+          },
+          "disabled": true
+        },
+        "collapsible_row_4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long does the scent last?",
+            "row_content": "<p>With 35% fragrance oils, the scent lasts up to 12 hours on the skin. Exactly how long depends on your skin type and how you apply it. It works best sprayed on your pulse points, on clean, moisturised skin.</p>"
+          },
+          "disabled": true
+        },
+        "collapsible_row_5": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Are your perfumes vegan and cruelty-free?",
+            "row_content": "<p>Yes. Our perfumes are <strong>vegan</strong> and <strong>cruelty-free</strong>.</p>"
+          },
+          "disabled": true
+        },
+        "collapsible_row_6": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I return the scent if I don't like it?",
+            "row_content": "<p>Yes. You have a 60-day money-back guarantee. If you are not completely satisfied, send the product back within 60 days and get your money back.</p>"
+          }
+        },
+        "collapsible_row_7": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long does delivery take?",
+            "row_content": "<p>We ship your order within 48 hours, with tracking.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_1",
+        "collapsible_row_2",
+        "collapsible_row_3",
+        "collapsible_row_4",
+        "collapsible_row_5",
+        "collapsible_row_6",
+        "collapsible_row_7"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Frequently asked questions",
+        "heading_alignment": "center",
+        "closing_text": "",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "new_scents": {
+      "type": "home-product-tabs",
+      "blocks": {
+        "tab_new": {
+          "type": "tab",
+          "settings": {
+            "title": "New scents",
+            "collection": "utique-shower-gel",
+            "filter": ""
+          }
+        }
+      },
+      "block_order": [
+        "tab_new"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Discover our new scents",
+        "subheading": "",
+        "products_per_tab": 10,
+        "cards_desktop": "4",
+        "cards_mobile": "2.2",
+        "button_text": "View all",
+        "button_link": "",
+        "padding_top": 8,
+        "padding_bottom": 8
+      }
+    },
+    "fmx_scent_notes": {
+      "type": "fmx-scent-notes",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "band_background": "#000000",
+        "heading": "Scent notes",
+        "label_top": "Top",
+        "label_heart": "Heart",
+        "label_base": "Base",
+        "show_attributes": true,
+        "label_family": "Scent family",
+        "label_occasion": "Occasion",
+        "label_season": "Season",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "fmx_stacks_up": {
+      "type": "fmx-stacks-up",
+      "blocks": {
+        "stack_bYEPRF": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "High fragrance concentration",
+            "stack_subheading": "More oil = longer longevity",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_6Lb6R6": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Lasts 8–12 hours on the skin",
+            "stack_subheading": "Lasts longer than most designer EDTs",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_CD4imb": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "90% cheaper than the designer price",
+            "stack_subheading": "Without compromising on quality",
+            "dupes_mark": "yes"
+          }
+        },
+        "stack_ERHc6h": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "95% scent match to the original",
+            "stack_subheading": "Made with the same fragrance accords",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_RUmWyb": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Shipped within 48 hours",
+            "stack_subheading": "No waiting in the store",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_MD4Nma": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Cruelty-free formula",
+            "stack_subheading": "Pure ingredients, safe for the skin",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_P8fdyi": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "60-day money-back guarantee",
+            "stack_subheading": "Love it or get your money back in full, no questions asked",
+            "dupes_mark": "no"
+          }
+        }
+      },
+      "block_order": [
+        "stack_bYEPRF",
+        "stack_6Lb6R6",
+        "stack_CD4imb",
+        "stack_ERHc6h",
+        "stack_RUmWyb",
+        "stack_MD4Nma",
+        "stack_P8fdyi"
+      ],
+      "name": "Stacks Up",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "kicker": "MAGYX vs. the original",
+        "title": "How MagyX stacks up",
+        "ours_label": "MAGYX",
+        "ours_note": "",
+        "theirs_label": "Designer brands",
+        "dupes_enable": true,
+        "dupes_label": "Other dupes",
+        "btn_text": "Discover bestsellers",
+        "btn_url": "shopify://collections/bestsellers",
+        "proof_1": "Lasts up to 12 hours",
+        "proof_2": "4.7/5 from over 1,400 reviews",
+        "yes_label": "Yes",
+        "no_label": "No",
+        "background_color": "#fcfbf9",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "fmx_image_and_text": {
+      "type": "fmx-image-and-text",
+      "blocks": {
+        "heading_jjazy4": {
+          "type": "heading",
+          "settings": {
+            "content": "Safe for your skin. Produced to the strictest standards.",
+            "heading_type": "h2",
+            "font_size": 32,
+            "mobile_font_size": 24,
+            "text_color": "#000000"
+          }
+        },
+        "text_nb9PHi": {
+          "type": "text",
+          "settings": {
+            "content": "<p>Our fragrances are made in certified European factories under the strictest cosmetics regulation in the world. This means you're choosing a high-quality fragrance that is 100% safe for your skin.</p><ul><li>Free from parabens and phthalates</li><li>100% vegan and cruelty-free</li><li>IFRA-certified fragrance oils</li><li>Certified to the strictest EU cosmetics standards</li></ul><p></p>",
+            "mobile_content": "",
+            "font_size": 18,
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "heading_jjazy4",
+        "text_nb9PHi"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "image": "shopify://shop_images/MAGYX_Site_01.webp",
+        "video": "shopify://files/videos/MAGYX-SITE02.mp4",
+        "video_start": 0,
+        "rounded_image": true,
+        "eyebrow": "Made in Europe",
+        "layout": "split",
+        "image_placement": "1",
+        "mobile_image_placement": "under_heading",
+        "button_text": "Learn more",
+        "button_url": "shopify://pages/over-ons",
+        "content_alignment": "center",
+        "blocks_gap": 24,
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 40
+      }
+    },
+    "judgeme_all_reviews_fmx": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_all_reviews_page_fmx": {
+          "type": "shopify://apps/judge-me-reviews/blocks/all_reviews_page/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "max_width": 1200,
+            "review_source": "all",
+            "show_all_reviews_in_same_tab": false,
+            "show_first": "product",
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_all_reviews_page_fmx"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "floating-atc": {
+      "type": "floating-atc",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "new_scents",
+    "fmx_faq",
+    "fmx_scent_notes",
+    "fmx_stacks_up",
+    "fmx_image_and_text",
+    "judgeme_all_reviews_fmx",
+    "floating-atc"
+  ]
+}

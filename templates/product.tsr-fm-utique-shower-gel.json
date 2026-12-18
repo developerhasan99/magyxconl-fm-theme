@@ -30,8 +30,13 @@
             "chip_1": "Pheromone-infused",
             "icon_2": "layers",
             "chip_2": "Matches the UTIQUE perfume",
-            "icon_3": "leaf",
-            "chip_3": "Vegan"
+            "icon_3": "drop",
+            "chip_3": "Biohydration Plus™",
+            "icon_4": "sparkle",
+            "chip_4": "Velvet foam, silky skin",
+            "icon_5": "leaf",
+            "chip_5": "Vegan",
+            "layout": "list"
           }
         },
         "inspired_by_gel": {
@@ -41,15 +46,15 @@
         "selling_points_gel": {
           "type": "selling_points",
           "settings": {
-            "benefit_1": "Biohydration Plus™ formula that cares for your skin",
-            "benefit_2": "Cleanses gently without drying out the skin",
-            "benefit_3": "Vegan and cruelty-free"
+            "benefit_1": "",
+            "benefit_2": "",
+            "benefit_3": ""
           }
         },
         "scent_description_gel": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "{% render 'fmx-scent-profiling' %}"
+            "custom_liquid": "{% render 'fmx-scent-profiling' %}{%- if product.metafields.custom.scent_description == blank -%}{%- assign ut_sdesc = product.description | split: '</p>' | first | strip_html | strip -%}{%- if ut_sdesc != blank -%}<p class=\"pm-sdesc\">{{ ut_sdesc }}</p>{%- endif -%}{%- endif -%}"
           }
         },
         "quantity_breaker_gel": {
@@ -69,14 +74,15 @@
             "icon": "clipboard",
             "content": "{{ product.description }}",
             "page": ""
-          }
+          },
+          "disabled": true
         }
       },
       "block_order": [
         "custom_rating_text_fmx",
         "title",
-        "ph_badges_1",
         "inspired_by_gel",
+        "ph_badges_1",
         "selling_points_gel",
         "scent_description_gel",
         "quantity_breaker_gel",
@@ -455,7 +461,7 @@
         "closing_text": "",
         "color_scheme": "scheme-1",
         "open_first_collapsible_row": false,
-        "padding_top": 96,
+        "padding_top": 36,
         "padding_bottom": 80
       }
     },
@@ -466,7 +472,7 @@
           "type": "tab",
           "settings": {
             "title": "New scents",
-            "collection": "heetste-zomergeuren-2026",
+            "collection": "utique-shower-gel",
             "filter": ""
           }
         }
@@ -483,8 +489,8 @@
         "cards_mobile": "2.2",
         "button_text": "View all",
         "button_link": "",
-        "padding_top": 16,
-        "padding_bottom": 80
+        "padding_top": 8,
+        "padding_bottom": 8
       }
     },
     "fmx_scent_notes": {
@@ -559,13 +565,13 @@
   },
   "order": [
     "main",
+    "new_scents_gel",
+    "fmx_faq",
     "ph_benefits",
     "ph_duo",
     "ph_layering",
     "fmx_stacks_up",
     "judgeme_all_reviews_fmx",
-    "fmx_faq",
-    "new_scents_gel",
     "fmx_scent_notes",
     "fmx_image_and_text",
     "floating-atc"
