@@ -355,7 +355,7 @@
                     {%- endif -%}
                   {%- endif -%}
                 {%- endcapture -%}
-                {%- if product.tags contains 'Intense' -%}{%- assign fmx_benefits = fmx_benefits | replace: '20%', '30%' -%}{%- endif -%}
+                {%- if product.tags contains 'Intense' -%}{%- assign fmx_benefits = fmx_benefits | replace: '20%', '30%' | replace: '30% parfumolie', '30% Eau de Parfum' | replace: '30% fragrance oils', '30% Eau de Parfum' | replace: "30% d'huile de parfum", '30% Eau de Parfum' -%}{%- endif -%}
                 {%- if fmx_benefits != blank -%}
                   <div class="fmx-claims" {{ block.shopify_attributes }}>
                     <ul class="pm-benefits">{{ fmx_benefits }}</ul>
