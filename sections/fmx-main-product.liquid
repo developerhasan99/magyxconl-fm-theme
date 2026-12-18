@@ -355,6 +355,7 @@
                     {%- endif -%}
                   {%- endif -%}
                 {%- endcapture -%}
+                {%- if product.tags contains 'Intense' -%}{%- assign fmx_benefits = fmx_benefits | replace: '20%', '30%' -%}{%- endif -%}
                 {%- if fmx_benefits != blank -%}
                   <div class="fmx-claims" {{ block.shopify_attributes }}>
                     <ul class="pm-benefits">{{ fmx_benefits }}</ul>
@@ -631,7 +632,14 @@
                       <h2 class="pm-accordion__title">{{ block.settings.heading | default: block.settings.page.title | escape }}</h2>
                     </summary>
                     <div class="pm-accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
-                      {{ block.settings.content }}
+                      {%- comment -%} Intense (30%) pages: FAQ answers say 30%, not 20%. The Description tab (product.description) keeps its own text. {%- endcomment -%}
+                      {%- assign fmx_tab = block.settings.content -%}
+                      {%- if product.tags contains 'Intense' and fmx_tab != blank -%}
+                        {%- unless product.description != blank and fmx_tab contains product.description -%}
+                          {%- assign fmx_tab = fmx_tab | replace: '20%', '30%' -%}
+                        {%- endunless -%}
+                      {%- endif -%}
+                      {{ fmx_tab }}
                       {{ block.settings.page.content }}
                     </div>
                   </details>

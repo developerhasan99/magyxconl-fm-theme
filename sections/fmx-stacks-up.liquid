@@ -36,7 +36,7 @@
         <div class="pm-compare__cell pm-compare__cell--ours" role="columnheader">
           <span class="pm-compare__ours-label">{{ section.settings.ours_label }}</span>
           {%- if section.settings.ours_note != blank -%}
-            <span class="pm-compare__ours-note">{{ section.settings.ours_note }}</span>
+            <span class="pm-compare__ours-note">{% if product.tags contains 'Intense' %}{{ section.settings.ours_note | replace: '20%', '30%' }}{% else %}{{ section.settings.ours_note }}{% endif %}</span>
           {%- endif -%}
         </div>
         {%- if pm_dupes -%}
