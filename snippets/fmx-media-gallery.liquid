@@ -15,6 +15,8 @@
   - body balm template (product.tsr-fm-utique-body-balm): the first product image, then only the body balm's own marketing
     images = metaobject body_balm_marketing_images, entries for-english, for-netherland, ... (same handles as
     marketing_images; a missing language uses for-english). Never the perfume ones. No entry yet: only the product image;
+  - candle template (product.tsr-fm-utique-candle): same rule as the body balm, with the candle's own metaobject
+    candle_marketing_images. No entry yet: only the product image;
   - marketing images = metaobject marketing_images/<language>: picked on the server from the storefront language
     (en for-english, fr for-french, nl for-netherland, de for-german, et for-eesti, lt for-lithuania, lv for-lativan;
     anything else for-netherland as live). No Weglot listener (Weglot is off; Shopify serves the languages).
@@ -79,8 +81,35 @@
     endunless
   endif
 
+  # Candle: its own metaobject, so the perfume ads never show here
+  assign candle = false
+  if template.suffix == 'tsr-fm-utique-candle' or product.template_suffix == 'tsr-fm-utique-candle'
+    assign candle = true
+    unless product.tags contains 'own_gallery'
+      assign candle_handle = 'for-netherland'
+      case request.locale.iso_code
+        when 'en'
+          assign candle_handle = 'for-english'
+        when 'fr'
+          assign candle_handle = 'for-french'
+        when 'de'
+          assign candle_handle = 'for-german'
+        when 'et'
+          assign candle_handle = 'for-eesti'
+        when 'lt'
+          assign candle_handle = 'for-lithuania'
+        when 'lv'
+          assign candle_handle = 'for-lativan'
+      endcase
+      assign marketing_images = shop.metaobjects['candle_marketing_images'][candle_handle].images.value
+      if marketing_images == blank
+        assign marketing_images = shop.metaobjects['candle_marketing_images']['for-english'].images.value
+      endif
+    endunless
+  endif
+
   # Products tagged 'own_gallery' show only their own images, no marketing images
-  unless product.tags contains 'own_gallery' or shower_gel or body_balm
+  unless product.tags contains 'own_gallery' or shower_gel or body_balm or candle
     assign marketing_images = shop.metaobjects['marketing_images']['for-netherland'].images.value
     assign lithuania_marketing_images = shop.metaobjects['marketing_images']['for-lithuania'].images.value
     assign latvian_marketing_images = shop.metaobjects['marketing_images']['for-lativan'].images.value
