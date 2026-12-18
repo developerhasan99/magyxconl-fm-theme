@@ -461,6 +461,8 @@
                       assign fmx_eyebrow = 'premium.pdp.unisex' | t
                     elsif fmx_gender contains 'woman' or fmx_gender contains 'women'
                       assign fmx_eyebrow = 'aaroma.common.for_her' | t
+                    elsif fmx_gender contains 'man' or fmx_gender contains 'men'
+                      assign fmx_eyebrow = 'aaroma.common.for_him' | t
                     endif
                   endif
                   if product.metafields.custom.choose_your_fragrances_options != blank

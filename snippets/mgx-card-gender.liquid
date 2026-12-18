@@ -7,6 +7,8 @@
       assign cg_label = 'premium.pdp.unisex' | t
     elsif cg_g contains 'woman' or cg_g contains 'women'
       assign cg_label = 'aaroma.common.for_her' | t
+    elsif cg_g contains 'man' or cg_g contains 'men'
+      assign cg_label = 'aaroma.common.for_him' | t
     endif
   endif
 -%}
