@@ -1,0 +1,53 @@
+{%- comment -%}
+  Dutch labels for the Ribbon cart-goals bar (top bar and cart drawer).
+  Ribbon's config only has English labels. On Dutch pages this script adds a Dutch label
+  to the config before ribbon.js reads it, and only while the English label is exactly the text below
+  (if someone changes the label in Ribbon, nothing is replaced and Ribbon's own text shows).
+  Dutch texts: locales/nl.json > ribbon_labels. Placeholders {{CURRENCY}}, {{MIN_AMOUNT}}, {amount} stay for Ribbon.
+  Runs as an inline module in <head>, so before the deferred ribbon.js. No Ribbon settings, thresholds or prices change.
+  Undo: remove the render 'ribbon-nl-labels' line in layout/theme.liquid.
+{%- endcomment -%}
+{%- if request.locale.iso_code == 'nl' -%}
+  {%- assign rnl_cur = '{' | append: '{CURRENCY}' | append: '}' -%}
+  {%- assign rnl_amt = '{' | append: '{MIN_AMOUNT}' | append: '}' -%}
+  <script type="module">
+    (function () {
+      var el = document.getElementById('ribbon-config');
+      if (!el) return;
+      var cfg;
+      try { cfg = JSON.parse(el.textContent); } catch (e) { return; }
+      var NL = {
+        free_shipping: {{ 'ribbon_labels.free_shipping' | t: CURRENCY: rnl_cur, MIN_AMOUNT: rnl_amt | json }},
+        free_gift: {{ 'ribbon_labels.free_gift' | t: CURRENCY: rnl_cur, MIN_AMOUNT: rnl_amt | json }},
+        remaining: {{ 'ribbon_labels.remaining' | t | json }},
+        complete: {{ 'ribbon_labels.complete' | t | json }},
+        add_gift: {{ 'ribbon_labels.add_gift' | t | json }}
+      };
+      {% raw %}
+      var EN = {
+        free_shipping: 'Add {{CURRENCY}} {{MIN_AMOUNT}} and get free shipping',
+        free_gift: 'Add {{CURRENCY}} {{MIN_AMOUNT}} and get a free gift',
+        remaining: 'Spend {amount} more to unlock your next reward',
+        complete: "You've unlocked every reward!",
+        add_gift: 'Add free gift'
+      };
+      {% endraw %}
+      var changed = false;
+      function swap(map) {
+        if (!map || typeof map !== 'object' || map.nl) return;
+        for (var k in EN) {
+          if (map.en === EN[k] && typeof NL[k] === 'string' && NL[k] && NL[k].indexOf('ribbon_labels') === -1) {
+            map.nl = NL[k];
+            changed = true;
+            return;
+          }
+        }
+      }
+      (cfg.tiers || []).forEach(function (t) { swap(t && t.label); });
+      swap(cfg.remaining);
+      swap(cfg.complete);
+      swap(cfg.addLabel);
+      if (changed) el.textContent = JSON.stringify(cfg);
+    })();
+  </script>
+{%- endif -%}

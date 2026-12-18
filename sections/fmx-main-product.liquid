@@ -637,6 +637,8 @@
                       {%- if product.tags contains 'Intense' and fmx_tab != blank -%}
                         {%- unless product.description != blank and fmx_tab contains product.description -%}
                           {%- assign fmx_tab = fmx_tab | replace: '20%', '30%' -%}
+                          {%- comment -%} Dutch FAQ: the sentence about the whole range speaks about this Intense version only (wording: Translator, 18.12.2026). {%- endcomment -%}
+                          {%- assign fmx_tab = fmx_tab | replace: 'Elke MagyX-geur is een Eau de Parfum met 30% parfumolie, een van de hoogste concentraties die er zijn.', 'Deze Intense-versie is een Eau de Parfum met 30% parfumolie, een van de hoogste concentraties die er zijn.' -%}
                         {%- endunless -%}
                       {%- endif -%}
                       {{ fmx_tab }}

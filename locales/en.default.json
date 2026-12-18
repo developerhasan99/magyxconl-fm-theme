@@ -3084,5 +3084,12 @@
     "experts_text": "By the people behind well-known brands. Over 70 scents to choose from.",
     "trial_title": "60 days to try",
     "trial_text": "Not your scent? Return it within 60 days."
+  },
+  "ribbon_labels": {
+    "free_shipping": "Add {{CURRENCY}} {{MIN_AMOUNT}} and get free shipping",
+    "free_gift": "Add {{CURRENCY}} {{MIN_AMOUNT}} and get a free gift",
+    "remaining": "Spend {amount} more to unlock your next reward",
+    "complete": "You've unlocked every reward!",
+    "add_gift": "Add free gift"
   }
 }

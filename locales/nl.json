@@ -4270,5 +4270,12 @@
     "experts_text": "Door de mensen achter bekende merken. Meer dan 70 geuren om uit te kiezen.",
     "trial_title": "60 dagen proberen",
     "trial_text": "Niet jouw geur? Stuur hem binnen 60 dagen terug."
+  },
+  "ribbon_labels": {
+    "free_shipping": "Gratis verzending vanaf {{CURRENCY}} {{MIN_AMOUNT}}",
+    "free_gift": "Gratis cadeau vanaf {{CURRENCY}} {{MIN_AMOUNT}}",
+    "remaining": "Nog {amount} tot je volgende beloning",
+    "complete": "Je hebt alle beloningen vrijgespeeld!",
+    "add_gift": "Gratis cadeau toevoegen"
   }
 }
