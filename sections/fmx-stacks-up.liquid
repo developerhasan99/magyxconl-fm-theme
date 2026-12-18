@@ -88,7 +88,7 @@
             <li class="pm-compare__proof-item">{% render 'fmx-icon', icon: 'clock', size: 16, stroke: 1.5 %}<span>{{ section.settings.proof_1 }}</span></li>
           {%- endif -%}
           {%- if section.settings.proof_2 != blank -%}
-            <li class="pm-compare__proof-item">{% render 'fmx-icon', icon: 'heart', size: 16, stroke: 1.5 %}<span>{{ section.settings.proof_2 }}</span></li>
+            <li class="pm-compare__proof-item">{% render 'fmx-icon', icon: 'heart', size: 16, stroke: 1.5 %}<span>{% render 'pm-bs-judgeme-text', use_judgeme: section.settings.proof_2_from_judgeme, fallback: section.settings.proof_2 %}</span></li>
           {%- endif -%}
         </ul>
       {%- endif -%}
@@ -175,6 +175,13 @@
       "id": "proof_2",
       "label": "Proof line 2 (heart icon)",
       "default": "4.7/5 from 10,000+ reviews"
+    },
+    {
+      "type": "checkbox",
+      "id": "proof_2_from_judgeme",
+      "label": "Live Judge.me rating in proof line 2",
+      "default": true,
+      "info": "On: proof line 2 shows the store's Judge.me rating and review count in the storefront language (4,8/5 sterren (2.855 reviews)). Off or no Judge.me numbers: the text above."
     },
     {
       "type": "text",

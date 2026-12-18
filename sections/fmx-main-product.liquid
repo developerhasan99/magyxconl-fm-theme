@@ -470,15 +470,11 @@
                   assign shop_rating = shop.metafields.judgeme.all_reviews_rating | plus: 0
                   assign shop_rating_count = shop.metafields.judgeme.all_reviews_count | plus: 0
                   if block.settings.use_judgeme and shop_rating > 0 and shop_rating_count > 0
-                    assign shop_rating_text = shop_rating | round: 1 | append: ''
-                    if shop_rating_count >= 1000
-                      assign count_k = shop_rating_count | divided_by: 1000
-                      assign count_rest = shop_rating_count | modulo: 1000 | prepend: '00' | slice: -3, 3
-                      assign shop_rating_count_text = count_k | append: ',' | append: count_rest
-                    else
-                      assign shop_rating_count_text = shop_rating_count | append: ''
-                    endif
-                    assign fmx_rating_text = 'premium.pdp.rating_line' | t: rating: shop_rating_text, count: shop_rating_count_text
+                    # Numbers in the storefront language's format (nl/de 4,8 / 2.855, en 4.8 / 2,855), same snippet as
+                    # the other rating lines, so every review figure on the store reads the same.
+                    capture fmx_rating_text
+                      render 'pm-bs-judgeme-text', use_judgeme: true, fallback: block.settings.text
+                    endcapture
                   endif
                 -%}
                 <div class="pm-rating{% if fmx_eyebrow == blank %} pm-rating--solo{% endif %}" {{ block.shopify_attributes }}>

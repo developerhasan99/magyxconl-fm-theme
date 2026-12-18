@@ -33,8 +33,17 @@
     <div class="pm-creviews__head">
       <h2 class="pm-h2 pm-creviews__heading">{{ 'aaroma.reviews.heading' | t }}</h2>
       <div class="pm-creviews__rating">
-        {% render 'pm-stars', rating: 4.7, size: 12 %}
-        <span class="pm-small pm-muted">{{ 'aaroma.reviews.sub' | t }}</span>
+        {%- liquid
+          # Rating line = the shop's live Judge.me rating and count (pm-bs-judgeme-text, storefront-language format,
+          # e.g. "4,8/5 sterren (2.855 reviews)"), the same figure as the product pages. No numbers = aaroma.reviews.sub.
+          assign pm_sp_sub = 'aaroma.reviews.sub' | t
+          assign pm_sp_rating = shop.metafields.judgeme.all_reviews_rating | plus: 0
+          if pm_sp_rating <= 0
+            assign pm_sp_rating = 4.7
+          endif
+        -%}
+        {% render 'pm-stars', rating: pm_sp_rating, size: 12 %}
+        <span class="pm-small pm-muted">{% render 'pm-bs-judgeme-text', use_judgeme: true, fallback: pm_sp_sub %}</span>
       </div>
     </div>
 
