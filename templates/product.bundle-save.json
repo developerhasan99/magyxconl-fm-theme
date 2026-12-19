@@ -47,7 +47,7 @@
         "headline": "Buy more, <em>save more</em>",
         "subheading": "Build your own bundle from your favourite scents and save up to [max]%",
         "description": "<p>Wear your favourite perfumes inspired by luxury brands, 90% cheaper.</p><p>Quality guaranteed with fragrance oils straight from France.<br>Thanks to our local production in the EU, we guarantee no phthalates or parabens.</p>",
-        "show_timer": true,
+        "show_timer": false,
         "timer_label": "Offer ends in",
         "timer_eyebrow": "Christmas sale · up to [max]% off · today only",
         "timer_title": "24-hour offer",

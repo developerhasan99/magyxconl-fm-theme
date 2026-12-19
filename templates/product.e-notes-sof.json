@@ -64,7 +64,7 @@
             "sold_text": "[percent]% sold",
             "percent_min": 85,
             "percent_max": 95,
-            "show_countdown": true,
+            "show_countdown": false,
             "countdown_label": "Eindigt over",
             "end_time": "",
             "bar_color": "#723631",

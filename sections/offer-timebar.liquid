@@ -2,7 +2,8 @@
   Port of the magyx.co top bar.
   Top bar in two halves: the offer on Primary colour, the countdown on Timer background.
   Phones stack them (offer above, timer below); from 768px they share one row with a slanted join.
-  The countdown is plain JS (no flip library): HH:MM:SS to midnight, or to "Countdown date" with days.
+  The countdown is plain JS (no flip library): it counts to "Countdown date" with days, only while that date is ahead.
+  No date, a bad date or a passed date keeps the timer (label, separator and digits) hidden; the bar itself still shows.
 
   FM parity with magicperfume.co (04.11.2026): Style = Minimal renders magicperfume's FM bar instead, one line on the
   section's colour scheme: {prepend} · ENDS IN hh:mm:ss + {append} as a solid button (assets/pm-s-offer-timebar.css).
@@ -468,8 +469,8 @@
           <span class="pm-timebar__text">{{ tb_prepend }}</span>
 
           {%- if section.settings.enable_timer -%}
-            <span class="pm-timebar__sep" aria-hidden="true">&middot;</span>
-            <span class="pm-timebar__ends">
+            <span class="pm-timebar__sep" data-tb-timer style="display: none" aria-hidden="true">&middot;</span>
+            <span class="pm-timebar__ends" data-tb-timer style="display: none">
               {{ tb_countdown_label }}
               <span class="pm-timebar__clock" data-pm-countdown>00:00:00</span>
             </span>
@@ -517,10 +518,12 @@
 
         {%- if section.settings.enable_timer -%}
           <div class="mgx-tb__timer">
-            <div class="mgx-tb__ends">{{ tb_countdown_label }}</div>
+            <div class="mgx-tb__ends" data-tb-timer style="display: none">{{ tb_countdown_label }}</div>
 
             <div
               class="mgx-tb__clock"
+              data-tb-timer
+              style="display: none"
               data-mgx-countdown
               data-deadline="{{ section.settings.countdown_date | escape }}"
               role="timer"
@@ -672,31 +675,29 @@
     var clock = root ? root.querySelector('[data-pm-countdown]') : null;
     if (!clock) return;
 
+    // Only a set "Countdown date" that is still ahead on the visitor's clock shows the timer. No date, a bad date or a
+    // passed date leaves it hidden (display: none in the markup); at zero on an open page it hides again.
     var configured = {{ section.settings.countdown_date | json }};
-
-    function nextMidnight() {
-      var d = new Date();
-      d.setHours(24, 0, 0, 0);
-      return d.getTime();
-    }
-
     var deadline = configured ? new Date(configured).getTime() : NaN;
+    if (isNaN(deadline) || deadline <= Date.now()) return;
 
-    if (isNaN(deadline) || deadline <= Date.now()) {
-      configured = null;
-      deadline = nextMidnight();
+    var parts = root.querySelectorAll('[data-tb-timer]');
+    function show(on) {
+      parts.forEach(function (el) { el.style.display = on ? '' : 'none'; });
     }
 
     function pad(n) {
       return (n < 10 ? '0' : '') + n;
     }
 
+    var timer;
     function tick() {
-      var left = Math.max(0, Math.floor((deadline - Date.now()) / 1000));
+      var left = Math.floor((deadline - Date.now()) / 1000);
 
-      if (left === 0 && !configured) {
-        deadline = nextMidnight();
-        left = Math.floor((deadline - Date.now()) / 1000);
+      if (left <= 0) {
+        clearInterval(timer);
+        show(false);
+        return false;
       }
 
       clock.textContent =
@@ -705,8 +706,9 @@
         pad(left % 60);
     }
 
-    tick();
-    setInterval(tick, 1000);
+    if (tick() === false) return;
+    show(true);
+    timer = setInterval(tick, 1000);
   })();
 </script>
 {%- endif -%}
@@ -714,8 +716,19 @@
 {% if section.settings.enable_timer and pm_minimal == false %}
 <script>
   (function () {
-    var clock = document.querySelector('#shopify-section-{{ section.id }} [data-mgx-countdown]');
+    var root = document.getElementById('shopify-section-{{ section.id }}');
+    var clock = root && root.querySelector('[data-mgx-countdown]');
     if (!clock) return;
+
+    // Only a set "Countdown date" that is still ahead on the visitor's clock shows the timer. No date, a bad date or a
+    // passed date leaves it hidden (display: none in the markup); at zero on an open page it hides again.
+    var end = Date.parse(clock.dataset.deadline || '');
+    if (isNaN(end) || end <= Date.now()) return;
+
+    var parts = root.querySelectorAll('[data-tb-timer]');
+    function show(on) {
+      parts.forEach(function (el) { el.style.display = on ? '' : 'none'; });
+    }
 
     var cells = {};
 
@@ -723,30 +736,18 @@
       cells[el.dataset.unit] = el;
     });
 
-    function deadline() {
-      var set = Date.parse(clock.dataset.deadline || '');
-
-      if (!isNaN(set) && set > Date.now()) {
-        return set;
-      }
-
-      var midnight = new Date();
-      midnight.setHours(24, 0, 0, 0);
-      return midnight.getTime();
-    }
-
-    var end = deadline();
-
     function pad(n) {
       return (n < 10 ? '0' : '') + n;
     }
 
+    var timer;
     function tick() {
-      var left = Math.max(0, Math.floor((end - Date.now()) / 1000));
+      var left = Math.floor((end - Date.now()) / 1000);
 
-      if (left === 0) {
-        end = deadline();
-        left = Math.floor((end - Date.now()) / 1000);
+      if (left <= 0) {
+        clearInterval(timer);
+        show(false);
+        return false;
       }
 
       var d = Math.floor(left / 86400);
@@ -768,8 +769,9 @@
       }
     }
 
-    tick();
-    setInterval(tick, 1000);
+    if (tick() === false) return;
+    show(true);
+    timer = setInterval(tick, 1000);
   })();
 </script>
 {% endif %}
