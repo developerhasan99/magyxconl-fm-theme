@@ -199,7 +199,7 @@
         "timer_box_color": "#14502f",
         "timer_label_color": "#ffffff",
         "top_banner_text": "30% KORTING OP DE HELE WINKELWAGEN",
-        "prepend_text": "Christmas delivery is no longer guaranteed",
+        "prepend_text": "",
         "countdown_date": "2026/12/18 23:59:59",
         "countdown_label": "Kerstlevering eindigt over",
         "append_text": "",
