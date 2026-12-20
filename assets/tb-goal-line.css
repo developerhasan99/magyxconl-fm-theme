@@ -3,8 +3,6 @@
    OLD KITE GOAL LINE — RETAINED FOR COMPATIBILITY
    ===================================================== */
 
-/* Weglot language gating: inline in snippets/tb-goal-line.liquid. */
-
 .tb-goal {
   display: flex;
   align-items: center;

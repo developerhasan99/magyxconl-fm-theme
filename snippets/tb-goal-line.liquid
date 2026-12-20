@@ -16,8 +16,7 @@
   from its Secondary colour, the marker fill from the background behind the line.
 
   The texts are rendered here by Liquid from the section settings, so Shopify translations of those settings apply
-  per language (JS only reads them from the hidden data-tg-msg spans). "Weglot language" (goal_line_lang), when set,
-  keeps the line off pages Weglot translated to another language; blank = no Weglot check.
+  per language (JS only reads them from the hidden data-tg-msg spans).
 
   Goal source = "Kite goals" (goal_source: kite, port of tryscent.co 12.2026): no discount steps. The markers are
   Kite's goals for this market (free shipping, free gift by cart value), the fill follows the cart value and the
@@ -98,17 +97,8 @@
   {%- comment -%}
     Rules that change the bar's own parts. The bar scopes its styles to #shopify-section-[id], so these do too.
   {%- endcomment -%}
-  {%- assign tg_lang = st.goal_line_lang | strip | downcase -%}
-  {%- capture tg_sel -%}{%- if tg_lang != blank -%}html:is(:not([data-wg-translated]), [data-wg-translated^='{{ tg_lang | escape }}' i]) {%- else -%}html {%- endif -%}#shopify-section-{{ section.id }}{%- endcapture -%}
+  {%- capture tg_sel -%}html #shopify-section-{{ section.id }}{%- endcapture -%}
   <style>
-    {%- if tg_lang != blank %}
-    /* Weglot translated this page to another language than the texts are written in: the line stays out. */
-    html[data-wg-translated]:not([data-wg-translated^='{{ tg_lang | escape }}' i]) .tb-goal,
-    html[data-wg-translated]:not([data-wg-translated^='{{ tg_lang | escape }}' i]) .tb-goal-slot,
-    html[data-wg-translated]:not([data-wg-translated^='{{ tg_lang | escape }}' i]) .tb-goal-strip {
-      display: none;
-    }
-    {%- endif %}
     /* Under 1940px the countdown half has no room for countdown, goal line and badges: the badges step aside. */
     @media screen and (max-width: 1939px) {
       {{ tg_sel }} .mgx-tb__timer:has(.tb-goal) .mgx-tb__badges {
