@@ -319,8 +319,8 @@
         "stack_guarantee": {
           "type": "stack",
           "settings": {
-            "stack_heading": "60-day money-back guarantee",
-            "stack_subheading": "Love it or get your money back in full, no questions asked",
+            "stack_heading": "60-day satisfaction guarantee",
+            "stack_subheading": "Not your scent? Get store credit or an exchange",
             "dupes_mark": "no"
           }
         }
@@ -431,8 +431,8 @@
         "collapsible_row_6": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "Can I return it if I don't like the scent?",
-            "row_content": "<p>Yes. You have a 60-day money-back guarantee. If you are not completely satisfied, send the product back within 60 days and get your money back.</p>"
+            "heading": "What if I don't like the scent?",
+            "row_content": "<p>Our 60-Day Fragrance Satisfaction Guarantee has you covered. Contact our customer service within 60 days of delivery and choose between store credit or a fragrance exchange. The conditions are in our <a href=\"/policies/refund-policy\">refund policy</a>. Your statutory right of withdrawal is not affected.</p>"
           }
         },
         "collapsible_row_7": {
