@@ -1,0 +1,132 @@
+{%- comment -%}
+  utique-gallery-order: which product images the UTIQUE candle, massage oil, shower gel and body balm galleries show for
+  the storefront language, and in which order. Used by snippets/fmx-media-gallery.liquid.
+  Outputs "main id|scent notes id|,id,id,id," (the last part = every image to show). Empty when there are no images.
+
+  An image belongs to a language when one of these matches; any other image shows in every language:
+  - alt bundle_<code>: nl, fr, de, ee/et, lt, lv, en/usd/gb
+  - file name ends in _<code>, for example UTIQUE_Candle_Black_04_NL.webp (a Shopify id after it is ignored)
+  - file name contains the language name (dutch, french, german, estonian/eesti, lithuanian, latvian, english)
+  Images for another language are hidden. A language without images of its own gets the English ones.
+
+  Main image = number _01_ for the language, then its alt bundle_<code>, then the first image shown.
+  Scent notes image = number _04_, or "notes" / "ingredients" in the file name, or "notes" in the alt.
+{%- endcomment -%}
+{%- liquid
+  assign ug_lang = request.locale.iso_code | downcase | split: '-' | first
+  assign ug_known = 'nl,fr,de,et,lt,lv,en,sv,da,fi,no' | split: ','
+  assign ug_langs = ''
+  assign ug_has_lang = false
+  assign ug_has_en = false
+
+  # 1. The language of every image ("all" = no language)
+  for ug_img in product.images
+    assign ug_file = ug_img | image_url: width: 100 | split: '?' | first | split: '/' | last | downcase
+    assign ug_alt = ug_img.alt | downcase | strip
+    assign ug_code = ''
+    if ug_alt contains 'bundle_'
+      assign ug_code = ug_alt | split: 'bundle_' | last
+    else
+      assign ug_parts = ug_file | split: '.' | first | split: '_'
+      assign ug_code = ug_parts | last
+      if ug_code.size == 36 and ug_code contains '-'
+        assign ug_at = ug_parts.size | minus: 2
+        assign ug_code = ug_parts[ug_at]
+      endif
+    endif
+    case ug_code
+      when 'usd', 'gb', 'uk', 'us'
+        assign ug_code = 'en'
+      when 'ee'
+        assign ug_code = 'et'
+      when 'se'
+        assign ug_code = 'sv'
+      when 'dk'
+        assign ug_code = 'da'
+      when 'nb'
+        assign ug_code = 'no'
+    endcase
+    unless ug_known contains ug_code
+      if ug_alt contains 'bundle_'
+        assign ug_code = 'other'
+      elsif ug_file contains 'english'
+        assign ug_code = 'en'
+      elsif ug_file contains 'dutch'
+        assign ug_code = 'nl'
+      elsif ug_file contains 'french'
+        assign ug_code = 'fr'
+      elsif ug_file contains 'german'
+        assign ug_code = 'de'
+      elsif ug_file contains 'estonian' or ug_file contains 'eesti'
+        assign ug_code = 'et'
+      elsif ug_file contains 'lithuanian'
+        assign ug_code = 'lt'
+      elsif ug_file contains 'latvian'
+        assign ug_code = 'lv'
+      else
+        assign ug_code = 'all'
+      endif
+    endunless
+    if ug_code == ug_lang
+      assign ug_has_lang = true
+    elsif ug_code == 'en'
+      assign ug_has_en = true
+    endif
+    assign ug_langs = ug_langs | append: ug_code | append: ','
+  endfor
+
+  assign ug_langs = ug_langs | split: ','
+  assign ug_use = ug_lang
+  if ug_has_lang == false and ug_has_en
+    assign ug_use = 'en'
+  endif
+
+  # 2. The main image, the scent notes image and everything to show
+  assign ug_main_01 = ''
+  assign ug_main_alt = ''
+  assign ug_main_first = ''
+  assign ug_notes = ''
+  assign ug_show = ','
+  for ug_img in product.images
+    assign ug_code = ug_langs[forloop.index0]
+    if ug_code == 'all' or ug_code == ug_use
+      assign ug_id = ug_img.id | append: ''
+      assign ug_file = ug_img | image_url: width: 100 | split: '?' | first | split: '/' | last | downcase
+      assign ug_alt = ug_img.alt | downcase
+      assign ug_show = ug_show | append: ug_id | append: ','
+      if ug_file contains '_04_' or ug_file contains '_04.' or ug_file contains 'notes' or ug_file contains 'ingredients' or ug_alt contains 'notes'
+        if ug_notes == ''
+          assign ug_notes = ug_id
+        endif
+      else
+        if ug_main_first == ''
+          assign ug_main_first = ug_id
+        endif
+        if ug_code == ug_use
+          if ug_main_01 == '' and ug_file contains '_01_'
+            assign ug_main_01 = ug_id
+          endif
+          if ug_main_alt == '' and ug_alt contains 'bundle_'
+            assign ug_main_alt = ug_id
+          endif
+        endif
+      endif
+    endif
+  endfor
+
+  # Only images for other languages: show the product's first image rather than an empty gallery
+  if ug_show == ',' and product.images.size > 0
+    assign ug_main_first = product.images.first.id | append: ''
+    assign ug_show = ',' | append: ug_main_first | append: ','
+  endif
+
+  assign ug_main = ug_main_first
+  if ug_main_01 != ''
+    assign ug_main = ug_main_01
+  elsif ug_main_alt != ''
+    assign ug_main = ug_main_alt
+  endif
+  if product.images.size > 0
+    echo ug_main | append: '|' | append: ug_notes | append: '|' | append: ug_show
+  endif
+-%}

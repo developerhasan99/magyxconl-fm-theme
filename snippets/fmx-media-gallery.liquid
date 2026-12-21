@@ -9,16 +9,13 @@
     then the language name in the file name, then bundle_<country>, then bundle_usd), then the marketing images;
   - otherwise: the first product image, then the marketing images;
   - tag 'own_gallery': no marketing images;
-  - shower gel template (product.tsr-fm-utique-shower-gel): the first product image, then only the shower gel's own
-    marketing images = the marketing_images entry with ID 474706280586 (all languages). Never the perfume ones. Entry
-    missing, empty or draft: all the product's own images;
-  - body balm template (product.tsr-fm-utique-body-balm): the first product image, then only the body balm's own marketing
-    images = metaobject body_balm_marketing_images, entries for-english, for-netherland, ... (same handles as
-    marketing_images; a missing language uses for-english). Never the perfume ones. No entry yet: only the product image;
-  - candle template (product.tsr-fm-utique-candle): same rule as the body balm, with the candle's own metaobject
-    candle_marketing_images. No entry yet: only the product image;
-  - massage oil template (product.tsr-fm-utique-massage-oil): all the product's own images, then the massage oil's own
-    marketing images = metaobject massage_oil_marketing_images (same handles). No entry yet: only the product's images;
+  - UTIQUE shower gel, body balm, candle and massage oil templates (product.tsr-fm-utique-...): 1. the main product image,
+    2. the scent notes image, 3. the other product images, 4. the type's own marketing images. Product images follow the
+    storefront language (rules and file names: snippets/utique-gallery-order.liquid). Marketing images = metaobject
+    shower_gel_marketing_images, body_balm_marketing_images, candle_marketing_images or massage_oil_marketing_images,
+    entries for-english, for-netherland, ... (same handles as marketing_images; a missing language uses for-english, then
+    for-netherland). Shower gels without their own metaobject use the marketing_images entry with ID 474706280586. Never the
+    perfume ones. A scent notes image in the marketing images moves to place 2 when the product has none;
   - marketing images = metaobject marketing_images/<language>: picked on the server from the storefront language
     (en for-english, fr for-french, nl for-netherland, de for-german, et for-eesti, lt for-lithuania, lv for-lativan;
     anything else for-netherland as live). Shopify serves the languages.
@@ -35,111 +32,66 @@
 {% endif %}
 
 {% liquid
-  assign shower_gel = false
-  # template.suffix = the template on screen (theme editor preview, ?view=); product.template_suffix = the assigned one
-  if template.suffix == 'tsr-fm-utique-shower-gel' or product.template_suffix == 'tsr-fm-utique-shower-gel'
-    assign shower_gel = true
-  endif
-
-  # Shower gels: their own marketing_images entry, found by ID (the number at the end of its admin URL)
-  assign gel_all_images = false
-  if shower_gel
-    for entry in shop.metaobjects.marketing_images.values
-      assign entry_id = entry.system.id | append: ''
-      if entry_id contains '474706280586'
-        assign marketing_images = entry.images.value
-        break
-      endif
-    endfor
-    if marketing_images == blank
-      assign gel_all_images = true
+  # UTIQUE body care and candles: which one is this? template.suffix = the template on screen (theme editor preview,
+  # ?view=); product.template_suffix = the assigned one
+  assign utique_type = ''
+  assign utique_suffixes = template.suffix | append: ',' | append: product.template_suffix | append: ',' | split: ','
+  for suffix in utique_suffixes
+    case suffix
+      when 'tsr-fm-utique-shower-gel'
+        assign utique_type = 'shower_gel_marketing_images'
+      when 'tsr-fm-utique-body-balm'
+        assign utique_type = 'body_balm_marketing_images'
+      when 'tsr-fm-utique-candle'
+        assign utique_type = 'candle_marketing_images'
+      when 'tsr-fm-utique-massage-oil'
+        assign utique_type = 'massage_oil_marketing_images'
+    endcase
+    if utique_type != ''
+      break
     endif
-  endif
+  endfor
 
-  # Body balm: its own metaobject, so the perfume ads never show here
-  assign body_balm = false
-  if template.suffix == 'tsr-fm-utique-body-balm' or product.template_suffix == 'tsr-fm-utique-body-balm'
-    assign body_balm = true
+  # Their own marketing images, so the perfume ads never show here
+  if utique_type != ''
     unless product.tags contains 'own_gallery'
-      assign balm_handle = 'for-netherland'
+      assign utique_handle = 'for-netherland'
       case request.locale.iso_code
         when 'en'
-          assign balm_handle = 'for-english'
+          assign utique_handle = 'for-english'
         when 'fr'
-          assign balm_handle = 'for-french'
+          assign utique_handle = 'for-french'
         when 'de'
-          assign balm_handle = 'for-german'
+          assign utique_handle = 'for-german'
         when 'et'
-          assign balm_handle = 'for-eesti'
+          assign utique_handle = 'for-eesti'
         when 'lt'
-          assign balm_handle = 'for-lithuania'
+          assign utique_handle = 'for-lithuania'
         when 'lv'
-          assign balm_handle = 'for-lativan'
+          assign utique_handle = 'for-lativan'
       endcase
-      assign marketing_images = shop.metaobjects['body_balm_marketing_images'][balm_handle].images.value
+      assign marketing_images = shop.metaobjects[utique_type][utique_handle].images.value
       if marketing_images == blank
-        assign marketing_images = shop.metaobjects['body_balm_marketing_images']['for-english'].images.value
+        assign marketing_images = shop.metaobjects[utique_type]['for-english'].images.value
       endif
-    endunless
-  endif
-
-  # Candle: its own metaobject, so the perfume ads never show here
-  assign candle = false
-  if template.suffix == 'tsr-fm-utique-candle' or product.template_suffix == 'tsr-fm-utique-candle'
-    assign candle = true
-    unless product.tags contains 'own_gallery'
-      assign candle_handle = 'for-netherland'
-      case request.locale.iso_code
-        when 'en'
-          assign candle_handle = 'for-english'
-        when 'fr'
-          assign candle_handle = 'for-french'
-        when 'de'
-          assign candle_handle = 'for-german'
-        when 'et'
-          assign candle_handle = 'for-eesti'
-        when 'lt'
-          assign candle_handle = 'for-lithuania'
-        when 'lv'
-          assign candle_handle = 'for-lativan'
-      endcase
-      assign marketing_images = shop.metaobjects['candle_marketing_images'][candle_handle].images.value
       if marketing_images == blank
-        assign marketing_images = shop.metaobjects['candle_marketing_images']['for-english'].images.value
+        assign marketing_images = shop.metaobjects[utique_type]['for-netherland'].images.value
       endif
-    endunless
-  endif
-
-  # Massage oil: all the product's own images, then its own metaobject, so the perfume ads never show here
-  assign massage_oil = false
-  if template.suffix == 'tsr-fm-utique-massage-oil' or product.template_suffix == 'tsr-fm-utique-massage-oil'
-    assign massage_oil = true
-    assign gel_all_images = true
-    unless product.tags contains 'own_gallery'
-      assign massage_handle = 'for-netherland'
-      case request.locale.iso_code
-        when 'en'
-          assign massage_handle = 'for-english'
-        when 'fr'
-          assign massage_handle = 'for-french'
-        when 'de'
-          assign massage_handle = 'for-german'
-        when 'et'
-          assign massage_handle = 'for-eesti'
-        when 'lt'
-          assign massage_handle = 'for-lithuania'
-        when 'lv'
-          assign massage_handle = 'for-lativan'
-      endcase
-      assign marketing_images = shop.metaobjects['massage_oil_marketing_images'][massage_handle].images.value
-      if marketing_images == blank
-        assign marketing_images = shop.metaobjects['massage_oil_marketing_images']['for-english'].images.value
+      # Shower gels: the marketing_images entry they used before, found by ID (the number at the end of its admin URL)
+      if marketing_images == blank and utique_type == 'shower_gel_marketing_images'
+        for entry in shop.metaobjects.marketing_images.values
+          assign entry_id = entry.system.id | append: ''
+          if entry_id contains '474706280586'
+            assign marketing_images = entry.images.value
+            break
+          endif
+        endfor
       endif
     endunless
   endif
 
   # Products tagged 'own_gallery' show only their own images, no marketing images
-  unless product.tags contains 'own_gallery' or shower_gel or body_balm or candle or massage_oil
+  unless product.tags contains 'own_gallery' or utique_type != ''
     assign marketing_images = shop.metaobjects['marketing_images']['for-netherland'].images.value
     assign lithuania_marketing_images = shop.metaobjects['marketing_images']['for-lithuania'].images.value
     assign latvian_marketing_images = shop.metaobjects['marketing_images']['for-lativan'].images.value
@@ -192,6 +144,26 @@
     assign pm_local_id = pm_local_id | strip
   endif
 
+  # The loops below run once per pass. UTIQUE: pass 1 main image, pass 2 scent notes, pass 3 the rest. Others: pass 3 only
+  assign first_pass = 3
+  assign utique_notes = ''
+  if utique_type != ''
+    assign first_pass = 1
+    assign image_mode = 'utique'
+    capture utique_order
+      render 'utique-gallery-order', product: product
+    endcapture
+    assign utique_order = utique_order | strip | split: '|'
+    assign utique_main = utique_order[0]
+    assign utique_notes = utique_order[1]
+    assign utique_show = utique_order[2]
+  endif
+  # The scent notes image is among the marketing images: show it before the product's other images
+  assign notes_in_marketing = false
+  if utique_type != '' and utique_notes == blank
+    assign notes_in_marketing = true
+  endif
+
   assign slide_class = 'productSwiperImage swiper-slide'
   assign thumb_class = 'productThumbnail swiper-slide'
   assign slide_sizes = '(min-width: 990px) 50vw, 100vw'
@@ -218,12 +190,21 @@
             {% if slide_index == 1 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
             class="{{ slide_class }}">
         {%- endfor -%}
+        {%- for pass in (first_pass..3) -%}
         {%- for image in product.images -%}
           {%- liquid
             assign show_image = false
             assign img_alt = image.alt | downcase
-            if gel_all_images
-              assign show_image = true
+            if image_mode == 'utique'
+              assign img_id = image.id | append: ''
+              assign img_key = ',' | append: img_id | append: ','
+              if pass == 1 and img_id == utique_main
+                assign show_image = true
+              elsif pass == 2 and img_id == utique_notes
+                assign show_image = true
+              elsif pass == 3 and img_id != utique_main and img_id != utique_notes and utique_show contains img_key
+                assign show_image = true
+              endif
             elsif image_mode == 'first' and forloop.first
               assign show_image = true
             elsif image_mode == 'local'
@@ -247,7 +228,24 @@
           {%- endif -%}
         {%- endfor -%}
         {%- if marketing_images != blank -%}
+          {%- if pass == 3 or pass == 2 and notes_in_marketing -%}
           {%- for image in marketing_images -%}
+            {%- liquid
+              assign show_image = true
+              if notes_in_marketing
+                assign img_file = image | image_url: width: 100 | split: '?' | first | split: '/' | last | downcase
+                assign is_notes = false
+                if img_file contains '_04_' or img_file contains '_04.' or img_file contains 'notes' or img_file contains 'ingredients'
+                  assign is_notes = true
+                endif
+                if pass == 2 and is_notes == false
+                  assign show_image = false
+                elsif pass == 3 and is_notes
+                  assign show_image = false
+                endif
+              endif
+            -%}
+            {%- if show_image -%}
             {%- assign slide_index = slide_index | plus: 1 -%}
             <img
               src="{{ image | image_url: width: 1500 }}"
@@ -258,8 +256,11 @@
               width="{{ image.width }}"
               {% if slide_index == 1 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
               class="{{ slide_class }} marketing_image">
+            {%- endif -%}
           {%- endfor -%}
+          {%- endif -%}
         {%- endif -%}
+        {%- endfor -%}
       </div>
       <div
         data-text="text"
@@ -296,12 +297,21 @@
             loading="lazy"
             class="{{ thumb_class }}">
         {%- endfor -%}
+        {%- for pass in (first_pass..3) -%}
         {%- for image in product.images -%}
           {%- liquid
             assign show_image = false
             assign img_alt = image.alt | downcase
-            if gel_all_images
-              assign show_image = true
+            if image_mode == 'utique'
+              assign img_id = image.id | append: ''
+              assign img_key = ',' | append: img_id | append: ','
+              if pass == 1 and img_id == utique_main
+                assign show_image = true
+              elsif pass == 2 and img_id == utique_notes
+                assign show_image = true
+              elsif pass == 3 and img_id != utique_main and img_id != utique_notes and utique_show contains img_key
+                assign show_image = true
+              endif
             elsif image_mode == 'first' and forloop.first
               assign show_image = true
             elsif image_mode == 'local'
@@ -323,7 +333,24 @@
           {%- endif -%}
         {%- endfor -%}
         {%- if marketing_images != blank -%}
+          {%- if pass == 3 or pass == 2 and notes_in_marketing -%}
           {%- for image in marketing_images -%}
+            {%- liquid
+              assign show_image = true
+              if notes_in_marketing
+                assign img_file = image | image_url: width: 100 | split: '?' | first | split: '/' | last | downcase
+                assign is_notes = false
+                if img_file contains '_04_' or img_file contains '_04.' or img_file contains 'notes' or img_file contains 'ingredients'
+                  assign is_notes = true
+                endif
+                if pass == 2 and is_notes == false
+                  assign show_image = false
+                elsif pass == 3 and is_notes
+                  assign show_image = false
+                endif
+              endif
+            -%}
+            {%- if show_image -%}
             <img
               id="slider-thumbnail-{{ forloop.index0 }}"
               src="{{ image | image_url: width: 150, height: 150 }}"
@@ -332,8 +359,11 @@
               width="150"
               loading="lazy"
               class="{{ thumb_class }} marketing_image">
+            {%- endif -%}
           {%- endfor -%}
+          {%- endif -%}
         {%- endif -%}
+        {%- endfor -%}
       </div>
     </div>
   </div>
