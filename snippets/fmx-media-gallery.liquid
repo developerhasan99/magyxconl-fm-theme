@@ -17,6 +17,8 @@
     marketing_images; a missing language uses for-english). Never the perfume ones. No entry yet: only the product image;
   - candle template (product.tsr-fm-utique-candle): same rule as the body balm, with the candle's own metaobject
     candle_marketing_images. No entry yet: only the product image;
+  - massage oil template (product.tsr-fm-utique-massage-oil): all the product's own images, then the massage oil's own
+    marketing images = metaobject massage_oil_marketing_images (same handles). No entry yet: only the product's images;
   - marketing images = metaobject marketing_images/<language>: picked on the server from the storefront language
     (en for-english, fr for-french, nl for-netherland, de for-german, et for-eesti, lt for-lithuania, lv for-lativan;
     anything else for-netherland as live). Shopify serves the languages.
@@ -108,8 +110,36 @@
     endunless
   endif
 
+  # Massage oil: all the product's own images, then its own metaobject, so the perfume ads never show here
+  assign massage_oil = false
+  if template.suffix == 'tsr-fm-utique-massage-oil' or product.template_suffix == 'tsr-fm-utique-massage-oil'
+    assign massage_oil = true
+    assign gel_all_images = true
+    unless product.tags contains 'own_gallery'
+      assign massage_handle = 'for-netherland'
+      case request.locale.iso_code
+        when 'en'
+          assign massage_handle = 'for-english'
+        when 'fr'
+          assign massage_handle = 'for-french'
+        when 'de'
+          assign massage_handle = 'for-german'
+        when 'et'
+          assign massage_handle = 'for-eesti'
+        when 'lt'
+          assign massage_handle = 'for-lithuania'
+        when 'lv'
+          assign massage_handle = 'for-lativan'
+      endcase
+      assign marketing_images = shop.metaobjects['massage_oil_marketing_images'][massage_handle].images.value
+      if marketing_images == blank
+        assign marketing_images = shop.metaobjects['massage_oil_marketing_images']['for-english'].images.value
+      endif
+    endunless
+  endif
+
   # Products tagged 'own_gallery' show only their own images, no marketing images
-  unless product.tags contains 'own_gallery' or shower_gel or body_balm or candle
+  unless product.tags contains 'own_gallery' or shower_gel or body_balm or candle or massage_oil
     assign marketing_images = shop.metaobjects['marketing_images']['for-netherland'].images.value
     assign lithuania_marketing_images = shop.metaobjects['marketing_images']['for-lithuania'].images.value
     assign latvian_marketing_images = shop.metaobjects['marketing_images']['for-lativan'].images.value
