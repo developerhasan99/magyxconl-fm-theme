@@ -1,0 +1,158 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intense_hero": {
+      "type": "utique-line-hero",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "12+ hours on skin",
+            "text": "As a 30% Eau de Parfum, the scent lasts to the end of the day."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Clean-label ingredients",
+            "text": "Vegan, cruelty-free and made in the EU to IFRA standards."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "No phthalates",
+            "text": "No parabens either, in any Intense scent."
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "title": "Made to bond with skin",
+            "text": "The MagyX formula helps the scent bond to your skin and stay put."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "custom_css": [
+        ".utq-hero .utq-hero__note {margin-top: 22px;}"
+      ],
+      "settings": {
+        "eyebrow": "MagyX Intense",
+        "heading": "Longest lasting Eau de Parfum on the market.",
+        "subheading": "Without overwhelming aura.",
+        "text": "<p>Most designer perfumes or other brands hold 10 to 15% perfume oil (EDT). Intense is a 30% Eau de Parfum, with more depth and a stronger projection, without overwhelming aura.</p>",
+        "button_label": "",
+        "note": "",
+        "image": "",
+        "background_color": "",
+        "accent_color": "#121212",
+        "text_color": "#121212",
+        "button_text_color": "#ffffff",
+        "note_opacity": 70
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "blocks": {
+        "fuel05_ugc_video_CRWAjd": {
+          "type": "fuel05_ugc_video",
+          "disabled": true,
+          "settings": {
+            "position": 10,
+            "device": "both",
+            "video": "shopify://files/videos/aaroma_co_JoeM_SmelLikeArma_ddb6a55c.mov",
+            "video_url": "",
+            "product": "nacht-van-passie-3x-50ml-parfumflesjes"
+          }
+        },
+        "fuel05_ugc_video_wbjtFq": {
+          "type": "fuel05_ugc_video",
+          "disabled": true,
+          "settings": {
+            "position": 8,
+            "device": "both",
+            "video": "shopify://files/videos/aaroma_co_DalmaJ_SmelLikeAnge_a186e21c.mov",
+            "video_url": "",
+            "product": "3-x-50ml-geurgarderobe-44"
+          }
+        },
+        "fuel05_ugc_video_AfHcnf": {
+          "type": "fuel05_ugc_video",
+          "disabled": true,
+          "settings": {
+            "position": 4,
+            "device": "both",
+            "video": "shopify://files/videos/aaroma_co_EsmeeB_SmelLikeArma_dda7fc6e.mp4",
+            "video_url": "",
+            "product": "3x-100ml-perfume-bottles"
+          }
+        },
+        "fuel05_ugc_video_HRaaEa": {
+          "type": "fuel05_ugc_video",
+          "disabled": true,
+          "settings": {
+            "position": 2,
+            "device": "both",
+            "video": "shopify://files/videos/aaroma_co_KristelW_SmelLikePist_ad4377e6.mov",
+            "video_url": "",
+            "product": "6-x-50ml-geurgarderobe-64"
+          }
+        }
+      },
+      "block_order": [
+        "fuel05_ugc_video_CRWAjd",
+        "fuel05_ugc_video_wbjtFq",
+        "fuel05_ugc_video_AfHcnf",
+        "fuel05_ugc_video_HRaaEa"
+      ],
+      "settings": {
+        "products_per_page": 36,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": true,
+        "quick_add": "none",
+        "enable_filtering": true,
+        "filter_type": "horizontal",
+        "enable_sorting": true,
+        "padding_top": 0,
+        "padding_bottom": 60,
+        "search_placeholder": "Search by brand, scent or number",
+        "search_results_text": "[count] results for “[query]”",
+        "search_result_text": "1 result for “[query]”",
+        "search_empty_text": "No match for “[query]”. Try the brand or the name of the original.",
+        "search_loading_text": "Searching all scents…",
+        "search_clear_label": "Clear search"
+      }
+    },
+    "intense_description": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<style>.intense-guides{font-size:14px;line-height:22px;color:#121212}.intense-guides h3{font-weight:700;line-height:22px;letter-spacing:normal}.intense-guides a{color:#00e;text-decoration:underline}@media (min-width:750px){.intense-guides{max-width:416px}.intense-guides h3{line-height:26px}}</style><div class=\"page-width\"><div class=\"intense-guides\">{{ collection.description }}</div></div>"
+      }
+    }
+  },
+  "order": [
+    "intense_hero",
+    "product-grid",
+    "intense_description"
+  ]
+}
