@@ -9,6 +9,8 @@
     then the language name in the file name, then bundle_<country>, then bundle_usd), then the marketing images;
   - otherwise: the first product image, then the marketing images;
   - tag 'own_gallery': no marketing images;
+  - intense PDP template (product.intense-pdp): all the product's own images in admin order (main image first), no
+    marketing images;
   - UTIQUE shower gel, body balm, candle and massage oil templates (product.tsr-fm-utique-...): 1. the main product image,
     2. the scent notes image, 3. the other product images, 4. the type's own marketing images. Product images follow the
     storefront language (rules and file names: snippets/utique-gallery-order.liquid). Marketing images = metaobject
@@ -90,8 +92,15 @@
     endunless
   endif
 
+  # Intense PDP template (product.intense-pdp): only the product's own images, all of them in admin order (the main
+  # image first), never the marketing images. template.suffix = the template on screen, product.template_suffix = assigned
+  assign intense_gallery = false
+  if template.suffix == 'intense-pdp' or product.template_suffix == 'intense-pdp'
+    assign intense_gallery = true
+  endif
+
   # Products tagged 'own_gallery' show only their own images, no marketing images
-  unless product.tags contains 'own_gallery' or utique_type != ''
+  unless product.tags contains 'own_gallery' or utique_type != '' or intense_gallery
     assign marketing_images = shop.metaobjects['marketing_images']['for-netherland'].images.value
     assign lithuania_marketing_images = shop.metaobjects['marketing_images']['for-lithuania'].images.value
     assign latvian_marketing_images = shop.metaobjects['marketing_images']['for-lativan'].images.value
@@ -142,6 +151,9 @@
       render 'pm-local-image', product: product
     endcapture
     assign pm_local_id = pm_local_id | strip
+  endif
+  if intense_gallery
+    assign image_mode = 'all'
   endif
 
   # The loops below run once per pass. UTIQUE: pass 1 main image, pass 2 scent notes, pass 3 the rest. Others: pass 3 only
@@ -205,6 +217,8 @@
               elsif pass == 3 and img_id != utique_main and img_id != utique_notes and utique_show contains img_key
                 assign show_image = true
               endif
+            elsif image_mode == 'all'
+              assign show_image = true
             elsif image_mode == 'first' and forloop.first
               assign show_image = true
             elsif image_mode == 'local'
@@ -312,6 +326,8 @@
               elsif pass == 3 and img_id != utique_main and img_id != utique_notes and utique_show contains img_key
                 assign show_image = true
               endif
+            elsif image_mode == 'all'
+              assign show_image = true
             elsif image_mode == 'first' and forloop.first
               assign show_image = true
             elsif image_mode == 'local'

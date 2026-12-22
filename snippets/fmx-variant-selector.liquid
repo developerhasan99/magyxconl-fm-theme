@@ -5,6 +5,8 @@
   The bundle product flow remains in fmx-bundle-builder.liquid and is intentionally not changed.
   Body balm template only (product.tsr-fm-utique-body-balm): every size shows, 200 ml first and preselected, sold-out
   sizes greyed out, no "100 ml" hint.
+  Intense PDP template only (product.intense-pdp): every size shows (no 50 ml-only suppression), ordered 100, 50, 30 ml,
+  50 ml preselected.
   Candle template only (product.tsr-fm-utique-candle): every size shows, 180 g first and preselected, sold-out sizes
   greyed out, no "100 ml" hint, no price per ml (sizes are in grams), no fragrance finder link.
 {%- endcomment -%}
@@ -32,6 +34,14 @@
         break
       endif
     endfor
+  endif
+
+  # Intense PDP template (product.intense-pdp): show the size chooser, sizes ordered 100, 50, 30 ml, 50 ml preselected
+  # (the 50 ml default above). Only this template; the 50 ml-only suppression stays everywhere else.
+  assign intense_pdp = false
+  if template.suffix == 'intense-pdp' or product.template_suffix == 'intense-pdp'
+    assign intense_pdp = true
+    assign has_50 = false
   endif
 
   # Body balm: show the size chooser and start on 200 ml (first size in stock when 200 ml is missing or sold out).
@@ -162,6 +172,7 @@
                 aria-disabled="{% unless value_available %}true{% else %}false{% endunless %}"
                 data-option-index="{{ option_index }}"
                 data-value="{{ value | escape }}"
+                {% if intense_pdp and option_kind == 'size' %}style="order: {% case value_ml %}{% when 100 %}1{% when 50 %}2{% when 30 %}3{% else %}4{% endcase %};"{% endif %}
                 {% unless value_available %}disabled{% endunless %}>
                <span class="pm-size__title{% unless value_available %} line-through{% endunless %}">{{ value }}</span>
                 {% if option_kind == 'size' and candle == false %}
@@ -225,6 +236,7 @@
               class="variant-button pm-size{% if variant.id == selected_variant.id %} is-selected{% endif %}{% if balm_sold_out %} is-unavailable opacity-40 cursor-not-allowed{% endif %}"
               {% if variant_ml == 200 %}style="order: -1;"{% endif %}
               {% if candle and variant.title contains '180' %}style="order: -1;"{% endif %}
+              {% if intense_pdp %}style="order: {% case variant_ml %}{% when 100 %}1{% when 50 %}2{% when 30 %}3{% else %}4{% endcase %};"{% endif %}
               {% if balm_sold_out %}disabled aria-disabled="true"{% endif %}
               aria-pressed="{% if variant.id == selected_variant.id %}true{% else %}false{% endif %}"
               data-variant-id="{{ variant.id }}"
