@@ -103,7 +103,7 @@
       "settings": {
         "enable_sticky_info": true,
         "color_scheme": "scheme-1",
-        "hide_media": false,
+        "hide_media": true,
         "media_size": "large",
         "constrain_to_viewport": true,
         "media_fit": "contain",
