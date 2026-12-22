@@ -44,11 +44,11 @@
         "subscribfy_block_product_page_vip_widget_yWfexG": {
           "type": "shopify://apps/subscribfy/blocks/block-product-page-Vip-widget/92b2aa79-0e8b-44a2-8415-48904e56b61e",
           "settings": {
-            "join_title": "10% off with Tryscent+",
+            "join_title": "10% off with MagyX",
             "join_you_save_label": "Buy more, save more • Monthly store credit • Early access to drops",
             "join_body_text": "<p>Buy more, save more • Monthly store credit • Early access to drops</p>",
             "non-member_title": "Shop at regular price",
-            "active_member_title": "10% off with Tryscent+",
+            "active_member_title": "10% off with MagyX",
             "active_member_you_save_label": "You save",
             "active_member_body_text": "<p>Buy more, save more • Monthly store credit • Early access to drops</p>",
             "custom_form_id": "product-form-[section.id]",
@@ -152,7 +152,7 @@
           "type": "collapsible_row",
           "settings": {
             "heading": "Is it scented water?",
-            "row_content": "<p>Our fragrances go far beyond simple scented water. At TryScent you get high-quality Eau de Parfum (EDP) with a perfume oil concentration of 30%, which guarantees a long-lasting scent, excellent projection and depth.</p><p>Unlike light body sprays or scented waters, our compositions are made to stay on your skin for 12 hours and longer. You can enjoy an intense, refined fragrance experience at a fraction of the price of luxury brands.</p>"
+            "row_content": "<p>Our fragrances go far beyond simple scented water. At MagyX you get high-quality Eau de Parfum (EDP) with a perfume oil concentration of 30%, which guarantees a long-lasting scent, excellent projection and depth.</p><p>Unlike light body sprays or scented waters, our compositions are made to stay on your skin for 12 hours and longer. You can enjoy an intense, refined fragrance experience at a fraction of the price of luxury brands.</p>"
           }
         },
         "collapsible_row_2": {
