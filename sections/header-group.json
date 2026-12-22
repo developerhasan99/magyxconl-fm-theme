@@ -453,6 +453,13 @@
             "url": "shopify://collections/all"
           }
         },
+        "menu_item_intense": {
+          "type": "menu_item",
+          "settings": {
+            "label": "Intense",
+            "url": "shopify://collections/intense"
+          }
+        },
         "menu_item_4fzMDy": {
           "type": "menu_item",
           "settings": {
@@ -486,6 +493,7 @@
         "sub_menu_items_M8nfJY",
         "menu_item_H4UXV8",
         "menu_item_keTJid",
+        "menu_item_intense",
         "menu_item_4fzMDy",
         "menu_item_z9h3fq"
       ],
