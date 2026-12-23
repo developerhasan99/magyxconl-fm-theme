@@ -9,8 +9,9 @@
     then the language name in the file name, then bundle_<country>, then bundle_usd), then the marketing images;
   - otherwise: the first product image, then the marketing images;
   - tag 'own_gallery': no marketing images;
-  - intense PDP template (product.intense-pdp): all product images (tag local_image: the language packshot as
-    above), then the marketing images for the storefront language;
+  - intense PDP template (product.intense-pdp): the main product image (as above), then its own marketing images =
+    metaobject intense_marketing_images, entries for-english, for-netherland, ... (same handles and fallbacks as the
+    UTIQUE ones below). Never the perfume marketing images; nothing uploaded = the main image only;
   - UTIQUE shower gel, body balm, candle and massage oil templates (product.tsr-fm-utique-...): 1. the main product image,
     2. the scent notes image, 3. the other product images, 4. the type's own marketing images. Product images follow the
     storefront language (rules and file names: snippets/utique-gallery-order.liquid). Marketing images = metaobject
@@ -54,8 +55,16 @@
     endif
   endfor
 
+  # Intense PDP template (product.intense-pdp): the main product image, then its own marketing images
+  # (metaobject intense_marketing_images, the reference gallery look); none uploaded = the main image only.
+  # template.suffix = the template on screen, product.template_suffix = assigned
+  assign own_mi_type = utique_type
+  if template.suffix == 'intense-pdp' or product.template_suffix == 'intense-pdp'
+    assign own_mi_type = 'intense_marketing_images'
+  endif
+
   # Their own marketing images, so the perfume ads never show here
-  if utique_type != ''
+  if own_mi_type != ''
     unless product.tags contains 'own_gallery'
       assign utique_handle = 'for-netherland'
       case request.locale.iso_code
@@ -72,12 +81,12 @@
         when 'lv'
           assign utique_handle = 'for-lativan'
       endcase
-      assign marketing_images = shop.metaobjects[utique_type][utique_handle].images.value
+      assign marketing_images = shop.metaobjects[own_mi_type][utique_handle].images.value
       if marketing_images == blank
-        assign marketing_images = shop.metaobjects[utique_type]['for-english'].images.value
+        assign marketing_images = shop.metaobjects[own_mi_type]['for-english'].images.value
       endif
       if marketing_images == blank
-        assign marketing_images = shop.metaobjects[utique_type]['for-netherland'].images.value
+        assign marketing_images = shop.metaobjects[own_mi_type]['for-netherland'].images.value
       endif
       # Shower gels: the marketing_images entry they used before, found by ID (the number at the end of its admin URL)
       if marketing_images == blank and utique_type == 'shower_gel_marketing_images'
@@ -92,15 +101,8 @@
     endunless
   endif
 
-  # Intense PDP template (product.intense-pdp): all product images, then the marketing images for the storefront
-  # language. template.suffix = the template on screen, product.template_suffix = assigned
-  assign intense_gallery = false
-  if template.suffix == 'intense-pdp' or product.template_suffix == 'intense-pdp'
-    assign intense_gallery = true
-  endif
-
   # Products tagged 'own_gallery' show only their own images, no marketing images
-  unless product.tags contains 'own_gallery' or utique_type != ''
+  unless product.tags contains 'own_gallery' or own_mi_type != ''
     assign marketing_images = shop.metaobjects['marketing_images']['for-netherland'].images.value
     assign lithuania_marketing_images = shop.metaobjects['marketing_images']['for-lithuania'].images.value
     assign latvian_marketing_images = shop.metaobjects['marketing_images']['for-lativan'].images.value
@@ -151,10 +153,6 @@
       render 'pm-local-image', product: product
     endcapture
     assign pm_local_id = pm_local_id | strip
-  endif
-  # Intense PDP: every product image (no language packshots on these products), the marketing images follow
-  if intense_gallery and image_mode == 'first'
-    assign image_mode = 'all'
   endif
 
   # The loops below run once per pass. UTIQUE: pass 1 main image, pass 2 scent notes, pass 3 the rest. Others: pass 3 only
@@ -219,8 +217,6 @@
                 assign show_image = true
               endif
             elsif image_mode == 'first' and forloop.first
-              assign show_image = true
-            elsif image_mode == 'all'
               assign show_image = true
             elsif image_mode == 'local'
               assign img_id = image.id | append: ''
@@ -328,8 +324,6 @@
                 assign show_image = true
               endif
             elsif image_mode == 'first' and forloop.first
-              assign show_image = true
-            elsif image_mode == 'all'
               assign show_image = true
             elsif image_mode == 'local'
               assign img_id = image.id | append: ''
