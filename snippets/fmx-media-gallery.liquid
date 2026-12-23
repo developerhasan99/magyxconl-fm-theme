@@ -9,8 +9,8 @@
     then the language name in the file name, then bundle_<country>, then bundle_usd), then the marketing images;
   - otherwise: the first product image, then the marketing images;
   - tag 'own_gallery': no marketing images;
-  - intense PDP template (product.intense-pdp): only the main product image (as above: the first image, or the
-    local_image packshot), no other images and no marketing images;
+  - intense PDP template (product.intense-pdp): all product images (tag local_image: the language packshot as
+    above), then the marketing images for the storefront language;
   - UTIQUE shower gel, body balm, candle and massage oil templates (product.tsr-fm-utique-...): 1. the main product image,
     2. the scent notes image, 3. the other product images, 4. the type's own marketing images. Product images follow the
     storefront language (rules and file names: snippets/utique-gallery-order.liquid). Marketing images = metaobject
@@ -92,15 +92,15 @@
     endunless
   endif
 
-  # Intense PDP template (product.intense-pdp): only the main product image, never the marketing images.
-  # template.suffix = the template on screen, product.template_suffix = assigned
+  # Intense PDP template (product.intense-pdp): all product images, then the marketing images for the storefront
+  # language. template.suffix = the template on screen, product.template_suffix = assigned
   assign intense_gallery = false
   if template.suffix == 'intense-pdp' or product.template_suffix == 'intense-pdp'
     assign intense_gallery = true
   endif
 
   # Products tagged 'own_gallery' show only their own images, no marketing images
-  unless product.tags contains 'own_gallery' or utique_type != '' or intense_gallery
+  unless product.tags contains 'own_gallery' or utique_type != ''
     assign marketing_images = shop.metaobjects['marketing_images']['for-netherland'].images.value
     assign lithuania_marketing_images = shop.metaobjects['marketing_images']['for-lithuania'].images.value
     assign latvian_marketing_images = shop.metaobjects['marketing_images']['for-lativan'].images.value
@@ -151,6 +151,10 @@
       render 'pm-local-image', product: product
     endcapture
     assign pm_local_id = pm_local_id | strip
+  endif
+  # Intense PDP: every product image (no language packshots on these products), the marketing images follow
+  if intense_gallery and image_mode == 'first'
+    assign image_mode = 'all'
   endif
 
   # The loops below run once per pass. UTIQUE: pass 1 main image, pass 2 scent notes, pass 3 the rest. Others: pass 3 only
@@ -215,6 +219,8 @@
                 assign show_image = true
               endif
             elsif image_mode == 'first' and forloop.first
+              assign show_image = true
+            elsif image_mode == 'all'
               assign show_image = true
             elsif image_mode == 'local'
               assign img_id = image.id | append: ''
@@ -322,6 +328,8 @@
                 assign show_image = true
               endif
             elsif image_mode == 'first' and forloop.first
+              assign show_image = true
+            elsif image_mode == 'all'
               assign show_image = true
             elsif image_mode == 'local'
               assign img_id = image.id | append: ''
