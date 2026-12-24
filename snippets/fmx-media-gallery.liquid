@@ -9,9 +9,10 @@
     then the language name in the file name, then bundle_<country>, then bundle_usd), then the marketing images;
   - otherwise: the first product image, then the marketing images;
   - tag 'own_gallery': no marketing images;
-  - intense PDP template (product.intense-pdp): the main product image (as above), then its own marketing images =
-    metaobject intense_marketing_images, entries for-english, for-netherland, ... (same handles and fallbacks as the
-    UTIQUE ones below). Never the perfume marketing images; nothing uploaded = the main image only;
+  - intense PDP template (product.intense-pdp), as on gotryscent.co: the main product image (as above), then the
+    images of metaobject intense_marketing_images, entry of the page language (english, dutch, french, german,
+    estonian, latvian, lithuanian; English when that entry has no images). Never the perfume marketing images;
+    nothing uploaded = the main image only;
   - UTIQUE shower gel, body balm, candle and massage oil templates (product.tsr-fm-utique-...): 1. the main product image,
     2. the scent notes image, 3. the other product images, 4. the type's own marketing images. Product images follow the
     storefront language (rules and file names: snippets/utique-gallery-order.liquid). Marketing images = metaobject
@@ -55,16 +56,8 @@
     endif
   endfor
 
-  # Intense PDP template (product.intense-pdp): the main product image, then its own marketing images
-  # (metaobject intense_marketing_images, the reference gallery look); none uploaded = the main image only.
-  # template.suffix = the template on screen, product.template_suffix = assigned
-  assign own_mi_type = utique_type
-  if template.suffix == 'intense-pdp' or product.template_suffix == 'intense-pdp'
-    assign own_mi_type = 'intense_marketing_images'
-  endif
-
   # Their own marketing images, so the perfume ads never show here
-  if own_mi_type != ''
+  if utique_type != ''
     unless product.tags contains 'own_gallery'
       assign utique_handle = 'for-netherland'
       case request.locale.iso_code
@@ -81,12 +74,12 @@
         when 'lv'
           assign utique_handle = 'for-lativan'
       endcase
-      assign marketing_images = shop.metaobjects[own_mi_type][utique_handle].images.value
+      assign marketing_images = shop.metaobjects[utique_type][utique_handle].images.value
       if marketing_images == blank
-        assign marketing_images = shop.metaobjects[own_mi_type]['for-english'].images.value
+        assign marketing_images = shop.metaobjects[utique_type]['for-english'].images.value
       endif
       if marketing_images == blank
-        assign marketing_images = shop.metaobjects[own_mi_type]['for-netherland'].images.value
+        assign marketing_images = shop.metaobjects[utique_type]['for-netherland'].images.value
       endif
       # Shower gels: the marketing_images entry they used before, found by ID (the number at the end of its admin URL)
       if marketing_images == blank and utique_type == 'shower_gel_marketing_images'
@@ -97,6 +90,37 @@
             break
           endif
         endfor
+      endif
+    endunless
+  endif
+
+  # Intense PDP template (product.intense-pdp), as on gotryscent.co: the main product image, then the images of the
+  # intense_marketing_images entry of the page language (entries english, dutch, french, german, estonian, latvian,
+  # lithuanian); English, the store's main language, when that entry has no images. Never the perfume marketing
+  # images; nothing uploaded = the main image only. template.suffix = the template on screen, product.template_suffix
+  # = assigned
+  assign own_mi_type = utique_type
+  if template.suffix == 'intense-pdp' or product.template_suffix == 'intense-pdp'
+    assign own_mi_type = 'intense_marketing_images'
+    unless product.tags contains 'own_gallery'
+      assign intense_entry = 'english'
+      case request.locale.iso_code
+        when 'nl'
+          assign intense_entry = 'dutch'
+        when 'fr'
+          assign intense_entry = 'french'
+        when 'de'
+          assign intense_entry = 'german'
+        when 'et'
+          assign intense_entry = 'estonian'
+        when 'lv'
+          assign intense_entry = 'latvian'
+        when 'lt'
+          assign intense_entry = 'lithuanian'
+      endcase
+      assign marketing_images = shop.metaobjects.intense_marketing_images[intense_entry].images.value
+      if marketing_images == blank
+        assign marketing_images = shop.metaobjects.intense_marketing_images.english.images.value
       endif
     endunless
   endif
