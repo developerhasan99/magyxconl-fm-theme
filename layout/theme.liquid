@@ -430,7 +430,8 @@ body {
     {% render 'schema-sitewide' %}
     {%- render 'ribbon-nl-labels' -%}
 
-  </head>
+  {% render 'org-sameas' %}
+</head>
 
   <body class="premium{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
 
