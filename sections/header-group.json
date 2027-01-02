@@ -194,14 +194,14 @@
         "enable_top_bar": true,
         "enable_timer": true,
         "enable_badges": false,
-        "primary_color": "#b3121f",
+        "primary_color": "#000000",
         "secondary_color": "#ffffff",
-        "timer_box_color": "#14502f",
+        "timer_box_color": "#0b0b0b",
         "timer_label_color": "#ffffff",
-        "top_banner_text": "30% KORTING OP DE HELE WINKELWAGEN",
+        "top_banner_text": "Winter sale! 2+1 FREE! Stack it without limit!",
         "prepend_text": "Shipping resumes December 28!",
         "countdown_date": "2026/12/18 23:59:59",
-        "countdown_label": "Kerstlevering eindigt over",
+        "countdown_label": "Ends in",
         "append_text": "",
         "link": "shopify://collections/all",
         "goal_line_enable": true,
@@ -319,6 +319,7 @@
       "blocks": {
         "nav_category_gifts": {
           "type": "nav_category",
+          "disabled": true,
           "settings": {
             "label": "Gift guide",
             "collection": "",
@@ -419,6 +420,7 @@
         },
         "menu_item_giftguide": {
           "type": "menu_item",
+          "disabled": true,
           "settings": {
             "label": "Gift guide",
             "url": "shopify://pages/gift-guide"
@@ -508,7 +510,7 @@
         "menu_type_desktop": "drawer",
         "sticky_header_type": "on-scroll-up",
         "show_line_separator": false,
-        "color_scheme": "scheme-xmas",
+        "color_scheme": "scheme-4",
         "menu_color_scheme": "scheme-1",
         "enable_country_selector": false,
         "enable_language_selector": false,
@@ -518,7 +520,7 @@
         "padding_bottom": 0,
         "nav_accent": "#d4a72c",
         "nav_accent_text": "#121212",
-        "nav_card_bg": "#0f3d27",
+        "nav_card_bg": "#121212",
         "nav_search_placeholder": "Search perfume or brand",
         "nav_show_card": true,
         "nav_card_eyebrow": "Price comparison",

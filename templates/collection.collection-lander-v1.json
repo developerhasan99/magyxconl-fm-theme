@@ -33,8 +33,7 @@
         "description_sentences": 2,
         "description_more_label": "Read more",
         "description_less_label": "Read less"
-      },
-      "disabled": true
+      }
     },
     "custom_liquid_QbcCiY": {
       "type": "custom-liquid",
@@ -195,6 +194,7 @@
     },
     "black_friday_hero": {
       "type": "black-friday-hero",
+      "disabled": true,
       "blocks": {
         "tier_1": {
           "type": "tier",

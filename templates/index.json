@@ -75,8 +75,49 @@
         "shipping_text": "Free shipping over €50"
       }
     },
+    "homepage_hero_winter": {
+      "type": "homepage-hero",
+      "name": "Homepage Hero",
+      "settings": {
+        "layout": "overlay",
+        "text_tone": "light",
+        "mobile_buttons": "bottom",
+        "color_scheme": "scheme-4",
+        "background_color": "#121212",
+        "background_image": "shopify://shop_images/magyx_hero_200_desktop.webp",
+        "mobile_background_image": "shopify://shop_images/magyx_hero_200_mobile.webp",
+        "image_position": "right",
+        "mobile_height_vw": 0,
+        "mobile_image_position": "top",
+        "mobile_height_add": 0,
+        "mobile_fit_screen": false,
+        "overlay_style": "solid",
+        "overlay_opacity": 0,
+        "mobile_overlay_opacity": 0,
+        "min_height": 480,
+        "mobile_min_height": 620,
+        "eyebrow": "",
+        "review_text": "LOVED BY 10,000+ CUSTOMERS",
+        "title": "Find the fragrance you'll be remembered for.",
+        "title_color": "#ffffff",
+        "subtitle": "The world's No. 1 designer-inspired fragrances. Made by the same experts behind some of the world's best-known perfumes.",
+        "subtitle_color": "#ebebeb",
+        "star_color": "",
+        "button_color": "",
+        "button_text": "For Him",
+        "button_link": "shopify://collections/alle-herengeuren",
+        "secondary_button_text": "For Her",
+        "secondary_button_link": "shopify://collections/alle-damesgeuren",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0,
+        "custom_css": "@media (min-width: 990px) {\n  .pm-hero__img {\n    width: 100%;\n    object-position: 100% 45%;\n    -webkit-mask-image: none;\n    mask-image: none;\n  }\n}"
+      }
+    },
     "homepage_hero_XnJ8mD": {
       "type": "homepage-hero",
+      "disabled": true,
       "name": "Homepage Hero",
       "settings": {
         "layout": "overlay",
@@ -589,8 +630,8 @@
         "background_color": "#ffffff",
         "makes_diferent_title": "What makes MagyX different?",
         "makes-different-image": "shopify://shop_images/Magyx_Website_05.webp",
-        "makes-different-btn-text": "Shop our sets",
-        "makes-different-btn-link": "shopify://pages/gift-guide",
+        "makes-different-btn-text": "",
+        "makes-different-btn-link": "",
         "padding_top": 72,
         "padding_bottom": 72
       }
@@ -1344,6 +1385,7 @@
   },
   "order": [
     "black_friday_hero",
+    "homepage_hero_winter",
     "homepage_hero_XnJ8mD",
     "trust_icons_pm",
     "fuel06_finder",

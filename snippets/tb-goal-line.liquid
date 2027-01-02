@@ -91,6 +91,7 @@
 {%- if tg_ribbon -%}
   {%- comment -%} Layout and colours: .tb-ribbon in sections/offer-timebar.liquid. {%- endcomment -%}
   <div class="tb-ribbon" data-ribbon-bar data-ribbon-location="drawer"></div>
+  {% render 'tb-stack-goals', section: section %}
 {%- endif -%}
 {%- if tg_on -%}
   {{ 'tb-goal-line.css' | asset_url | stylesheet_tag }}

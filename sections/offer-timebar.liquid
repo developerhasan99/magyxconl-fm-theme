@@ -273,7 +273,7 @@
   }
 
   /* Ribbon's own markup (ribbon.js: .ribbon > heading?, track > fill, steps > step(.is-done) > dot + label), restyled
-     to the bar: one line of text over a thin red-striped track with small markers. The labels under the markers are
+     to the bar: one line of text over a thin gold-striped track with small markers. The labels under the markers are
      hidden; the next goal's label becomes the line (Ribbon's heading instead, when the app shows one). Ribbon sets
      its colours inline on .tb-ribbon, so the variables are set again on .ribbon. */
   #shopify-section-{{ section.id }} .tb-ribbon[hidden] {
@@ -330,9 +330,9 @@
 
   #shopify-section-{{ section.id }} .tb-ribbon .ribbon__fill {
     border-radius: 999px;
-    background-color: #e0201b;
+    background-color: #d4a72c;
     background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.22) 0 6px, transparent 6px 12px);
-    box-shadow: 0 0 8px rgba(224, 32, 27, 0.55);
+    box-shadow: 0 0 8px rgba(212, 167, 44, 0.55);
   }
 
   /* Steps: static, so the label above anchors to .ribbon; the dots paint over the track themselves. */
@@ -356,8 +356,8 @@
   }
 
   #shopify-section-{{ section.id }} .tb-ribbon .is-done .ribbon__dot {
-    border-color: #e0201b;
-    background: #e0201b;
+    border-color: #d4a72c;
+    background: #d4a72c;
   }
 
   #shopify-section-{{ section.id }} .tb-ribbon .ribbon__add {
